@@ -1161,7 +1161,7 @@ function tv(s){
 function tb(ko, en){
   if(LANG === 'en') return en;
   if(LANG === 'ko') return ko;
-  if(ko == null) return ko;
+  if(!lfPack()) return (en != null ? en : ko);   /* pack missing: fall back to English, never to Korean */
   if(typeof ko !== 'object') return tv(ko);
   var wm = TB_CACHE[LANG] || (TB_CACHE[LANG] = (typeof WeakMap === 'function' ? new WeakMap() : null));
   if(wm && wm.get(ko)) return wm.get(ko);
@@ -1192,7 +1192,7 @@ function t(k,v){
     s = d[k];
   } else {
     var p = lfPack();
-    s = (p && p.ui[k] != null) ? p.ui[k] : UI_KO[k];
+    s = (p && p.ui[k] != null) ? p.ui[k] : (p ? UI_KO[k] : UI_EN[k]);
   }
   if(s == null) s = (UI_KO[k] != null ? UI_KO[k] : k);
   if(v) for(var key in v) s = s.split('{'+key+'}').join(v[key]);
@@ -4455,9 +4455,9 @@ function gradeOf(avg){
   return GRADES.length-1;
 }
 function gradeInfo(idx){
-  if(LANG==='en'){ var g=GRADES_EN[idx]||GRADES_EN[4]; return {name:g.name,line:g.line}; }
-  if(LANG!=='ko'){ var q=GRADES[idx]||GRADES[4]; return {name:tv(q.name),line:tv(q.line)}; }
-  var k=GRADES[idx]||GRADES[4]; return {name:k.name,line:k.line};
+  var G = tb(GRADES, GRADES_EN);
+  var g = G[idx] || G[G.length - 1];
+  return {name:g.name, line:g.line};
 }
 function buildData(src, isFriend){
   var age = isFriend ? null : calcAge(+S.by, +S.bm, +S.bd);

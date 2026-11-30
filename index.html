@@ -55,6 +55,8 @@ body{
   overflow-x:hidden;-webkit-font-smoothing:antialiased;
   word-break:keep-all;overflow-wrap:break-word;
 }
+/* Korean wraps by word; Chinese and Japanese wrap between characters */
+html:lang(ja) body,html:lang(zh-CN) body,html:lang(zh-TW) body{word-break:normal}
 body::before{
   content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;
   background:
@@ -546,13 +548,20 @@ select option{background:#12141E;color:#EEEBE4}
 /* header legibility over scrolled content */
 .topbar{background:linear-gradient(180deg,rgba(8,9,16,.985),rgba(8,9,16,.88))}
 
-/* language switch */
+/* language picker */
 .head-right{display:flex;align-items:center;gap:10px}
-.lang-switch{display:inline-flex;border:1px solid rgba(255,255,255,.16);border-radius:99px;overflow:hidden;background:rgba(255,255,255,.03)}
-.lang-switch button{background:none;border:0;color:#8E93A6;font-size:10.5px;font-weight:800;padding:5px 8px;cursor:pointer;letter-spacing:.08em}
-.lang-switch button.on{background:rgba(255,255,255,.16);color:#F4F0E8}
-.lang-switch button:focus-visible{outline:1px solid #B9AEFF;outline-offset:-2px}
-@media (max-width:400px){.head-right{gap:7px}.lang-switch button{padding:4px 7px;font-size:10px}}
+.lang-pick{position:relative;display:inline-flex;align-items:center}
+.lang-pick select{
+  -webkit-appearance:none;appearance:none;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.16);border-radius:99px;color:#D8D4E4;
+  font-family:inherit;font-size:11px;font-weight:700;letter-spacing:.01em;
+  padding:6px 24px 6px 10px;cursor:pointer;max-width:150px;
+}
+.lang-pick select:hover{border-color:rgba(255,255,255,.32);color:#F4F0E8}
+.lang-pick select:focus-visible{outline:2px solid #B9AEFF;outline-offset:2px}
+.lang-pick::after{content:"▾";position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;font-size:9px;color:#8E93A6}
+.lang-pick option{background:#11131D;color:#F4F0E8}
+@media (max-width:400px){.head-right{gap:7px}.lang-pick select{padding:5px 22px 5px 8px;font-size:10.5px;max-width:124px}}
 
 /* ---------- v6: daily, thread, projection ---------- */
 .form.saved{display:none}
@@ -695,15 +704,60 @@ body.has-saved .daily-wrap{padding-top:84px}
 .gl-note{font-size:11.5px;color:#9FA6BC;line-height:1.7;margin-top:14px}
 .gl-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
 </style>
+<script>
+/* i18n bootstrap — picks the visitor's language before anything paints */
+(function(){
+  var SUPPORTED = ['ko','en','ja','zh-CN','zh-TW','es','pt','fr','de','id'];
+  function norm(tag){
+    if(!tag) return '';
+    tag = String(tag).toLowerCase().replace(/_/g,'-');
+    if(tag.indexOf('ko') === 0) return 'ko';
+    if(tag.indexOf('en') === 0) return 'en';
+    if(tag.indexOf('ja') === 0) return 'ja';
+    if(tag.indexOf('zh') === 0) return /(hant|tw|hk|mo)/.test(tag) ? 'zh-TW' : 'zh-CN';
+    if(tag.indexOf('es') === 0) return 'es';
+    if(tag.indexOf('pt') === 0) return 'pt';
+    if(tag.indexOf('fr') === 0) return 'fr';
+    if(tag.indexOf('de') === 0) return 'de';
+    if(tag === 'id' || tag.indexOf('id-') === 0 || tag === 'in' || tag.indexOf('in-') === 0) return 'id';
+    return '';
+  }
+  var lang = '', fromURL = false, m = location.search.match(/[?&]lang=([A-Za-z-]+)/);
+  if(m){ lang = norm(decodeURIComponent(m[1])); fromURL = !!lang; }
+  if(!lang){ try{ var sv = localStorage.getItem('lf_lang'); if(sv && SUPPORTED.indexOf(sv) >= 0) lang = sv; }catch(e){} }
+  if(!lang){
+    var list = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    for(var i = 0; i < list.length && !lang; i++) lang = norm(list[i]);
+  }
+  if(!lang) lang = 'en';
+  window.LF_LANG0 = lang;
+  window.LF_LANG_FROM_URL = fromURL;
+  window.LF_NORM_LANG = norm;
+  document.documentElement.lang = lang;
+  if(lang !== 'ko' && lang !== 'en'){
+    document.write('<script src="i18n/' + lang + '.js"><\/script>');
+  }
+})();
+</script>
 </head>
 <body>
 <div id="bar"></div>
 <header class="topbar">
   <a class="brand" href="#top" style="text-decoration:none;color:inherit"><span class="dot"></span>인생예보<small>LIFE FORECAST</small></a>
   <div class="head-right">
-    <div class="lang-switch" id="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="ko" class="on">KO</button>
-      <button type="button" data-lang="en">EN</button>
+    <div class="lang-pick">
+      <select id="lang-select" aria-label="Language" title="Language">
+        <option value="ko" lang="ko">한국어</option>
+        <option value="en" lang="en">English</option>
+        <option value="ja" lang="ja">日本語</option>
+        <option value="zh-CN" lang="zh-CN">简体中文</option>
+        <option value="zh-TW" lang="zh-TW">繁體中文</option>
+        <option value="es" lang="es">Español</option>
+        <option value="pt" lang="pt">Português</option>
+        <option value="fr" lang="fr">Français</option>
+        <option value="de" lang="de">Deutsch</option>
+        <option value="id" lang="id">Bahasa Indonesia</option>
+      </select>
     </div>
     <div class="counter" id="counter"><b>0</b> / 12</div>
   </div>
@@ -1085,13 +1139,66 @@ var TOTAL = 12;
 var FRIEND = null;
 var OWNDATA = null;
 var LANG = 'ko';
+
+/* ---------- languages ---------- */
+var LANGS = ['ko','en','ja','zh-CN','zh-TW','es','pt','fr','de','id'];
+var TB_CACHE = {};
+function lfPack(){ return (window.LF_I18N && window.LF_I18N[LANG]) || null; }
+function lfFmt(k, def){
+  var p = lfPack();
+  return (p && p.fmt && p.fmt[k] != null) ? p.fmt[k] : def;
+}
+function lfCJK(){ return LANG === 'ko' || LANG === 'ja' || LANG === 'zh-CN' || LANG === 'zh-TW'; }
+/* one Korean string -> the current language (English text as the last resort) */
+function tv(s){
+  if(s == null || LANG === 'ko') return s;
+  var p = lfPack();
+  if(p){ var v = p.dict[s]; if(v != null) return v; }
+  if(STR_EN[s] != null && STR_EN[s] !== '') return STR_EN[s];
+  return s;
+}
+/* a whole Korean table -> the current language, translated once per language */
+function tb(ko, en){
+  if(LANG === 'en') return en;
+  if(LANG === 'ko') return ko;
+  if(ko == null) return ko;
+  if(typeof ko !== 'object') return tv(ko);
+  var wm = TB_CACHE[LANG] || (TB_CACHE[LANG] = (typeof WeakMap === 'function' ? new WeakMap() : null));
+  if(wm && wm.get(ko)) return wm.get(ko);
+  var out = (function deep(o){
+    var i, r;
+    if(typeof o === 'string') return tv(o);
+    if(!o || typeof o !== 'object') return o;
+    if(Object.prototype.toString.call(o) === '[object Array]'){
+      r = [];
+      for(i = 0; i < o.length; i++) r.push(deep(o[i]));
+      return r;
+    }
+    r = {};
+    for(var k in o){
+      if(!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      var val = o[k];
+      r[k] = (typeof val === 'function') ? val : deep(val);
+    }
+    return r;
+  })(ko);
+  if(wm) wm.set(ko, out);
+  return out;
+}
 function t(k,v){
-  var d = (LANG==='en'?UI_EN:UI_KO);
-  var s = d[k]; if(s==null) s = (UI_KO[k]!=null?UI_KO[k]:k);
+  var s;
+  if(LANG === 'ko' || LANG === 'en'){
+    var d = (LANG === 'en' ? UI_EN : UI_KO);
+    s = d[k];
+  } else {
+    var p = lfPack();
+    s = (p && p.ui[k] != null) ? p.ui[k] : UI_KO[k];
+  }
+  if(s == null) s = (UI_KO[k] != null ? UI_KO[k] : k);
   if(v) for(var key in v) s = s.split('{'+key+'}').join(v[key]);
   return s;
 }
-function ds(ko,en){ return LANG==='en' ? en : ko; }
+function ds(ko,en){ return tb(ko, en); }
 
 /* ==== common.js ==== */
 /* =========================================================
@@ -1277,8 +1384,10 @@ var NARR = {
 
 var ELEM_CYCLE = ['wood','fire','earth','metal','water'];
 var STEM_KO = ['갑','을','병','정','무','기','경','신','임','계'];
+var STEM_HANJA = ['甲','乙','丙','丁','戊','己','庚','辛','壬','癸'];
 var STEM_EL = ['wood','wood','fire','fire','earth','earth','metal','metal','water','water'];
 var BRANCH_KO = ['자','축','인','묘','진','사','오','미','신','유','술','해'];
+var BRANCH_HANJA = ['子','丑','寅','卯','辰','巳','午','未','申','酉','戌','亥'];
 
 /* ==== story_en.js ==== */
 /* =========================================================
@@ -3331,8 +3440,11 @@ var WEEK_KO = ['일요일','월요일','화요일','수요일','목요일','금�
 var WEEK_EN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 
 function lfDateLabel(){
-  if(LANG === 'en') return (MM) + '/' + DD + ' · ' + WEEK_EN[new Date(Y, MM-1, DD).getDay()];
-  return MM + '월 ' + DD + '일 ' + WEEK_KO[new Date(Y, MM-1, DD).getDay()];
+  var d = new Date(Y, MM-1, DD);
+  if(LANG === 'en') return (MM) + '/' + DD + ' · ' + WEEK_EN[d.getDay()];
+  if(LANG === 'ko') return MM + '월 ' + DD + '일 ' + WEEK_KO[d.getDay()];
+  try{ return new Intl.DateTimeFormat(LANG, {month:'long', day:'numeric', weekday:'short'}).format(d); }
+  catch(e){ return Y + '-' + lfPad(MM) + '-' + lfPad(DD); }
 }
 function lfYesterdayStr(){
   var t = new Date(Y, MM - 1, DD); t.setDate(t.getDate() - 1);
@@ -3369,17 +3481,16 @@ function lfSetMood(v){
 }
 
 function lfL(){
-  var en = (LANG === 'en');
   return {
-    line: en ? D_LINE_EN : D_LINE,
-    tail: en ? D_LINE_TAIL_EN : D_LINE_TAIL,
-    caution: en ? D_CAUTION_EN : D_CAUTION,
-    act: en ? D_ACT_EN : D_ACT,
-    colors: en ? D_COLORS_EN : D_COLORS,
-    times: en ? D_TIMES_EN : D_TIMES,
-    moods: en ? D_MOODS_EN : D_MOODS,
-    pair: en ? D_PAIR_EN : D_PAIR,
-    clue: en ? D_CLUE_EN : D_CLUE
+    line: tb(D_LINE, D_LINE_EN),
+    tail: tb(D_LINE_TAIL, D_LINE_TAIL_EN),
+    caution: tb(D_CAUTION, D_CAUTION_EN),
+    act: tb(D_ACT, D_ACT_EN),
+    colors: tb(D_COLORS, D_COLORS_EN),
+    times: tb(D_TIMES, D_TIMES_EN),
+    moods: tb(D_MOODS, D_MOODS_EN),
+    pair: tb(D_PAIR, D_PAIR_EN),
+    clue: tb(D_CLUE, D_CLUE_EN)
   };
 }
 
@@ -3392,7 +3503,7 @@ function lfDaily(d){
   var el = d ? (DEC_ELEM[d.src.decision] || 'earth') : 'earth';
   var dEl = lfDayEl();
   var rel = lfRel(el, dEl);
-  var core = ((LANG === 'en') ? NARR_EN : NARR).el[el].core;
+  var core = tb(NARR, NARR_EN).el[el].core;
   var lines = L.line[rel];
   var line = lfFillC(lines[h % lines.length], core);
   var tail = L.tail[(h >>> 3) % L.tail.length];
@@ -3412,15 +3523,15 @@ function lfDaily(d){
   var time = L.times[(h >>> 9) % L.times.length];
   return {
     date:lfDateLabel(),
-    elName:(LANG === 'en') ? ELEM_EN[dEl] : ELEM_KO[dEl],
+    elName:tb(ELEM_KO, ELEM_EN)[dEl],
     line:line, tail:tail,
     caution:pair ? pair.caution : caut[(h >>> 2) % caut.length],
     act:pair ? pair.act : acts[(h >>> 7) % acts.length],
     clue:spendKey ? L.clue[spendKey] : '',
     spendKey:spendKey,
-    color:(LANG === 'en') ? color.en : color.ko, hex:color.hex,
-    time:(LANG === 'en') ? time.en : time.ko,
-    week:(LANG === 'en') ? WEEK_EN : WEEK_KO
+    color:tb(color.ko, color.en), hex:color.hex,
+    time:tb(time.ko, time.en),
+    week:tb(WEEK_KO, WEEK_EN)
   };
 }
 
@@ -3428,11 +3539,13 @@ function lfInstallHint(){
   var ua = navigator.userAgent || '';
   var ios = /iPhone|iPad|iPod/.test(ua);
   var android = /Android/.test(ua);
+  var key = ios ? 'install_ios' : (android ? 'install_android' : 'install_other');
   if(LANG === 'en'){
     if(ios) return 'Add it to your Home Screen (Share → Add to Home Screen) and open it with your morning coffee.';
     if(android) return 'Add it to your Home Screen (menu → Add to Home screen) and open it with your morning coffee.';
     return 'Bookmark this page (Ctrl/Cmd+D) and open it with your morning coffee.';
   }
+  if(LANG !== 'ko') return lfFmt(key, '');
   if(ios) return '사파리 공유 버튼에서 "홈 화면에 추가"를 누르고, 아침 커피와 함께 열어 보세요.';
   if(android) return '브라우저 메뉴에서 "홈 화면에 추가"를 누르고, 아침 커피와 함께 열어 보세요.';
   return '즐겨찾기에 넣어 두고(Ctrl/Cmd+D) 아침마다 열어 보세요.';
@@ -3465,11 +3578,11 @@ function dailyHTML(d){
     h += '<div class="d-mood"><span class="dk">' + esc(t('d_mood')) + '</span><div class="mood-row">' +
       lfL().moods.map(function(m){
         return '<button type="button" class="mood' + (mood === m.k ? ' on' : '') + '" data-mood="' + m.k + '" aria-pressed="' + (mood === m.k ? 'true' : 'false') + '">' +
-          '<span class="mf">' + m.face + '</span><span class="ml">' + esc(LANG === 'en' ? m.en : m.ko) + '</span></button>';
+          '<span class="mf">' + m.face + '</span><span class="ml">' + esc(tb(m.ko, m.en)) + '</span></button>';
       }).join('') + '</div></div>';
     if(mood){
       var ml = lfL().moods.filter(function(m){ return m.k === mood; })[0];
-      h += '<p class="d-moodsaved">' + esc(t('d_mood_saved', {v:(LANG === 'en' ? ml.en : ml.ko)})) + '</p>';
+      h += '<p class="d-moodsaved">' + esc(t('d_mood_saved', {v:tb(ml.ko, ml.en)})) + '</p>';
     }
   } else {
     h += '<p class="d-line guest-line">' + esc(t('d_guest')) + '</p>';
@@ -3553,6 +3666,12 @@ function lfYear(y){
            ko:STEM_KO[s] + BRANCH_KO[b] + '년',
            en:BRANCH_EN[b] + ' ' + STEM_EN[s] + ' year' };
 }
+function lfGanzhi(yr){
+  if(LANG === 'ko') return yr.ko;
+  if(LANG === 'en') return yr.en;
+  if(lfCJK()) return STEM_HANJA[yr.stem] + BRANCH_HANJA[yr.branch] + '年';
+  return BRANCH_EN[yr.branch] + ' ' + STEM_EN[yr.stem] + ' ' + lfFmt('year_word', 'year');
+}
 function lfRel(p, o){
   var i = LF_ORDER.indexOf(p), j = LF_ORDER.indexOf(o);
   if(i < 0 || j < 0) return 'same';
@@ -3569,12 +3688,16 @@ function lfMonths(n){
   return (Math.round(n * 10) / 10).toFixed(1);
 }
 function lfAmt(n){
+  var num = n < 1.5 ? String(Math.round(n * 4.3)) : lfMonths(n);
   if(LANG === 'en'){
-    if(n < 1.5) return 'about ' + Math.round(n * 4.3) + ' weeks';
-    return lfMonths(n) + ' months';
+    if(n < 1.5) return 'about ' + num + ' weeks';
+    return num + ' months';
   }
-  if(n < 1.5) return '약 ' + Math.round(n * 4.3) + '주분';
-  return lfMonths(n) + '개월치';
+  if(LANG === 'ko'){
+    if(n < 1.5) return '약 ' + num + '주분';
+    return num + '개월치';
+  }
+  return lfFmt(n < 1.5 ? 'amt_w' : 'amt_m', n < 1.5 ? '{n} weeks' : '{n} months').split('{n}').join(num);
 }
 function lfBand(n){
   if(n < 1) return 0;
@@ -3622,14 +3745,14 @@ function lfFillC(s, core){
 }
 function lfThread(d){
   var el = DEC_ELEM[d.src.decision] || 'earth';
-  var N = (LANG === 'en') ? NARR_EN : NARR;
+  var N = tb(NARR, NARR_EN);
   var o = N.el[el];
   var c = o.core;
   function fill(s){ return lfFillC(s, c); }
   return {
     el:el, core:c,
-    name:(LANG === 'en') ? ELEM_EN[el] : ELEM_KO[el],
-    hanja:(LANG === 'en') ? '' : (ELEM_HANJA[el] || ''),
+    name:tb(ELEM_KO, ELEM_EN)[el],
+    hanja:(LANG === 'ko') ? (ELEM_HANJA[el] || '') : '',
     keys:o.keys, nature:o.nature, day:o.day, money:o.money, rest:o.rest,
     born:fill(o.thread.born), past:fill(o.thread.past), now:fill(o.thread.now),
     future:fill(o.thread.future), today:fill(o.thread.today),
@@ -3637,7 +3760,7 @@ function lfThread(d){
   };
 }
 function lfHeadline(d){
-  var pool = (LANG === 'en') ? HEADLINES_EN : HEADLINES;
+  var pool = tb(HEADLINES, HEADLINES_EN);
   var theme = d.src.focus || 'daily';
   var list = [], i;
   for(i = 0; i < pool.length; i++) if(pool[i].t === theme) list.push(pool[i]);
@@ -3646,17 +3769,17 @@ function lfHeadline(d){
     for(i = 0; i < pool.length; i++) list.push(pool[i]);
   }
   var pick = list[lfHash(lfSig(d) + '#head') % list.length];
-  var tail = lfPick((LANG === 'en') ? HEADLINES_TAIL_EN : HEADLINES_TAIL, 'tail', d);
+  var tail = lfPick(tb(HEADLINES_TAIL, HEADLINES_TAIL_EN), 'tail', d);
   return {h:pick.h, h2:pick.h2 || tail};
 }
 function lfArch(d){
   var el = DEC_ELEM[d.src.decision] || 'earth';
-  var A = (LANG === 'en') ? ARCH_EN : ARCH;
+  var A = tb(ARCH, ARCH_EN);
   return (A[el] && A[el][d.src.desire]) ? A[el][d.src.desire] : '';
 }
 function lfRoasts(d){
-  var R = (LANG === 'en') ? ROAST_EN : ROASTS;
-  var F = (LANG === 'en') ? ROAST_FALLBACK_EN : ROAST_FALLBACK;
+  var R = tb(ROASTS, ROAST_EN);
+  var F = tb(ROAST_FALLBACK, ROAST_FALLBACK_EN);
   var hits = [], i;
   for(i = 0; i < R.length; i++){
     var r = R[i];
@@ -3677,7 +3800,7 @@ function lfRoasts(d){
   return out;
 }
 function lfLuck(d, H, pEl){
-  var N = (LANG === 'en') ? NARR_EN : NARR;
+  var N = tb(NARR, NARR_EN);
   var target = {rich:'wealth', time:'birth', warm:'same', fame:'output', new:'press', calm:'birth'}[d.src.desire] || 'wealth';
   var n, hit = 0;
   for(n = 1; n <= 10; n++){ if(lfRel(pEl, lfYear(H.Y + n).el) === target){ hit = n; break; } }
@@ -3691,13 +3814,13 @@ function lfLuck(d, H, pEl){
   if(!tn) tn = hit === 10 ? 9 : hit + 2;
   var ty = H.Y + tn, tq = lfYear(ty);
   return {
-    hit:hit, year:y, ganzhi:(LANG === 'en') ? yr.en : yr.ko,
-    trapYear:ty, trapGanzhi:(LANG === 'en') ? tq.en : tq.ko,
+    hit:hit, year:y, ganzhi:lfGanzhi(yr),
+    trapYear:ty, trapGanzhi:lfGanzhi(tq),
     relLabel:N.rel[target].label
   };
 }
 function lfTrap(d){
-  var T = (LANG === 'en') ? TRAPS_EN : TRAPS;
+  var T = tb(TRAPS, TRAPS_EN);
   var i;
   for(i = 0; i < T.length; i++){
     var hit = false;
@@ -3709,8 +3832,8 @@ function lfTrap(d){
 
 function lfBlocks(d, H){
   var t = H.t, EN = (LANG === 'en'), Y = H.Y;
-  var N = (EN) ? NARR_EN : NARR;
-  var E = (EN) ? ELEM_EN : ELEM_KO;
+  var N = tb(NARR, NARR_EN);
+  var E = tb(ELEM_KO, ELEM_EN);
   var pEl = DEC_ELEM[d.src.decision] || 'earth';
   var wEl = d.desire.el || 'earth';
   var i = LF_ORDER.indexOf(pEl);
@@ -3720,8 +3843,8 @@ function lfBlocks(d, H){
   var elName = E[pEl], wName = E[wEl];
   var th = lfThread(d);
   var yrNow = lfYear(Y), relNow = lfRel(pEl, yrNow.el), relWant = lfRel(pEl, wEl);
-  var yrTxt = EN ? yrNow.en : yrNow.ko, yrName = E[yrNow.el];
-  var adv = (EN ? YEAR_ADVICE_EN : YEAR_ADVICE)[relNow] || '';
+  var yrTxt = lfGanzhi(yrNow), yrName = E[yrNow.el];
+  var adv = tb(YEAR_ADVICE, YEAR_ADVICE_EN)[relNow] || '';
 
   var rows = [
     {k:t('k_born'), v:elName + ' · ' + th.keys},
@@ -3772,9 +3895,9 @@ function lfBlocks(d, H){
 
   /* ---- 생활 계산 ---- */
   var buf = lfBuffer(d);
-  var B = (EN) ? BANK_EN : BANK;
-  var MA = (EN) ? MIND_ALT_EN : MIND_ALT;
-  var TN = (EN) ? TWEAK_NOTE_EN : TWEAK_NOTE;
+  var B = tb(BANK, BANK_EN);
+  var MA = tb(MIND_ALT, MIND_ALT_EN);
+  var TN = tb(TWEAK_NOTE, TWEAK_NOTE_EN);
   var years = [d.y1, d.y3, d.y5, d.y10];
   var items = [], alts = [];
   for(i = 0; i < 4; i++){
@@ -3799,14 +3922,14 @@ function lfBlocks(d, H){
   for(n = 1; n <= 10; n++){
     var yy = Y + n, q = lfYear(yy), rl = lfRel(pEl, q.el);
     cal.push({
-      y:yy, gz:(EN ? q.en : q.ko) + ' · ' + E[q.el], el:E[q.el],
+      y:yy, gz:lfGanzhi(q) + ' · ' + E[q.el], el:E[q.el],
       short:N.rel[rl].short,
       mark:(n === 1 || n === 3 || n === 5 || n === 10) ? t('cal_mark', {n:n}) : ''
     });
     prevRel = rl;
   }
 
-  var TD = (EN) ? TODO_EN : TODO;
+  var TD = tb(TODO, TODO_EN);
   var keys = [];
   function want(k){ if(keys.indexOf(k) < 0) keys.push(k); }
   if(['under5','s56','s67'].indexOf(d.src.sleep) >= 0) want('sleepShort');
@@ -3820,13 +3943,13 @@ function lfBlocks(d, H){
   var todo = keys.slice(0, 3).map(function(k){ return TD[k]; });
   while(todo.length < 3 && todo.indexOf(TD.fallback) < 0) todo.push(TD.fallback);
 
-  var help = (EN ? HELP_EN : HELP)[d.src.relation] || {line:''};
-  var signal = (EN ? SIGNAL_EN : SIGNAL)[d.src.money] || {line:''};
+  var help = tb(HELP, HELP_EN)[d.src.relation] || {line:''};
+  var signal = tb(SIGNAL, SIGNAL_EN)[d.src.money] || {line:''};
 
   return {
     EN:EN, el:th.el, core:th.core, elName:elName, hanja:th.hanja,
     th:th, arch:lfArch(d), head:lfHeadline(d), roasts:lfRoasts(d),
-    soft:lfPick((EN ? ROAST_SOFT_EN : ROAST_SOFT), 'soft', d),
+    soft:lfPick(tb(ROAST_SOFT, ROAST_SOFT_EN), 'soft', d),
     rows:rows, sajuParas:sajuParas, past:past, now:now, gauges:gauges,
     proj:{B:buf, items:items, alts:alts,
           lead:CN.proj + ' ' + d.fixed.now + ' ' + d.money.bridge + ' ' + t('proj_lead')},
@@ -3968,7 +4091,7 @@ function storyText(d, H, B){
   B.sajuParas.forEach(function(p){ L.push(p); });
   sec(t('ch_past')); B.past.forEach(function(p){ L.push(p); });
   sec(t('ch_now')); B.now.forEach(function(p){ L.push(p); });
-  L.push((EN ? 'Four numbers: ' : '네 가지 숫자: ') + B.gauges.map(function(g){ return g.k + ' ' + g.v; }).join(' · '));
+  L.push(lfFmt('story_four', tv('네 가지 숫자: ')) + B.gauges.map(function(g){ return g.k + ' ' + g.v; }).join(' · '));
   L.push(t('roast_title')); B.roasts.forEach(function(x){ L.push('· ' + x); });
   sec(t('ch_proj'));
   L.push(B.proj.lead);
@@ -3987,10 +4110,10 @@ function storyText(d, H, B){
     L.push('· ' + t('proj_k4') + ': ' + a.mind);
     L.push(a.note);
   });
-  L.push((EN ? 'When luck opens: ' : '운이 트이는 때: ') + B.luck.when + ' — ' + B.luck.line);
-  L.push((EN ? 'Watch out for: ' : '조심할 때: ') + B.trap.head + ' — ' + B.trap.line);
-  L.push((EN ? 'Who helps: ' : '도와주는 사람: ') + B.help);
-  L.push((EN ? 'The leak signal: ' : '돈이 새는 신호: ') + B.signal);
+  L.push(lfFmt('story_luck', tv('운이 트이는 때: ')) + B.luck.when + ' — ' + B.luck.line);
+  L.push(lfFmt('story_watch', tv('조심할 때: ')) + B.trap.head + ' — ' + B.trap.line);
+  L.push(lfFmt('story_help', tv('도와주는 사람: ')) + B.help);
+  L.push(lfFmt('story_leak', tv('돈이 새는 신호: ')) + B.signal);
   sec(t('cal_head'));
   B.cal.forEach(function(c){ L.push(c.y + ' ' + c.gz + ' — ' + c.short + (c.mark ? ' (' + c.mark + ')' : '')); });
   L.push('');
@@ -4333,6 +4456,7 @@ function gradeOf(avg){
 }
 function gradeInfo(idx){
   if(LANG==='en'){ var g=GRADES_EN[idx]||GRADES_EN[4]; return {name:g.name,line:g.line}; }
+  if(LANG!=='ko'){ var q=GRADES[idx]||GRADES[4]; return {name:tv(q.name),line:tv(q.line)}; }
   var k=GRADES[idx]||GRADES[4]; return {name:k.name,line:k.line};
 }
 function buildData(src, isFriend){
@@ -4426,7 +4550,7 @@ function ticketHTML(d){
     '</div></div>';
 }
 function compareHTML(my, fr){
-  var C = LANG==='en' ? CMP_LINES_EN : CMP_LINES;
+  var C = tb(CMP_LINES, CMP_LINES_EN);
   var rows = '';
   for(var i=0;i<my.gauges.length;i++){
     var a = my.gauges[i], b = fr.gauges[i];
@@ -4469,9 +4593,9 @@ function bannerHTML(d, mode){
 function actionsHTML(d, mode){
   if(mode==='friend'){
     return '<div class="ticket-wrap reveal">'+ticketHTML(d)+
-      '<div class="actions"><button class="btn primary" type="button" id="start-mine2">'+esc(LANG==='en'?'Make mine and compare':'내 예보 만들고 비교하기')+'</button>' +
+      '<div class="actions"><button class="btn primary" type="button" id="start-mine2">'+esc(lfFmt('friend_make', tv('내 예보 만들고 비교하기')))+'</button>' +
       '<button class="btn" type="button" id="copy-link2">'+esc(t('act_link'))+'</button></div>' +
-      '<p class="note">'+esc(LANG==='en'?'The link you received carries only answer codes and an age band. No name or birth date.':'친구가 보낸 링크에는 답변 코드와 나이대만 담겨 있습니다. 이름·생년월일은 담기지 않습니다.')+'</p></div>';
+      '<p class="note">'+esc(t('b_friend_note'))+'</p></div>';
   }
   return '<div class="ticket-wrap reveal">'+ticketHTML(d)+
     '<div class="actions">' +
@@ -4522,10 +4646,10 @@ function plainText(d){
   var H = {esc:esc, t:t, LANG:LANG, Y:Y};
   var B = lfBlocks(d, H);
   var L = [];
-  L.push((LANG==='en'?'Life Forecast':'인생예보')+' · '+d.y0+' → '+d.y10);
+  L.push(t('p_fc')+' · '+d.y0+' → '+d.y10);
   L.push(B.head.h);
   L.push(B.head.h2);
-  L.push((LANG==='en'?'Type: ':'한마디로: ')+B.arch);
+  L.push(lfFmt('story_type', tv('한마디로: '))+B.arch);
   L.push('');
   L = L.concat(storyText(d, H, B));
   return L.join('\n');
@@ -4637,7 +4761,7 @@ function wireResult(d, mode){
 
   var cc = $('#cmp-copy');
   if(cc) cc.addEventListener('click', function(){
-    var meL = LANG==='en'?'Me':'나', frL = LANG==='en'?'Friend':'친구';
+    var meL = t('cmp_me'), frL = t('cmp_fr');
     var body = meL+' · '+d.headline+' ('+d.grade.name+')\n'+frL+' · '+FRIEND.headline+' ('+FRIEND.grade.name+')\n\n' +
       d.gauges.map(function(g,i){ return g.k+' — '+meL+' '+g.v+' / '+frL+' '+FRIEND.gauges[i].v; }).join('\n') +
       '\n\n'+t('p_src')+location.href.split('#')[0];
@@ -4749,7 +4873,7 @@ function makeImage(d){
     x.strokeStyle = 'rgba(255,255,255,.16)'; x.lineWidth = 1.2;
     x.beginPath(); x.moveTo(pad+10,tly); x.lineTo(W-pad-10,tly); x.stroke();
     var years = [d.y0,d.y1,d.y3,d.y5,d.y10];
-    var labels = LANG==='en' ? ['Now','1y','3y','5y','10y'] : ['지금','1년','3년','5년','10년'];
+    var labels = LANG==='ko' ? ['지금','1년','3년','5년','10년'] : (LANG==='en' ? ['Now','1y','3y','5y','10y'] : lfFmt('canvas', ['Now','1y','3y','5y','10y']));
     for(var n=0;n<5;n++){
       var px = pad + 10 + (W - pad*2 - 20) * (n/4);
       var isEnd = n===0||n===4;
@@ -4770,7 +4894,7 @@ function makeImage(d){
     x.beginPath(); x.moveTo(pad,H-84); x.lineTo(W-pad,H-84); x.stroke();
 
     x.fillStyle = 'rgba(190,194,215,.9)'; x.font = '700 20px ' + sans;
-    x.fillText(LANG==='en'?'Life Forecast':'인생예보', pad, H-48);
+    x.fillText(t('p_fc'), pad, H-48);
     x.textAlign = 'right'; x.fillStyle = 'rgba(150,155,180,.8)'; x.font = '500 18px ' + sans;
     x.fillText(t('img_note'), W - pad, H-48);
     x.textAlign = 'left';
@@ -4783,7 +4907,7 @@ function makeImage(d){
       var url = URL.createObjectURL(blob);
       var a = document.createElement('a');
       a.href = url;
-      a.download = '인생예보_'+d.y0+'.png';
+      a.download = lfFmt('dl_name', 'Life Forecast_')+d.y0+'.png';
       document.body.appendChild(a); a.click(); document.body.removeChild(a);
       setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
       toast(t('t_imgok'));
@@ -4867,12 +4991,30 @@ function onScroll(){
 var LANG_KEY='lf_lang';
 var STATIC_NODES=null;
 
+function normLang(tag){
+  if(!tag) return '';
+  tag = String(tag).toLowerCase().replace(/_/g,'-');
+  if(tag.indexOf('ko')===0) return 'ko';
+  if(tag.indexOf('en')===0) return 'en';
+  if(tag.indexOf('ja')===0) return 'ja';
+  if(tag.indexOf('zh')===0) return /(hant|tw|hk|mo)/.test(tag) ? 'zh-TW' : 'zh-CN';
+  if(tag.indexOf('es')===0) return 'es';
+  if(tag.indexOf('pt')===0) return 'pt';
+  if(tag.indexOf('fr')===0) return 'fr';
+  if(tag.indexOf('de')===0) return 'de';
+  if(tag==='id'||tag.indexOf('id-')===0||tag==='in'||tag.indexOf('in-')===0) return 'id';
+  return '';
+}
 function detectLang(){
+  if(window.LF_LANG0) return window.LF_LANG0;
+  var m=location.search.match(/[?&]lang=([A-Za-z-]+)/);
+  if(m){ var q=normLang(decodeURIComponent(m[1])); if(q) return q; }
   var saved=null;
   try{ saved=localStorage.getItem(LANG_KEY); }catch(e){}
-  if(saved==='ko'||saved==='en') return saved;
-  var n=(navigator.language||navigator.userLanguage||'en').toLowerCase();
-  return n.indexOf('ko')===0 ? 'ko' : 'en';
+  if(saved && LANGS.indexOf(saved)>=0) return saved;
+  var list=(navigator.languages && navigator.languages.length)?navigator.languages:[navigator.language||navigator.userLanguage||'en'];
+  for(var i=0;i<list.length;i++){ var l=normLang(list[i]); if(l) return l; }
+  return 'en';
 }
 function collectTextNodes(){
   var arr=[];
@@ -4883,7 +5025,7 @@ function collectTextNodes(){
       if(!p) return NodeFilter.FILTER_REJECT;
       var tag=p.nodeName;
       if(tag==='SCRIPT'||tag==='STYLE'||tag==='NOSCRIPT'||tag==='TEXTAREA') return NodeFilter.FILTER_REJECT;
-      if(p.closest && (p.closest('#lang-switch')||p.closest('#result'))) return NodeFilter.FILTER_REJECT;
+      if(p.closest && (p.closest('.lang-pick')||p.closest('#result'))) return NodeFilter.FILTER_REJECT;
       if(!n.nodeValue || !n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
       return NodeFilter.FILTER_ACCEPT;
     }
@@ -4891,30 +5033,37 @@ function collectTextNodes(){
   var n; while((n=walker.nextNode())) arr.push({node:n, ko:n.nodeValue});
   return arr;
 }
+function trText(lang, core){
+  if(lang==='ko') return core;
+  if(lang==='en') return (STR_EN[core]!==undefined ? STR_EN[core] : core);
+  var p=(window.LF_I18N && window.LF_I18N[lang]) || null;
+  if(p && p.dict[core]!=null) return p.dict[core];
+  if(STR_EN[core]!==undefined && STR_EN[core]!=='') return STR_EN[core];
+  return core;
+}
 function applyStatic(lang){
   if(!STATIC_NODES) STATIC_NODES=collectTextNodes();
+  var pack=(window.LF_I18N && window.LF_I18N[lang]) || null;
   for(var i=0;i<STATIC_NODES.length;i++){
     var it=STATIC_NODES[i], v=it.ko;
-    if(lang==='en'){
-      var lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim();
-      var tr=STR_EN[core];
-      it.node.nodeValue = lead + (tr!==undefined?tr:core) + trail;
-    } else {
-      it.node.nodeValue = v;
-    }
+    var lead=v.match(/^\s*/)[0], trail=v.match(/\s*$/)[0], core=v.trim();
+    it.node.nodeValue = lead + trText(lang, core) + trail;
   }
   var h1=document.querySelector('.hero h1');
   if(h1) h1.innerHTML = lang==='en'
     ? 'Ten years ahead,<br><span class="grad">read from today</span>'
-    : '지금의 나로<br><span class="grad">10년 뒤</span>를 읽습니다';
+    : (lang==='ko' ? '지금의 나로<br><span class="grad">10년 뒤</span>를 읽습니다'
+                   : ((pack && pack.html && pack.html['.hero h1']) || 'Ten years ahead,<br><span class="grad">read from today</span>'));
   var hn=document.querySelector('.hero-note');
   if(hn) hn.innerHTML = lang==='en'
     ? 'No typing needed. Tap the chips you like — <b>one each</b>. Answers stay in this browser, so tomorrow it will not ask again.'
-    : '글자를 칠 필요 없어요. 끌리는 칸을 <b>한 번씩</b> 누르면 됩니다. 답은 이 브라우저에 남아, 내일 다시 열면 다시 묻지 않습니다.';
+    : (lang==='ko' ? '글자를 칠 필요 없어요. 끌리는 칸을 <b>한 번씩</b> 누르면 됩니다. 답은 이 브라우저에 남아, 내일 다시 열면 다시 묻지 않습니다.'
+                   : ((pack && pack.html && pack.html['.hero-note']) || ''));
   var ml=document.querySelector('#mbti-label');
   if(ml) ml.innerHTML = lang==='en'
     ? 'MBTI <span style="color:var(--dim);font-weight:400;font-size:13px">· optional — the result is the same without it</span>'
-    : 'MBTI <span style="color:var(--dim);font-weight:400;font-size:13px">· 없어도 결과는 같습니다</span>';
+    : (lang==='ko' ? 'MBTI <span style="color:var(--dim);font-weight:400;font-size:13px">· 없어도 결과는 같습니다</span>'
+                   : ((pack && pack.html && pack.html['#mbti-label']) || 'MBTI'));
   var HTML_BI = {
     '#hero-lede': {
       ko:'열두 번 고르면 한 편의 이야기가 나옵니다. 지나온 길에서 출발해 지금의 하루와 통장, 그리고 1년·3년·5년·10년 뒤의 방 안까지. 한 번 풀면 내일부터는 <b>오늘의 예보</b>가 여기서 기다립니다.',
@@ -4937,39 +5086,78 @@ function applyStatic(lang){
   };
   for(var hk in HTML_BI){
     var hn2 = document.querySelector(hk);
-    if(hn2) hn2.innerHTML = HTML_BI[hk][lang] || HTML_BI[hk].ko;
+    if(!hn2) continue;
+    hn2.innerHTML = (lang==='ko') ? HTML_BI[hk].ko
+                   : (lang==='en') ? HTML_BI[hk].en
+                   : ((pack && pack.html && pack.html[hk]) || HTML_BI[hk].en);
   }
   document.documentElement.lang = lang;
-  document.title = lang==='en'
-    ? 'Life Forecast — from today’s forecast to ten years out'
-    : '인생예보 — 오늘의 예보에서 10년 뒤까지';
+  var uSel = {by:'sel_year', bm:'sel_month', bd:'sel_day'};
+  for(var uk in uSel){
+    var uel = document.getElementById(uk);
+    if(!uel) continue;
+    var ulab = (lang==='en') ? UI_EN[uSel[uk]] : (lang==='ko' ? UI_KO[uSel[uk]] : ((pack && pack.ui && pack.ui[uSel[uk]]) || UI_EN[uSel[uk]]));
+    if(ulab) uel.setAttribute('aria-label', ulab);
+  }
+  var desc = '';
+  if(lang==='en'){
+    document.title = 'Life Forecast — from today’s forecast to ten years out';
+    desc = 'Twelve taps, one story — the road behind, today’s day and account, and the room at one, three, five and ten years. A new daily forecast every morning, no sign-up.';
+  } else if(lang==='ko'){
+    document.title = '인생예보 — 오늘의 예보에서 10년 뒤까지';
+    desc = '열두 번 고르면 한 편의 이야기. 지나온 길과 오늘의 하루, 통장의 두께, 그리고 1·3·5·10년 뒤의 방 안까지. 한 번 풀면 매일 아침 오늘의 예보가 기다립니다. 가입 없이 3분.';
+  } else if(pack && pack.meta){
+    document.title = pack.meta.title;
+    desc = pack.meta.desc;
+  }
   var md=document.querySelector('meta[name="description"]');
-  if(md) md.setAttribute('content', lang==='en'
-    ? 'Twelve taps, one story — the road behind, today’s day and account, and the room at one, three, five and ten years. A new daily forecast every morning, no sign-up.'
-    : '열두 번 고르면 한 편의 이야기. 지나온 길과 오늘의 하루, 통장의 두께, 그리고 1·3·5·10년 뒤의 방 안까지. 한 번 풀면 매일 아침 오늘의 예보가 기다립니다. 가입 없이 3분.');
-  var btns=document.querySelectorAll('#lang-switch button');
-  for(var b=0;b<btns.length;b++) btns[b].classList.toggle('on', btns[b].getAttribute('data-lang')===lang);
+  if(md && desc) md.setAttribute('content', desc);
+  if(desc){
+    var metas=[['meta[property="og:title"]',document.title],['meta[property="og:description"]',desc],
+               ['meta[name="twitter:title"]',document.title],['meta[name="twitter:description"]',desc]];
+    for(var mi=0;mi<metas.length;mi++){
+      var el2=document.querySelector(metas[mi][0]);
+      if(el2) el2.setAttribute('content', metas[mi][1]);
+    }
+    var ogLoc=document.querySelector('meta[property="og:locale"]');
+    if(ogLoc) ogLoc.setAttribute('content', ({ko:'ko_KR',en:'en_US',ja:'ja_JP','zh-CN':'zh_CN','zh-TW':'zh_TW',es:'es_ES',pt:'pt_BR',fr:'fr_FR',de:'de_DE',id:'id_ID'})[lang] || 'en_US');
+  }
+  var lsSel=document.getElementById('lang-select');
+  if(lsSel && lsSel.value!==lang) lsSel.value=lang;
   var wm=document.getElementById('wv-msg');
   if(wm) wm.textContent = t('w_title');
 }
+function loadLang(lang, cb){
+  if(window.LF_I18N && window.LF_I18N[lang]){ if(cb) cb(); return; }
+  var s=document.createElement('script');
+  s.src='i18n/'+lang+'.js';
+  s.onload=function(){ if(cb) cb(); };
+  s.onerror=function(){ if(cb) cb(); };
+  document.head.appendChild(s);
+}
 function setLang(lang){
-  if(lang!== 'ko' && lang!=='en') return;
-  LANG=lang;
-  try{ localStorage.setItem(LANG_KEY,lang); }catch(e){}
-  applyStatic(lang);
-  var keep={by:S.by,bm:S.bm,bd:S.bd,mbti:S.mbti};
-  buildSelects();
-  if(keep.by) $('#by').value=keep.by;
-  if(keep.bm) $('#bm').value=keep.bm;
-  fillDays();
-  if(keep.bd) $('#bd').value=keep.bd;
-  if(keep.mbti) $('#mbti').value=keep.mbti;
-  refreshGate();
-  if($('#result').classList.contains('on')){
-    if(FRIEND && !isReady()) renderFriend();
-    else if(isReady()) renderOwn(true);
+  if(LANGS.indexOf(lang) < 0) return;
+  function apply(){
+    LANG=lang;
+    TB_CACHE={};
+    try{ localStorage.setItem(LANG_KEY,lang); }catch(e){}
+    applyStatic(lang);
+    var keep={by:S.by,bm:S.bm,bd:S.bd};
+    buildSelects();
+    if(keep.by) $('#by').value=keep.by;
+    if(keep.bm) $('#bm').value=keep.bm;
+    fillDays();
+    if(keep.bd) $('#bd').value=keep.bd;
+    if(S.mbti) $('#mbti').value=S.mbti;
+    refreshGate();
+    if($('#result').classList.contains('on')){
+      if(FRIEND && !isReady()) renderFriend();
+      else if(isReady()) renderOwn(true);
+    }
+    renderDaily();
   }
-  renderDaily();
+  if(lang!=='ko' && lang!=='en') loadLang(lang, apply);
+  else apply();
 }
 
 /* ---------- init ---------- */
@@ -5054,10 +5242,9 @@ function init(){
   $('#start-btn').addEventListener('click', function(){
     document.getElementById('q-start').scrollIntoView({behavior:'smooth'});
   });
-  var ls=document.getElementById('lang-switch');
-  if(ls) ls.addEventListener('click', function(e){
-    var b=e.target.closest('button'); if(!b) return;
-    var l=b.getAttribute('data-lang');
+  var ls=document.getElementById('lang-select');
+  if(ls) ls.addEventListener('change', function(){
+    var l=ls.value;
     if(l && l!==LANG) setLang(l);
   });
   $('#clear').addEventListener('click', clearSaved);

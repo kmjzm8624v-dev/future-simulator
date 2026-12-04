@@ -1190,7 +1190,6 @@ select option{background:#FFFDFB;color:#372E4F}
   border:1px solid rgba(255,255,255,.95);box-shadow:var(--shadow);
   max-width:372px;margin:0 auto;
 }
-.pc-wx{position:absolute;right:-20px;top:33%;font-size:130px;line-height:1;opacity:.09;filter:saturate(1.1);pointer-events:none}
 .pc-trait{font-family:var(--serif);font-size:clamp(12px,3.3vw,14px);line-height:1.7;color:#5F5678;margin-top:12px}
 .pc-om{margin-top:14px}
 .pc-om-h{font-size:9px;letter-spacing:.2em;color:#A5713F;font-weight:800}
@@ -5618,7 +5617,6 @@ function pcHTML(d){
   var h = '<section class="pc-sec reveal" id="pc-sec">';
   h += '<div class="pc-head"><h4>' + esc(t('pc_title')) + '</h4><p>' + esc(t('pc_sub')) + '</p></div>';
   h += '<div class="pc-frame"><div class="pc" id="photo-card">';
-  h += '<span class="pc-wx" aria-hidden="true">' + (P.dm ? P.dm.info.icon : '🌤️') + '</span>';
   h += '<div class="pc-top"><span>LIFE FORECAST</span><span class="pc-y">' + P.y0 + ' → ' + P.y10 + '</span></div>';
   h += '<div class="pc-rule"></div>';
   h += '<div class="pc-h">' + esc(P.head) + '</div>';

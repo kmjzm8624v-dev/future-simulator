@@ -6,3 +6,6 @@ window.LF_I18N=window.LF_I18N||{};window.LF_I18N["id"]={"ui":{"sel_year":"Tahun 
 
 /* v7 element names */
 (function(){var p=window.LF_I18N&&window.LF_I18N["id"];if(!p)return;var u={"el_wood":"kayu","el_fire":"api","el_earth":"tanah","el_metal":"logam","el_water":"air"};for(var k in u){p.ui[k]=u[k];}})();
+
+/* v7 q2 help */
+(function(){var p=window.LF_I18N&&window.LF_I18N["id"];if(!p)return;p.dict["사주를 볼 때도 생년월일부터 보죠. 나이·10년 뒤 연도와 사주 한 조각(일진·오행)을 세는 데 씁니다. 공유 링크에는 나이대만 담깁니다."]="Pembacaan juga dimulai dari tanggal lahir. Di sini tanggal itu hanya dipakai untuk menghitung usia, tahun sepuluh tahun lagi, dan sepotong peta dirimu (hari dan elemen). Tautan berbagi hanya membawa kelompok usia.";})();

@@ -6,3 +6,6 @@ window.LF_I18N=window.LF_I18N||{};window.LF_I18N["ja"]={"ui":{"sel_year":"生ま
 
 /* v7 element names */
 (function(){var p=window.LF_I18N&&window.LF_I18N["ja"];if(!p)return;var u={"el_wood":"木","el_fire":"火","el_earth":"土","el_metal":"金","el_water":"水"};for(var k in u){p.ui[k]=u[k];}})();
+
+/* v7 q2 help */
+(function(){var p=window.LF_I18N&&window.LF_I18N["ja"];if(!p)return;p.dict["사주를 볼 때도 생년월일부터 보죠. 나이·10년 뒤 연도와 사주 한 조각(일진·오행)을 세는 데 씁니다. 공유 링크에는 나이대만 담깁니다."]="鑑定も生年月日から始まりますね。ここでは年齢・10年後の年、そして四柱のひとかけら（日辰・五行）を数えるのに使います。共有リンクには年齢層だけが入ります。";})();

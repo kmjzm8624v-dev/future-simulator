@@ -6,3 +6,6 @@ window.LF_I18N=window.LF_I18N||{};window.LF_I18N["es"]={"ui":{"sel_year":"Año d
 
 /* v7 element names */
 (function(){var p=window.LF_I18N&&window.LF_I18N["es"];if(!p)return;var u={"el_wood":"madera","el_fire":"fuego","el_earth":"tierra","el_metal":"metal","el_water":"agua"};for(var k in u){p.ui[k]=u[k];}})();
+
+/* v7 q2 help */
+(function(){var p=window.LF_I18N&&window.LF_I18N["es"];if(!p)return;p.dict["사주를 볼 때도 생년월일부터 보죠. 나이·10년 뒤 연도와 사주 한 조각(일진·오행)을 세는 데 씁니다. 공유 링크에는 나이대만 담깁니다."]="También una lectura empieza por la fecha de nacimiento. Aquí solo se usa para calcular tu edad, el año dentro de diez y un trozo de tu carta (día y elemento). El enlace compartido solo lleva el rango de edad.";})();

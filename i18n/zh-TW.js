@@ -6,3 +6,6 @@ window.LF_I18N=window.LF_I18N||{};window.LF_I18N["zh-TW"]={"ui":{"sel_year":"出
 
 /* v7 element names */
 (function(){var p=window.LF_I18N&&window.LF_I18N["zh-TW"];if(!p)return;var u={"el_wood":"木","el_fire":"火","el_earth":"土","el_metal":"金","el_water":"水"};for(var k in u){p.ui[k]=u[k];}})();
+
+/* v7 q2 help */
+(function(){var p=window.LF_I18N&&window.LF_I18N["zh-TW"];if(!p)return;p.dict["사주를 볼 때도 생년월일부터 보죠. 나이·10년 뒤 연도와 사주 한 조각(일진·오행)을 세는 데 씁니다. 공유 링크에는 나이대만 담깁니다."]="看四柱也是從出生日期開始的。這裡只用來計算年齡、十年後的年份和一點四柱資訊（日辰·五行）。分享連結裡只帶年齡層。";})();

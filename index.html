@@ -1698,9 +1698,10 @@ window.lfChannel = (function(){
   return (src || 'referral') + ((med && med !== src) ? '-' + med : '');
 })();
 window.goatcounter = window.goatcounter || {};
+/* GoatCounter는 페이지뷰 경로에서 ?뒤를 잘라내므로, 경로는 페이지만 남기고
+   채널은 아래 본문에서 'landing_<채널>' 이벤트로 따로 보낸다. */
 window.goatcounter.path = function(p){
-  var base = String(p == null ? '' : p).split('?')[0].split('#')[0] || '/';
-  return window.lfChannel ? base + '?ch=' + window.lfChannel : base;
+  return String(p == null ? '' : p).split('?')[0].split('#')[0] || '/';
 };
 </script>
 
@@ -6565,6 +6566,7 @@ function init(){
   var eb = $('.eyebrow'); if(eb) eb.textContent = 'Life Forecast · ' + Y;
 
   FRIEND = readHash();
+  if(window.lfChannel) lfCount('landing_' + window.lfChannel, 'channel landing · ' + window.lfChannel);
   if(FRIEND) lfCount(FRIEND.glimpse ? 'friend-open-glimpse' : 'friend-open', 'friend link opened');
   renderDaily();
   if(FRIEND){

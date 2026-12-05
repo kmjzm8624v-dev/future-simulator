@@ -1243,11 +1243,11 @@ select option{background:#FFFDFB;color:#372E4F}
   .wiz-head{top:56px}
 }
 /* ---------- design picker (Classic / Ticket / Noir) ---------- */
-.theme-bar{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.10);border-radius:999px;background:rgba(255,255,255,.04)}
-.theme-btn{display:inline-block;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9EA3B4;text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
-.theme-btn:hover{color:#F4F0E8}
-.theme-btn[aria-current]{color:#0B0A12;font-weight:700;background:linear-gradient(100deg,#FFD9A0,#FFA8C2 62%,#B7ACFF)}
-.theme-btn:focus-visible{outline:2px solid #B9AEFF;outline-offset:2px}
+.theme-bar{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.60)}
+.theme-btn{display:inline-block;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
+.theme-btn:hover{color:var(--ink)}
+.theme-btn[aria-current]{color:#3A2B3F;font-weight:700;background:linear-gradient(100deg,#FFD9A0,#FFA8C2 62%,#B7ACFF)}
+.theme-btn:focus-visible{outline:2px solid #8E77E8;outline-offset:2px}
 @media (max-width:560px){
   .theme-bar{padding:2px;gap:1px}
   .theme-btn{padding:3px 7px;font-size:9.5px;letter-spacing:.01em}

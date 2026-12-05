@@ -541,6 +541,10 @@ select option{background:#12141E;color:#EEEBE4}
 
 /* misc */
 .disclaim{margin:22px 0 0;border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px 16px;font-size:12px;color:var(--dim);line-height:1.75;background:rgba(255,255,255,.02)}
+.fb-line{margin:18px 0 0;text-align:center;line-height:1}
+.fb-line a{display:inline-flex;align-items:center;gap:5px;font-size:12px;letter-spacing:-.01em;color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px;transition:color .16s,border-color .16s}
+.fb-line a:hover,.fb-line a:focus-visible{color:var(--ink);border-color:currentColor}
+.fb-line svg{width:12px;height:12px;flex:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .top-note{font-size:11.5px;color:var(--dim);text-align:center;margin:18px auto 0;max-width:520px;line-height:1.6}
 .mini-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
@@ -1676,6 +1680,29 @@ select option{background:#FFFDFB;color:#372E4F}
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="weaving" aria-hidden="true"><div class="wv"><div class="wv-ring"></div><p id="wv-msg">이야기를 엮는 중</p><p class="sub">잠시만 기다려 주세요</p></div></div>
 
+
+<!-- 유입 채널 라벨: utm_source·utm_medium·ref 같은 값에서 짧은 라벨만 뽑는다.
+     쿠키도 저장소도 쓰지 않고, 지금 주소창에 적힌 값만 읽는다. -->
+<script>
+window.lfChannel = (function(){
+  function q(n){
+    var m = String(location.search || '').match(new RegExp('[?&]' + n + '=([^&]*)'));
+    if(!m) return '';
+    var v = m[1].replace(/\+/g, ' ');
+    try{ v = decodeURIComponent(v); }catch(e){}
+    return String(v).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 24);
+  }
+  var src = q('utm_source') || q('ref') || q('src') || q('source');
+  var med = q('utm_medium');
+  if(!src && !med) return '';
+  return (src || 'referral') + ((med && med !== src) ? '-' + med : '');
+})();
+window.goatcounter = window.goatcounter || {};
+window.goatcounter.path = function(p){
+  var base = String(p == null ? '' : p).split('?')[0].split('#')[0] || '/';
+  return window.lfChannel ? base + '?ch=' + window.lfChannel : base;
+};
+</script>
 
 <script data-goatcounter="https://life-forecast-kr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
@@ -3603,6 +3630,7 @@ var UI_KO = {
   tk_depart:'출발', tk_arrive:'도착', tk_seat:'사는 곳', tk_bag:'가방', tk_fc:'예보',
   tk_fixed:'숨만 쉬어도 나가는 돈 ', tk_sleep:'잠 ',
   act_img:'이미지로 저장', act_story:'이야기 복사', act_link:'링크 복사', act_again:'다시 해보기',
+  fb_link:'한 줄 후기 남기기',
   act_note:'이 버튼은 1080×1350 카드로 저장해요. 스토리용 세로 카드는 위의 「인생예보 요약 카드」에서 1080×1920으로 만들 수 있습니다. 링크를 복사하면 같은 결과가 그대로 열리고, 받은 사람은 자기 결과와 견줘 볼 수 있습니다.',
   d_result:'이 결과는 고른 답을 조합한 가상의 이야기예요. 미래를 맞히거나 보장하지 않고, 의학·재무·법률·진로 판단의 근거도 아닙니다. 소원을 이루는 건 언제나 당신 쪽입니다.',
   cmp_title:'우리 둘의 인생 비교', cmp_sub:'같은 질문, 다른 답. 우열이 아니라 차이예요.',
@@ -3748,6 +3776,7 @@ var UI_EN = {
   tk_depart:'Departure', tk_arrive:'Arrival', tk_seat:'Home', tk_bag:'Bag', tk_fc:'Forecast',
   tk_fixed:'bills ', tk_sleep:'sleep ',
   act_img:'Save as image', act_story:'Copy story', act_link:'Copy link', act_again:'Start over',
+  fb_link:'Leave quick feedback',
   act_note:'This button saves a 1080×1350 card. For a story-sized one, use the summary card above (1080×1920). Copying the link reopens the same result, and whoever receives it can compare theirs.',
   d_result:'This result is a story assembled from the answers you picked. It does not predict or guarantee the future, and is not a basis for medical, financial, legal or career decisions. What comes true is always up to you.',
   cmp_title:'Our two lives, side by side', cmp_sub:'Same questions, different answers. Not better or worse — different.',
@@ -4721,6 +4750,9 @@ var LF_CLEARED = false;
 
 function lfBaseUrl(){ return location.href.split('#')[0].split('?')[0]; }
 
+/* 익명 한 줄 후기 — 구글 폼(이메일 수집 안 함, 로그인 불필요) */
+var LF_FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSdw2aSa2ssy1Fd2cOlmD4ITrbkPP-URSk2WAJQKwfoFEVPpZw/viewform';
+
 /* GoatCounter 이벤트 — 스크립트가 막혔거나 없으면 보내지 않는다.
    count.js는 async라서 첫 화면 이벤트가 먼저 생길 수 있으므로, 준비될 때까지 몇 번 다시 보낸다. */
 var LF_Q = [];
@@ -4734,6 +4766,13 @@ function lfFlush(attempt){
   if(attempt < 8) setTimeout(function(){ lfFlush(attempt + 1); }, 700);
 }
 function lfCount(path, title){
+  lfSend(path, title);
+  var ch = window.lfChannel || '';
+  if(ch && (LF_CH_EV[path] || path.indexOf('type_') === 0)){
+    lfSend(path + '_' + ch, (title || path) + ' · ' + ch);
+  }
+}
+function lfSend(path, title){
   var item = {path:path, title:title || path, event:true};
   if(window.goatcounter && window.goatcounter.count){
     try{ window.goatcounter.count(item); }catch(e){}
@@ -4741,6 +4780,33 @@ function lfCount(path, title){
   }
   LF_Q.push(item);
   if(LF_Q.length === 1) setTimeout(function(){ lfFlush(0); }, 700);
+}
+
+/* 채널이 붙은 방문에서만 같은 이벤트를 '이벤트_채널'로 한 번 더 보낸다.
+   기존 이름은 그대로 두어 지금까지 쌓인 수치가 끊기지 않는다. */
+var LF_CH_EV = {'complete-12':1,'share-click':1,'share-story':1,'share-link':1,'share-gap':1,
+  'share-daily':1,'save-card':1,'feedback-click':1,'result-restored':1};
+
+/* 결과의 성향 요약 코드 — 네 숫자의 구간(1~4)과 등급(A~E)만 쓴다.
+   답의 원문도, 생년월일도 담지 않는 익명 라벨이다. */
+function lfTypeCode(d){
+  if(!d || !d.gauges) return '';
+  var band = '';
+  for(var i = 0; i < d.gauges.length && i < 4; i++){
+    var v = d.gauges[i].v;
+    band += (v < 35 ? 1 : (v < 55 ? 2 : (v < 75 ? 3 : 4)));
+  }
+  var gi = (typeof d.gradeIdx === 'number') ? d.gradeIdx : 4;
+  var g = 'ABCDE'.charAt(gi) || 'E';
+  return band + '-' + g.toLowerCase();
+}
+function lfCountResult(d, restored){
+  if(restored){
+    lfCount('result-restored', 'saved result viewed');
+    return;
+  }
+  var code = lfTypeCode(d);
+  if(code) lfCount('type_' + code, 'type ' + code);
 }
 
 function lfB64(s){
@@ -5229,6 +5295,7 @@ function resultHTML(d, mode){
     '<div class="small">'+esc(t('q_small'))+'</div></div>';
   h += actionsHTML(d, mode);
   if(mode==='own') h += '<p class="res-install">'+esc(t('res_install'))+'</p>';
+  if(mode==='own') h += '<p class="fb-line"><a id="fb-link" href="'+LF_FEEDBACK+'" target="_blank" rel="noopener noreferrer">'+esc(t('fb_link'))+'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></p>';
   h += '<p class="disclaim">'+esc(t('d_result'))+'</p>';
   return h;
 }
@@ -5357,6 +5424,9 @@ function wireResult(d, mode){
     $('#result').innerHTML = '';
     document.getElementById('q-start').scrollIntoView({behavior:'smooth'});
   });
+
+  var fbl = $('#fb-link');
+  if(fbl) fbl.addEventListener('click', function(){ lfCount('feedback-click', 'one-line feedback'); });
 
   var cc = $('#cmp-copy');
   if(cc) cc.addEventListener('click', function(){
@@ -6427,6 +6497,7 @@ function renderSaved(){
   var f = $('#form'); if(f) f.classList.add('saved');
   document.body.classList.add('has-saved');
   renderDaily();
+  lfCountResult(d, true);
 }
 
 function init(){
@@ -6456,7 +6527,7 @@ function init(){
     if(!isReady()) return;
     lfCount('complete-12', 'completed twelve');
     if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-      renderOwn(false); store(); return;
+      renderOwn(false); store(); lfCountResult(OWNDATA, false); return;
     }
     var wv = $('#weaving'), msg = $('#wv-msg');
     var lines = [t('w1'),t('w2'),t('w3'),t('w4')];
@@ -6465,7 +6536,7 @@ function init(){
     var timer = setInterval(function(){ i++; if(i<lines.length) msg.textContent = lines[i]; }, 380);
     setTimeout(function(){
       clearInterval(timer); wv.classList.remove('on'); document.body.style.overflow = '';
-      renderOwn(false); store();
+      renderOwn(false); store(); lfCountResult(OWNDATA, false);
     }, 1500);
   });
 

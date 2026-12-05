@@ -1242,6 +1242,20 @@ select option{background:#FFFDFB;color:#372E4F}
   .form,#result,.trust{padding-left:0;padding-right:0}
   .wiz-head{top:56px}
 }
+/* ---------- design picker (Classic / Ticket / Noir) ---------- */
+.theme-bar{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.10);border-radius:999px;background:rgba(255,255,255,.04)}
+.theme-btn{display:inline-block;padding:4px 9px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#9EA3B4;text-decoration:none;white-space:nowrap;transition:color .15s,background .15s}
+.theme-btn:hover{color:#F4F0E8}
+.theme-btn[aria-current]{color:#0B0A12;font-weight:700;background:linear-gradient(100deg,#FFD9A0,#FFA8C2 62%,#B7ACFF)}
+.theme-btn:focus-visible{outline:2px solid #B9AEFF;outline-offset:2px}
+@media (max-width:560px){
+  .theme-bar{padding:2px;gap:1px}
+  .theme-btn{padding:3px 7px;font-size:9.5px;letter-spacing:.01em}
+}
+@media (max-width:430px){
+  .brand small{display:none}
+  .head-right{gap:6px}
+}
 
 </style>
 <script>
@@ -1285,6 +1299,11 @@ select option{background:#FFFDFB;color:#372E4F}
 <header class="topbar">
   <a class="brand" href="#top" style="text-decoration:none;color:inherit"><span class="dot"></span>인생예보<small>LIFE FORECAST</small></a>
   <div class="head-right">
+    <nav class="theme-bar" id="theme-pick" aria-label="디자인 선택">
+      <a class="theme-btn" href="/" data-theme="classic" aria-current="page">Classic</a>
+      <a class="theme-btn" href="/b/" data-theme="b">Ticket</a>
+      <a class="theme-btn" href="/c/" data-theme="c">Noir</a>
+    </nav>
     <div class="lang-pick">
       <select id="lang-select" aria-label="Language" title="Language">
         <option value="ko" lang="ko">한국어</option>
@@ -1302,6 +1321,49 @@ select option{background:#FFFDFB;color:#372E4F}
     <div class="counter" id="counter"><b>0</b> / 12</div>
   </div>
 </header>
+
+<script>
+/* 디자인 선택 바 — 누른 디자인을 먼저 기록하고, ?쿼리(UTM)를 그대로 들고 이동한다. */
+(function(){
+  var bar = document.getElementById('theme-pick');
+  if(!bar) return;
+  var Q = [];
+  function send(path, title){
+    var item = {path: path, title: title || path, event: true};
+    if(window.goatcounter && window.goatcounter.count){
+      try{ window.goatcounter.count(item); }catch(e){}
+      return;
+    }
+    Q.push(item);
+  }
+  function flush(){
+    if(!(window.goatcounter && window.goatcounter.count)) return;
+    var q = Q; Q = [];
+    for(var i = 0; i < q.length; i++){ try{ window.goatcounter.count(q[i]); }catch(e){} }
+  }
+  bar.addEventListener('click', function(e){
+    var a = e.target && e.target.closest ? e.target.closest('a[data-theme]') : null;
+    if(!a) return;
+    e.preventDefault();
+    var theme = a.getAttribute('data-theme');
+    var href = a.getAttribute('href');
+    var EV = {classic: 'theme-pick_classic', b: 'theme-pick_b', c: 'theme-pick_c'};
+    var ev = EV[theme] || ('theme-pick_' + theme);
+    send(ev, 'theme pick → ' + theme);
+    send(ev + '_a', 'theme pick → ' + theme + ' · a');
+    var t0 = Date.now();
+    (function leave(){
+      if(window.goatcounter && window.goatcounter.count){
+        flush();
+        setTimeout(function(){ location.href = href + (location.search || ''); }, 80);
+        return;
+      }
+      if(Date.now() - t0 > 500){ location.href = href + (location.search || ''); return; }
+      setTimeout(leave, 50);
+    })();
+  });
+})();
+</script>
 
 <main>
   <section class="hero" id="top">
@@ -4768,6 +4830,8 @@ function lfFlush(attempt){
 }
 function lfCount(path, title){
   lfSend(path, title);
+  /* Classic 이벤트 — 대시보드에서 Classic/B/C를 나눠 보기 위한 접미사 */
+  lfSend(path + '_a', (title || path) + ' · a');
   var ch = window.lfChannel || '';
   if(ch && (LF_CH_EV[path] || path.indexOf('type_') === 0)){
     lfSend(path + '_' + ch, (title || path) + ' · ' + ch);

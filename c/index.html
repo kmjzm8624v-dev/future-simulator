@@ -1,0 +1,2740 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#111110" />
+  <title>INSAENG — 오늘의 인생 기상 리포트</title>
+  <meta name="description" content="인생예보 오늘의 인생 기상 리포트 — 일곱 번 고르면 오늘의 기상 특보와 오행 밸런스, 행동 처방이 한 장의 리포트로 발행됩니다." />
+  <link rel="canonical" href="https://life-forecast.netlify.app/c/" />
+
+  <!-- Open Graph (카카오톡·페이스북·스레드·블루스카이 등) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="인생예보" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="인생예보 · 오늘의 인생 기상 리포트" />
+  <meta property="og:description" content="일곱 번 고르면 오늘의 기상 특보, 오행 밸런스, 오늘의 행동 처방이 한 장의 리포트로 발행됩니다. 9:16 스토리 리포트까지." />
+  <meta property="og:url" content="https://life-forecast.netlify.app/c/" />
+  <meta property="og:image" content="https://life-forecast.netlify.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="인생예보 — 지금의 나로 읽는 10년" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="인생예보 · 오늘의 인생 기상 리포트" />
+  <meta name="twitter:description" content="일곱 번 고르면 오늘의 기상 특보와 오행 밸런스, 행동 처방이 한 장의 리포트로 발행됩니다." />
+  <meta name="twitter:image" content="https://life-forecast.netlify.app/og.png" />
+  <meta name="twitter:image:alt" content="인생예보 오늘의 인생 기상 리포트 미리보기 카드" />
+  <style>
+    /* ==========================================================================
+       1. DARK LUXURY EDITORIAL TOKENS (MATTE BLACK & CHAMPAGNE GOLD)
+       - Zero gradients, zero box-shadows, zero border-radius (0px sharp edges)
+       - 0.5px~1px Champagne Gold (#C9A96E) hairline borders
+       ========================================================================== */
+    :root {
+      --bg-black: #111110;
+      --bg-panel: #181816;
+      --bg-panel-hover: #1F1F1C;
+
+      --gold: #C9A96E;
+      --gold-line: rgba(201, 169, 110, 0.42);
+      --gold-line-subtle: rgba(201, 169, 110, 0.24);
+      --gold-line-strong: rgba(201, 169, 110, 0.78);
+      --gold-tint: rgba(201, 169, 110, 0.08);
+
+      --ink-white: #EAE6DF;
+      --ink-sub: rgba(234, 230, 223, 0.72);
+      --ink-muted: rgba(234, 230, 223, 0.44);
+
+      /* Editorial Typography */
+      --font-serif: "Noto Serif KR", "AppleMyungjo", "Batang", "NanumMyungjo", Georgia, serif;
+      --font-sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+
+      /* Mobile Safe Area */
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & 390px MOBILE EDITORIAL SHELL
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border-radius: 0px !important;
+      box-shadow: none !important;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: #0B0B0A;
+      color: var(--ink-white);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 300;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* 390px Mobile Editorial Frame */
+    .app-shell {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      background-color: var(--bg-black);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: calc(14px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
+      overflow-x: hidden;
+    }
+
+    /* Outer Architectural Hairline Frame (Inspired by AURUM Reference) */
+    .editorial-frame {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--gold-line);
+      position: relative;
+      background-color: var(--bg-black);
+    }
+
+    /* Corner Notches on Outer Frame */
+    .corner-notch {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      background-color: var(--bg-black);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .notch-tl {
+      top: -1px;
+      left: -1px;
+      border-right: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .notch-tr {
+      top: -1px;
+      right: -1px;
+      border-left: 1px solid var(--gold-line);
+      border-bottom: 1px solid var(--gold-line);
+    }
+    .notch-bl {
+      bottom: -1px;
+      left: -1px;
+      border-right: 1px solid var(--gold-line);
+      border-top: 1px solid var(--gold-line);
+    }
+    .notch-br {
+      bottom: -1px;
+      right: -1px;
+      border-left: 1px solid var(--gold-line);
+      border-top: 1px solid var(--gold-line);
+    }
+
+    /* Screen Transitions */
+    .screen {
+      display: none;
+      flex-direction: column;
+      flex: 1;
+      padding: 24px 22px 28px;
+      animation: editorialFade 0.45s ease forwards;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    @keyframes editorialFade {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ==========================================================================
+       3. SHARED EDITORIAL HEADER (AURUM WORDMARK & MINIMALIST LINES)
+       ========================================================================== */
+    .aurum-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 34px;
+    }
+
+    .aurum-brand {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: 0.42em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .aurum-issue-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* ==========================================================================
+       4. INTRO SCREEN (QUIET LUXURY FORTUNE REPORT)
+       ========================================================================== */
+    .hero-block {
+      margin-bottom: 10px;
+    }
+
+    .eyebrow-label {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .display-serif-title {
+      font-family: var(--font-serif);
+      font-size: 29px;
+      font-weight: 400;
+      line-height: 1.32;
+      letter-spacing: -0.01em;
+      color: var(--ink-white);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .date-range-label {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* Centerpiece Celestial Lunar Diagram */
+    .celestial-stage {
+      padding: 26px 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .celestial-stage svg {
+      width: 100%;
+      max-width: 290px;
+      height: auto;
+      display: block;
+    }
+
+    .editorial-lead {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--ink-sub);
+      margin-bottom: 28px;
+      word-break: keep-all;
+    }
+
+    /* Birthdate Input Section (Hairline List Architecture) */
+    .natal-input-section {
+      border-top: 1px solid var(--gold-line);
+      margin-bottom: 30px;
+    }
+
+    .natal-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0 12px;
+    }
+
+    .natal-section-title {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .natal-section-note {
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    .date-grid-luxury {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      border-top: 1px solid var(--gold-line-subtle);
+      border-bottom: 1px solid var(--gold-line-subtle);
+      background-color: var(--bg-panel);
+    }
+
+    .select-cell {
+      position: relative;
+    }
+
+    .select-cell:not(:last-child) {
+      border-right: 1px solid var(--gold-line-subtle);
+    }
+
+    .luxury-select {
+      width: 100%;
+      height: 48px;
+      appearance: none;
+      -webkit-appearance: none;
+      background-color: transparent;
+      border: none;
+      padding: 0 26px 0 12px;
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--ink-white);
+      cursor: pointer;
+    }
+
+    .luxury-select option {
+      background-color: #181816;
+      color: #EAE6DF;
+    }
+
+    .luxury-select:focus {
+      outline: none;
+      background-color: var(--bg-panel-hover);
+    }
+
+    .select-chevron {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--gold);
+    }
+
+    .natal-readout-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--gold-line);
+    }
+
+    .natal-readout-key {
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .natal-readout-val {
+      font-family: var(--font-serif);
+      font-size: 13.5px;
+      color: var(--gold);
+      letter-spacing: 0.02em;
+    }
+
+    /* Editorial CTA Buttons */
+    .btn-editorial-primary {
+      width: 100%;
+      min-height: 52px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      margin-top: auto;
+    }
+
+    .btn-editorial-primary:hover,
+    .btn-editorial-primary:active {
+      background-color: var(--gold);
+      color: var(--bg-black);
+    }
+
+    .btn-editorial-link {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--gold);
+      padding: 8px 4px;
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+    }
+
+    .btn-editorial-link:active {
+      opacity: 0.7;
+    }
+
+    /* ==========================================================================
+       5. QUIZ STEP SCREEN (MINIMALIST EDITORIAL QUESTIONNAIRE)
+       ========================================================================== */
+    .quiz-nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .btn-text-back {
+      background: transparent;
+      border: none;
+      color: var(--gold);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      padding: 6px 0;
+    }
+
+    .step-indicator {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+    }
+
+    /* Ultra-thin 1px Progress Line */
+    .hairline-progress-track {
+      width: 100%;
+      height: 1px;
+      background-color: var(--gold-line-subtle);
+      margin-bottom: 34px;
+      position: relative;
+    }
+
+    .hairline-progress-fill {
+      height: 1.5px;
+      width: 14.28%;
+      background-color: var(--gold);
+      transition: width 0.4s ease;
+    }
+
+    .question-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      animation: editorialFade 0.35s ease;
+    }
+
+    .q-header-block {
+      margin-bottom: 28px;
+    }
+
+    .q-category-label {
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .q-serif-prompt {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.58;
+      color: var(--ink-white);
+      word-break: keep-all;
+    }
+
+    .options-stack {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--gold-line);
+      margin-top: auto;
+    }
+
+    .option-row-btn {
+      width: 100%;
+      min-height: 62px;
+      text-align: left;
+      background-color: transparent;
+      border: none;
+      border-bottom: 1px solid var(--gold-line-subtle);
+      padding: 15px 6px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 300;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      transition: background-color 0.18s ease, color 0.18s ease;
+      word-break: keep-all;
+    }
+
+    .option-row-btn:hover {
+      background-color: var(--bg-panel);
+      color: var(--ink-white);
+    }
+
+    .option-row-btn:active,
+    .option-row-btn.selected {
+      background-color: var(--gold-tint);
+      color: var(--gold);
+      border-bottom-color: var(--gold);
+    }
+
+    .option-roman {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+      margin-top: 2px;
+      min-width: 18px;
+    }
+
+    /* ==========================================================================
+       6. ANALYZING TRANSITION SCREEN
+       ========================================================================== */
+    .loading-screen {
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 24px;
+    }
+
+    .astrolabe-orbit {
+      width: 96px;
+      height: 96px;
+      margin-bottom: 28px;
+      animation: rotateQuiet 14s linear infinite;
+    }
+
+    @keyframes rotateQuiet {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .loading-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.26em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .loading-serif-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      color: var(--ink-white);
+      margin-bottom: 10px;
+    }
+
+    .loading-sub-copy {
+      font-size: 12.5px;
+      font-weight: 300;
+      color: var(--ink-muted);
+    }
+
+    /* ==========================================================================
+       7. RESULT SCREEN (AURUM DARK LUXURY FORTUNE REPORT)
+       ========================================================================== */
+    .result-screen {
+      padding: 24px 20px 28px;
+    }
+
+    .report-hero {
+      margin-bottom: 6px;
+    }
+
+    .report-code-tag {
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .report-headline {
+      font-family: var(--font-serif);
+      font-size: 27px;
+      font-weight: 400;
+      line-height: 1.34;
+      color: var(--ink-white);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .report-subline {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .report-date-stamp {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* Celestial Weather Diagram Container */
+    .report-celestial-center {
+      padding: 24px 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .report-celestial-center svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    /* Structured Index Rows (Directly inspired by LOVE / CAREER / FINANCES / WELLNESS) */
+    .editorial-index-table {
+      border-top: 1px solid var(--gold-line);
+      margin-bottom: 28px;
+    }
+
+    .index-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 2px;
+      border-bottom: 1px solid var(--gold-line-subtle);
+      gap: 10px;
+    }
+
+    .index-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .index-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .index-key {
+      font-family: var(--font-serif);
+      font-size: 12.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-white);
+      text-transform: uppercase;
+    }
+
+    .index-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* Notched Editorial Quote Box ("오늘의 한 줄 팩폭" — Reference Image Bottom Frame) */
+    .notched-quote-box {
+      border: 1px solid var(--gold-line);
+      background-color: var(--bg-panel);
+      padding: 26px 20px 22px;
+      position: relative;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .q-notch {
+      position: absolute;
+      width: 7px;
+      height: 7px;
+      background-color: var(--bg-black);
+      pointer-events: none;
+    }
+    .q-notch.tl { top: -1px; left: -1px; border-right: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line); }
+    .q-notch.tr { top: -1px; right: -1px; border-left: 1px solid var(--gold-line); border-bottom: 1px solid var(--gold-line); }
+    .q-notch.bl { bottom: -1px; left: -1px; border-right: 1px solid var(--gold-line); border-top: 1px solid var(--gold-line); }
+    .q-notch.br { bottom: -1px; right: -1px; border-left: 1px solid var(--gold-line); border-top: 1px solid var(--gold-line); }
+
+    .quote-kicker {
+      font-size: 9.5px;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    .quote-serif-body {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.78;
+      color: var(--ink-white);
+      word-break: keep-all;
+      margin-bottom: 18px;
+    }
+
+    /* ——— ○ ——— Ornament Divider */
+    .ornament-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .ornament-line {
+      width: 34px;
+      height: 1px;
+      background-color: var(--gold-line);
+    }
+
+    .ornament-circle {
+      width: 7px;
+      height: 7px;
+      border: 1px solid var(--gold);
+      border-radius: 50% !important;
+    }
+
+    /* Editorial Report Sections */
+    .report-section {
+      margin-bottom: 30px;
+      padding-top: 22px;
+      border-top: 1px solid var(--gold-line);
+    }
+
+    .sec-head-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sec-eyebrow {
+      font-size: 10px;
+      letter-spacing: 0.22em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .sec-sub-code {
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* 2026 Synergy Card */
+    .synergy-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--gold-line-subtle);
+      padding: 18px 16px;
+    }
+
+    .synergy-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--gold-line-subtle);
+    }
+
+    .synergy-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--ink-white);
+      word-break: keep-all;
+    }
+
+    .synergy-rate {
+      font-size: 10.5px;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .synergy-copy {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.7;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    /* Action Prescription Checklist */
+    .rx-stack {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--gold-line-subtle);
+    }
+
+    .rx-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 4px;
+      border-bottom: 1px solid var(--gold-line-subtle);
+      cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    .rx-item:hover {
+      background-color: var(--bg-panel);
+    }
+
+    .rx-box {
+      width: 15px;
+      height: 15px;
+      border: 1px solid var(--gold);
+      flex-shrink: 0;
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: transparent;
+      transition: background-color 0.18s ease;
+    }
+
+    .rx-item.checked .rx-box {
+      background-color: var(--gold);
+      color: var(--bg-black);
+    }
+
+    .rx-text {
+      font-size: 13px;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--ink-white);
+      word-break: keep-all;
+    }
+
+    .rx-item.checked .rx-text {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Five Elements Natal Distribution Bars */
+    .elements-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 16px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--gold-line-subtle);
+    }
+
+    .el-row {
+      display: grid;
+      grid-template-columns: 56px 1fr 38px;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .el-name {
+      font-family: var(--font-serif);
+      font-size: 12px;
+      color: var(--ink-sub);
+      letter-spacing: 0.04em;
+    }
+
+    .el-track {
+      height: 1px;
+      background-color: var(--gold-line-subtle);
+      position: relative;
+    }
+
+    .el-fill {
+      height: 2px;
+      background-color: var(--gold);
+      position: relative;
+      top: -0.5px;
+      transition: width 0.6s ease;
+    }
+
+    .el-pct {
+      font-size: 10.5px;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      text-align: right;
+    }
+
+    /* ==========================================================================
+       8. 9:16 EDITORIAL POSTER EXPORT & LONG-PRESS COPY BOX
+       ========================================================================== */
+    .share-archive-section {
+      padding-top: 24px;
+      border-top: 1px solid var(--gold-line);
+      margin-bottom: 24px;
+    }
+
+    .share-desc {
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.68;
+      color: var(--ink-sub);
+      margin-bottom: 18px;
+      word-break: keep-all;
+    }
+
+    .poster-preview-frame {
+      width: 192px;
+      aspect-ratio: 9 / 16;
+      margin: 0 auto 18px;
+      border: 1px solid var(--gold-line);
+      background-color: var(--bg-black);
+      overflow: hidden;
+    }
+
+    .poster-preview-img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .btn-download-editorial {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      min-height: 50px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .btn-download-editorial:hover,
+    .btn-download-editorial:active {
+      background-color: var(--gold);
+      color: var(--bg-black);
+    }
+
+    .caption-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .caption-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    .caption-instruction {
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+
+    .selectable-caption-box {
+      width: 100%;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--gold-line-subtle);
+      padding: 14px;
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      font-weight: 300;
+      line-height: 1.68;
+      color: var(--ink-white);
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    .selectable-caption-box:focus {
+      outline: none;
+      border-color: var(--gold);
+    }
+
+    .footer-reset-wrap {
+      padding-top: 10px;
+      text-align: center;
+    }
+
+    /* Minimalist Toast Banner */
+    .toast-banner {
+      position: fixed;
+      bottom: calc(20px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--bg-panel);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      padding: 10px 18px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* 결과 하단 · 후기 링크 + 법적 안내 */
+    .lf-foot {
+      margin: 34px 0 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--gold-line-subtle);
+      text-align: center;
+    }
+    .lf-foot .lf-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.06em;
+      color: var(--ink-white);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 3px;
+    }
+    .lf-foot .lf-feedback svg { width: 11px; height: 11px; }
+    .lf-foot .lf-legal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 14px;
+      margin-top: 16px;
+    }
+    .lf-foot .lf-legal a {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      text-decoration: none;
+    }
+    .lf-foot .lf-legal a:active { color: var(--ink-white); }
+    .lf-foot .lf-note {
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      line-height: 1.7;
+      color: rgba(234, 230, 223, 0.32);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    /* 디자인 선택 바 — 골드 헤어라인, 활성 칸만 골드 */
+    .lf-theme-bar {
+      display: flex;
+      align-items: stretch;
+      margin: 0 0 14px;
+      border: 1px solid var(--gold-line-subtle);
+    }
+    .lf-theme-cap {
+      display: flex;
+      align-items: center;
+      padding: 0 9px;
+      font-family: var(--font-sans);
+      font-size: 8.5px;
+      letter-spacing: 0.2em;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--gold-line-subtle);
+    }
+    .lf-theme-btn {
+      flex: 1;
+      padding: 8px 4px;
+      text-align: center;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink-muted);
+      border-left: 1px solid var(--gold-line-subtle);
+    }
+    .lf-theme-btn:first-of-type { border-left: none; }
+    .lf-theme-btn[aria-current] {
+      color: var(--gold);
+      background-color: var(--gold-tint);
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Life Forecast · 유입 채널 라벨 + GoatCounter 설정 (메인과 동일 규칙) ===== -->
+  <script>
+  window.lfChannel = (function(){
+    function q(n){
+      var m = String(location.search || '').match(new RegExp('[?&]' + n + '=([^&]*)'));
+      if(!m) return '';
+      var v = m[1].replace(/\+/g, ' ');
+      try{ v = decodeURIComponent(v); }catch(e){}
+      return String(v).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 24);
+    }
+    var src = q('utm_source') || q('ref') || q('src') || q('source');
+    var med = q('utm_medium');
+    if(!src && !med) return '';
+    return (src || 'referral') + ((med && med !== src) ? '-' + med : '');
+  })();
+  window.goatcounter = window.goatcounter || {};
+  /* GoatCounter는 페이지뷰 경로에서 ?뒤를 잘라내므로 경로만 남기고,
+     채널은 landing_<채널> 이벤트로 따로 보낸다. */
+  window.goatcounter.path = function(p){
+    var s = String(p == null ? '' : p).split('?')[0].split('#')[0];
+    return s || '/c/';
+  };
+  </script>
+  <script data-goatcounter="https://life-forecast-kr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- ===== Life Forecast · 이벤트 측정 (버전 접미사 c) ===== -->
+  <script>
+  (function(){
+    'use strict';
+    window.LF_VER = 'c';
+    var VER = window.LF_VER;
+    window.LF_FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSdw2aSa2ssy1Fd2cOlmD4ITrbkPP-URSk2WAJQKwfoFEVPpZw/viewform';
+
+    /* 익명 한 줄 후기 링크 라벨 — 메인의 10개 언어 라벨을 그대로 쓴다.
+       이 페이지는 한국어(html lang="ko")라 한국어가 표시된다. */
+    var FB_LABELS = {
+      ko: '한 줄 후기 남기기',
+      en: 'Leave quick feedback',
+      ja: 'ひとこと感想を送る',
+      'zh-CN': '留一句反馈',
+      'zh-TW': '留一句回饋',
+      es: 'Dejar un comentario',
+      pt: 'Deixar um comentário',
+      fr: 'Laisser un mot',
+      de: 'Kurzes Feedback geben',
+      id: 'Tinggalkan masukan singkat'
+    };
+
+    /* count.js는 async라 첫 이벤트가 먼저 생길 수 있어 준비될 때까지 몇 번 다시 보낸다. */
+    var QUEUE = [];
+    function flush(attempt){
+      attempt = attempt || 0;
+      if(window.goatcounter && window.goatcounter.count){
+        var q = QUEUE; QUEUE = [];
+        for(var i = 0; i < q.length; i++){ try{ window.goatcounter.count(q[i]); }catch(e){} }
+        return;
+      }
+      if(attempt < 8) setTimeout(function(){ flush(attempt + 1); }, 700);
+    }
+    function send(path, title){
+      var item = {path: path, title: title || path, event: true};
+      if(window.goatcounter && window.goatcounter.count){
+        try{ window.goatcounter.count(item); }catch(e){}
+        return;
+      }
+      QUEUE.push(item);
+      if(QUEUE.length === 1) setTimeout(function(){ flush(0); }, 700);
+    }
+    /* 기본 이벤트명과 버전 이벤트명을 함께 보내, 기존 누적 수치를 끊지 않으면서
+       대시보드에서 Classic/B/C를 나눠 볼 수 있게 한다. */
+    window.LF_COUNT = function(path, title){
+      send(path, title);
+      send(path + '_' + VER, (title || path) + ' · ' + VER);
+    };
+
+    /* 성향 코드 — 네 숫자의 구간(1~4)과 등급(a~e)만 쓴다. 답의 원문은 담지 않는 익명 라벨. */
+    window.LF_TYPE = function(nums, score){
+      var band = '';
+      for(var i = 0; i < 4; i++){
+        var v = Number(nums[i]) || 0;
+        band += (v < 35 ? 1 : (v < 55 ? 2 : (v < 75 ? 3 : 4)));
+      }
+      var s = Number(score) || 0;
+      var gi = s >= 90 ? 0 : (s >= 80 ? 1 : (s >= 70 ? 2 : (s >= 60 ? 3 : 4)));
+      return band + '-' + 'abcde'.charAt(gi);
+    };
+
+    /* 결과 직후: 완주 이벤트 + (재방문이면) 재방문 이벤트, 아니면 성향 코드. */
+    window.LF_RESULT = function(p){
+      window.LF_COUNT('complete-12', 'completed all questions');
+      var key = 'lf_' + VER + '_answers_v1', prev = null;
+      try{ var raw = localStorage.getItem(key); if(raw) prev = JSON.parse(raw); }catch(e){}
+      var same = !!(prev && prev.a && p && p.answers && String(prev.a) === String(p.answers));
+      if(same){
+        window.LF_COUNT('result-restored', 'saved result viewed');
+      } else if(p && p.code){
+        window.LF_COUNT('type_' + p.code, 'type ' + p.code);
+      }
+      try{ localStorage.setItem(key, JSON.stringify({a: (p && p.answers) || [], t: Date.now()})); }catch(e){}
+    };
+
+    /* 이 화면의 결과 데이터 → 성향 코드. 네 숫자는 답에서 나온 값만 쓴다. */
+    window.LF_RESULT_TRACK = function(data, answers){
+      try{
+        var f = (data && data.forecast) || {};
+        var src = (f.impactScore != null) ? f.impactScore : (f.chemiScore != null ? f.chemiScore : '');
+        var score = parseFloat(String(src).replace(/[^0-9.]/g, '')) || 0;
+        var saju = (data && data.saju) || {};
+        var dpct = (saju.percentages && saju.dominantEl) ? (saju.percentages[saju.dominantEl] || 0) : 0;
+        var e = Number(data.totalEnergy) || 0;   /* 7문항 × ±2 = -14 ~ +14 */
+        var w = Number(data.totalWarmth) || 0;
+        var code = window.LF_TYPE([
+          Math.round((e + 14) / 28 * 100),
+          Math.round((w + 14) / 28 * 100),
+          score,
+          dpct
+        ], score);
+        window.LF_RESULT({answers: (answers || []).slice(), code: code});
+      }catch(err){}
+    };
+
+    document.addEventListener('DOMContentLoaded', function(){
+      var lab = document.getElementById('fb-label');
+      if(lab){
+        var lang = document.documentElement.lang || 'ko';
+        lab.textContent = FB_LABELS[lang] || FB_LABELS.ko;
+      }
+      var fb = document.getElementById('fb-link');
+      if(fb) fb.addEventListener('click', function(){ window.LF_COUNT('feedback-click', 'one-line feedback'); });
+
+      var dl = document.getElementById('btn-download-png');
+      if(dl) dl.addEventListener('click', function(){
+        window.LF_COUNT('share-click', 'story card save');
+        window.LF_COUNT('save-card', 'story card');
+      });
+
+      if(window.lfChannel) window.LF_COUNT('landing_' + window.lfChannel, 'channel landing · ' + window.lfChannel);
+
+    /* 디자인 선택 바 — 누른 디자인을 먼저 기록하고, ?쿼리(UTM)를 그대로 들고 이동한다. */
+    var themeBar = document.querySelector('.lf-theme-bar, .theme-bar');
+    if(themeBar) themeBar.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[data-theme]') : null;
+      if(!a) return;
+      e.preventDefault();
+      var theme = a.getAttribute('data-theme');
+      var href = a.getAttribute('href');
+      var EV = {classic: 'theme-pick_classic', b: 'theme-pick_b', c: 'theme-pick_c'};
+      window.LF_COUNT(EV[theme] || ('theme-pick_' + theme), 'theme pick → ' + theme);
+      var t0 = Date.now();
+      (function leave(){
+        if((window.goatcounter && window.goatcounter.count) || Date.now() - t0 > 500){
+          setTimeout(function(){ location.href = href + (location.search || ''); }, 80);
+          return;
+        }
+        setTimeout(leave, 50);
+      })();
+    });
+    });
+  })();
+  </script>
+  <main class="app-shell">
+    <div class="editorial-frame">
+      <!-- Architectural Corner Notches -->
+      <span class="corner-notch notch-tl" aria-hidden="true"></span>
+      <span class="corner-notch notch-tr" aria-hidden="true"></span>
+      <span class="corner-notch notch-bl" aria-hidden="true"></span>
+      <span class="corner-notch notch-br" aria-hidden="true"></span>
+      <nav class="lf-theme-bar" aria-label="디자인 선택">
+        <span class="lf-theme-cap">DESIGN</span>
+        <a class="lf-theme-btn" href="/" data-theme="classic">Classic</a>
+        <a class="lf-theme-btn" href="/b/" data-theme="b">Ticket</a>
+        <a class="lf-theme-btn" href="/c/" data-theme="c" aria-current="page">Noir</a>
+      </nav>
+
+      <!-- ====================================================================
+           SCREEN 1: INTRO (DARK LUXURY FORTUNE REPORT)
+           ==================================================================== -->
+      <section id="screen-intro" class="screen active" aria-label="인생예보 시작 화면">
+        <header class="aurum-header">
+          <span class="aurum-brand">INSAENG</span>
+          <div class="aurum-issue-meta">
+            <span id="intro-date-pill">VOL. 26</span>
+            <!-- Minimalist 3-line Editorial Menu Icon -->
+            <svg width="20" height="12" viewBox="0 0 20 12" fill="none" aria-hidden="true">
+              <line x1="0" y1="1" x2="20" y2="1" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="0" y1="6" x2="20" y2="6" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="0" y1="11" x2="20" y2="11" stroke="#C9A96E" stroke-width="0.9"/>
+            </svg>
+          </div>
+        </header>
+
+        <div class="hero-block">
+          <span class="eyebrow-label">YOUR FORTUNE REPORT</span>
+          <h1 class="display-serif-title">오늘 내 인생의<br/>기상 특보를 읽다</h1>
+          <p class="date-range-label" id="intro-date-range">DECEMBER 05 — 2026 · SOLAR CHART</p>
+        </div>
+
+        <!-- Centerpiece Celestial Lunar Phase Diagram (1px Champagne Gold Line SVG) -->
+        <div class="celestial-stage" aria-hidden="true">
+          <svg viewBox="0 0 320 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Outer Concentric Arcs -->
+            <path d="M104 68C114 44 135 28 160 28C185 28 206 44 216 68" stroke="#C9A96E" stroke-width="0.85"/>
+            <path d="M104 122C114 146 135 162 160 162C185 162 206 146 216 122" stroke="#C9A96E" stroke-width="0.85"/>
+            <!-- Radial Astrolabe Ticks Top & Bottom -->
+            <line x1="160" y1="6" x2="160" y2="16" stroke="#C9A96E" stroke-width="0.8"/>
+            <circle cx="160" cy="28" r="3" fill="#111110" stroke="#C9A96E" stroke-width="0.9"/>
+            <line x1="145" y1="14" x2="148" y2="23" stroke="#C9A96E" stroke-width="0.7"/>
+            <line x1="175" y1="14" x2="172" y2="23" stroke="#C9A96E" stroke-width="0.7"/>
+            <line x1="131" y1="20" x2="136" y2="28" stroke="#C9A96E" stroke-width="0.7"/>
+            <line x1="189" y1="20" x2="184" y2="28" stroke="#C9A96E" stroke-width="0.7"/>
+
+            <line x1="160" y1="174" x2="160" y2="184" stroke="#C9A96E" stroke-width="0.8"/>
+            <circle cx="160" cy="162" r="3" fill="#111110" stroke="#C9A96E" stroke-width="0.9"/>
+            <line x1="145" y1="176" x2="148" y2="167" stroke="#C9A96E" stroke-width="0.7"/>
+            <line x1="175" y1="176" x2="172" y2="167" stroke="#C9A96E" stroke-width="0.7"/>
+            <line x1="131" y1="170" x2="136" y2="162" stroke="#C9A96E" stroke-width="0.7"/>
+            <line x1="189" y1="170" x2="184" y2="162" stroke="#C9A96E" stroke-width="0.7"/>
+
+            <!-- Vertical Axis & Diamond Markers -->
+            <line x1="160" y1="42" x2="160" y2="54" stroke="#C9A96E" stroke-width="0.8"/>
+            <polygon points="160,58 163,61 160,64 157,61" fill="#C9A96E"/>
+            <line x1="160" y1="136" x2="160" y2="148" stroke="#C9A96E" stroke-width="0.8"/>
+            <polygon points="160,126 163,129 160,132 157,129" fill="#C9A96E"/>
+
+            <!-- Horizontal Celestial Axis -->
+            <line x1="20" y1="95" x2="46" y2="95" stroke="#C9A96E" stroke-width="0.8"/>
+            <line x1="274" y1="95" x2="300" y2="95" stroke="#C9A96E" stroke-width="0.8"/>
+            <circle cx="16" cy="95" r="1.5" fill="#C9A96E"/>
+            <circle cx="304" cy="95" r="1.5" fill="#C9A96E"/>
+
+            <!-- Far Left Thin Crescent -->
+            <path d="M54 83C60.5 83 66 88.4 66 95C66 101.6 60.5 107 54 107C58.2 104.5 61 100 61 95C61 90 58.2 85.5 54 83Z" stroke="#C9A96E" stroke-width="0.9"/>
+            <!-- Mid Left Waxing Crescent -->
+            <path d="M84 80C92.3 80 99 86.7 99 95C99 103.3 92.3 110 84 110C88.8 106.8 92 101.3 92 95C92 88.7 88.8 83.2 84 80Z" stroke="#C9A96E" stroke-width="0.9"/>
+            <!-- Inner Left Half Moon -->
+            <path d="M118 77C127.9 77 136 85.1 136 95C136 104.9 127.9 113 118 113V77Z" stroke="#C9A96E" stroke-width="0.9"/>
+
+            <!-- Center Full Moon -->
+            <circle cx="160" cy="95" r="21" stroke="#C9A96E" stroke-width="1"/>
+            <circle cx="160" cy="95" r="17.5" stroke="#C9A96E" stroke-width="0.5" stroke-dasharray="2 2"/>
+
+            <!-- Inner Right Half Moon -->
+            <path d="M202 77C192.1 77 184 85.1 184 95C184 104.9 192.1 113 202 113V77Z" stroke="#C9A96E" stroke-width="0.9"/>
+            <!-- Mid Right Waning Crescent -->
+            <path d="M236 80C227.7 80 221 86.7 221 95C221 103.3 227.7 110 236 110C231.2 106.8 228 101.3 228 95C228 88.7 231.2 83.2 236 80Z" stroke="#C9A96E" stroke-width="0.9"/>
+            <!-- Far Right Thin Crescent -->
+            <path d="M266 83C259.5 83 254 88.4 254 95C254 101.6 259.5 107 266 107C261.8 104.5 259 100 259 95C259 90 261.8 85.5 266 83Z" stroke="#C9A96E" stroke-width="0.9"/>
+          </svg>
+        </div>
+
+        <p class="editorial-lead">
+          타고난 사주 오행의 고유한 기류와 지금 당신의 내면 온도를 교차 관측하여, 오늘 하루를 위한 절제된 기상 리포트를 발행합니다.
+        </p>
+
+        <!-- Solar Birthdate Input -->
+        <div class="natal-input-section">
+          <div class="natal-section-head">
+            <label class="natal-section-title" for="birth-year">NATAL SOLAR DATE</label>
+            <span class="natal-section-note">양력 생년월일</span>
+          </div>
+
+          <div class="date-grid-luxury">
+            <div class="select-cell">
+              <select id="birth-year" class="luxury-select" aria-label="출생 연도"></select>
+              <svg class="select-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="select-cell">
+              <select id="birth-month" class="luxury-select" aria-label="출생 월"></select>
+              <svg class="select-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="select-cell">
+              <select id="birth-day" class="luxury-select" aria-label="출생 일"></select>
+              <svg class="select-chevron" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+          </div>
+
+          <div class="natal-readout-row">
+            <span class="natal-readout-key">DAY MASTER · 일간</span>
+            <span class="natal-readout-val" id="live-element-label">갑목(甲木) · 곧게 뻗는 큰나무</span>
+          </div>
+        </div>
+
+        <button type="button" class="btn-editorial-primary" id="btn-start">
+          <span>BEGIN OBSERVATION</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><line x1="4" y1="12" x2="20" y2="12"></line><polyline points="14 6 20 12 14 18"></polyline></svg>
+        </button>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 2: 7 QUESTIONS STEP UI
+           ==================================================================== -->
+      <section id="screen-quiz" class="screen" aria-label="기상 관측 질문 화면">
+        <div class="quiz-nav-bar">
+          <button type="button" class="btn-text-back" id="btn-prev-q">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <span>PREVIOUS</span>
+          </button>
+          <span class="step-indicator" id="step-counter">01 / 07</span>
+        </div>
+
+        <div class="hairline-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1" id="progress-bar">
+          <div class="hairline-progress-fill" id="progress-fill"></div>
+        </div>
+
+        <div class="question-stage" id="question-stage">
+          <!-- Dynamically populated single question & options -->
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 3: ANALYZING TRANSITION
+           ==================================================================== -->
+      <section id="screen-loading" class="screen loading-screen" aria-label="기상 리포트 발행 중">
+        <div class="astrolabe-orbit" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="48" cy="48" r="42" stroke="#C9A96E" stroke-width="0.8" stroke-dasharray="3 3"/>
+            <circle cx="48" cy="48" r="28" stroke="#C9A96E" stroke-width="0.9"/>
+            <line x1="48" y1="2" x2="48" y2="94" stroke="#C9A96E" stroke-width="0.6"/>
+            <line x1="2" y1="48" x2="94" y2="48" stroke="#C9A96E" stroke-width="0.6"/>
+            <circle cx="48" cy="20" r="3" fill="#111110" stroke="#C9A96E" stroke-width="1"/>
+          </svg>
+        </div>
+        <span class="loading-eyebrow">CALIBRATING ATMOSPHERE</span>
+        <h2 class="loading-serif-title">오행의 기류와 마음의 온도를<br/>정밀 관측하고 있습니다</h2>
+        <p class="loading-sub-copy">잠시 후 오늘의 기상 리포트가 발행됩니다.</p>
+      </section>
+
+      <!-- ====================================================================
+           SCREEN 4: RESULT SCREEN (AURUM DARK LUXURY FORTUNE REPORT)
+           ==================================================================== -->
+      <section id="screen-result" class="screen result-screen" aria-label="오늘의 인생 기상 리포트">
+        <header class="aurum-header">
+          <span class="aurum-brand">INSAENG</span>
+          <span class="aurum-issue-meta" id="ticket-date">2026. 12. 05</span>
+        </header>
+
+        <div class="report-hero">
+          <span class="report-code-tag" id="res-code">YOUR FORTUNE REPORT // WOOD-01</span>
+          <h2 class="report-headline" id="res-headline">연둣빛 햇살과 봄바람 주의보</h2>
+          <p class="report-subline" id="res-subline">멈춰 있던 마음이 기지개를 켜는 상쾌한 상승 기류</p>
+          <span class="report-date-stamp" id="res-day-master-line">NATAL STEM · 갑목(甲木)</span>
+        </div>
+
+        <!-- Custom 1px Champagne Gold Weather Diagram -->
+        <div class="report-celestial-center" id="res-weather-svg" aria-hidden="true"></div>
+
+        <!-- Structured Editorial Index Rows (Matching Reference Image Layout) -->
+        <div class="editorial-index-table">
+          <div class="index-row">
+            <div class="index-left">
+              <span class="index-icon" aria-hidden="true">
+                <!-- 1px Sun Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <circle cx="12" cy="12" r="4.5"/>
+                  <line x1="12" y1="2" x2="12" y2="5"/><line x1="12" y1="19" x2="12" y2="22"/>
+                  <line x1="2" y1="12" x2="5" y2="12"/><line x1="19" y1="12" x2="22" y2="12"/>
+                  <line x1="4.9" y1="4.9" x2="7.1" y2="7.1"/><line x1="16.9" y1="16.9" x2="19.1" y2="19.1"/>
+                  <line x1="19.1" y1="4.9" x2="16.9" y2="7.1"/><line x1="7.1" y1="16.9" x2="4.9" y2="19.1"/>
+                </svg>
+              </span>
+              <span class="index-key">ELEMENT</span>
+            </div>
+            <div class="index-right">
+              <span id="res-element-pill">목(木) · 성장</span>
+            </div>
+          </div>
+
+          <div class="index-row">
+            <div class="index-left">
+              <span class="index-icon" aria-hidden="true">
+                <!-- 1px Compass Star Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <polygon points="12,2 14.2,9.8 22,12 14.2,14.2 12,22 9.8,14.2 2,12 9.8,9.8"/>
+                </svg>
+              </span>
+              <span class="index-key">FEELS LIKE</span>
+            </div>
+            <div class="index-right">
+              <span id="res-temp">22.4°C · 산뜻함</span>
+            </div>
+          </div>
+
+          <div class="index-row">
+            <div class="index-left">
+              <span class="index-icon" aria-hidden="true">
+                <!-- 1px Botanical Stem Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <path d="M12 21V4"/>
+                  <path d="M12 16C9 16 7 14 7 11.5C9.5 11.5 12 13.5 12 16Z"/>
+                  <path d="M12 12C15 12 17 10 17 7.5C14.5 7.5 12 9.5 12 12Z"/>
+                  <path d="M12 8C9.5 8 8 6.5 8 4.5C10 4.5 12 6 12 8Z"/>
+                </svg>
+              </span>
+              <span class="index-key">HUMIDITY</span>
+            </div>
+            <div class="index-right">
+              <span id="res-humidity">46% 쾌적</span>
+            </div>
+          </div>
+
+          <div class="index-row">
+            <div class="index-left">
+              <span class="index-icon" aria-hidden="true">
+                <!-- 1px Crescent Moon Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.1">
+                  <path d="M17.5 15.5C13.6 15.5 10.5 12.4 10.5 8.5C10.5 6.4 11.4 4.5 12.9 3.2C8.5 3.7 5 7.5 5 12C5 16.9 9 20.9 13.9 20.9C17.4 20.9 20.4 18.8 21.8 15.8C20.5 15.6 19 15.5 17.5 15.5Z"/>
+                </svg>
+              </span>
+              <span class="index-key">SIGNATURE</span>
+            </div>
+            <div class="index-right">
+              <span id="res-lucky-color">CHAMPAGNE GOLD</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Notched Quote Frame: Today's One-Line Truth Bomb -->
+        <div class="notched-quote-box">
+          <span class="q-notch tl" aria-hidden="true"></span>
+          <span class="q-notch tr" aria-hidden="true"></span>
+          <span class="q-notch bl" aria-hidden="true"></span>
+          <span class="q-notch br" aria-hidden="true"></span>
+
+          <span class="quote-kicker">EDITORIAL NOTE · 오늘의 한 줄 팩폭</span>
+          <p class="quote-serif-body" id="res-truth-bomb"></p>
+
+          <div class="ornament-divider" aria-hidden="true">
+            <span class="ornament-line"></span>
+            <span class="ornament-circle"></span>
+            <span class="ornament-line"></span>
+          </div>
+        </div>
+
+        <!-- Section: 2026 Synergy Chemistry -->
+        <div class="report-section">
+          <div class="sec-head-row">
+            <h3 class="sec-eyebrow">2026 SYNERGY · 환상의 케미 기운</h3>
+            <span class="sec-sub-code">COMPATIBILITY</span>
+          </div>
+          <div class="synergy-panel">
+            <div class="synergy-header">
+              <span class="synergy-title" id="res-chemi-title"></span>
+              <span class="synergy-rate" id="res-chemi-score">98%</span>
+            </div>
+            <p class="synergy-copy" id="res-chemi-desc"></p>
+          </div>
+        </div>
+
+        <!-- Section: Today's Action Prescription -->
+        <div class="report-section">
+          <div class="sec-head-row">
+            <h3 class="sec-eyebrow">PRESCRIPTION · 오늘의 행동 처방</h3>
+            <span class="sec-sub-code">CHECKLIST</span>
+          </div>
+          <div class="rx-stack" id="res-rx-list"></div>
+        </div>
+
+        <!-- Section: Five Elements Natal Distribution -->
+        <div class="report-section">
+          <div class="sec-head-row">
+            <h3 class="sec-eyebrow">NATAL BALANCE · 사주 오행 분포</h3>
+            <span class="sec-sub-code">FIVE ELEMENTS</span>
+          </div>
+          <div class="elements-grid" id="res-elements-bars"></div>
+        </div>
+
+        <!-- Section: 9:16 Luxury Report Export & Long-Press Copy Box -->
+        <div class="share-archive-section">
+          <div class="sec-head-row">
+            <h3 class="sec-eyebrow">ARCHIVE CARD · 9:16 스토리 리포트</h3>
+            <span class="sec-sub-code">1080 × 1920</span>
+          </div>
+          <p class="share-desc">
+            고해상도 기상 리포트 이미지를 저장한 뒤, 아래 텍스트 박스를 길게 눌러 복사해 공유하실 수 있습니다.
+          </p>
+
+          <div class="poster-preview-frame">
+            <img id="story-preview-img" class="poster-preview-img" alt="9:16 인생예보 리포트 미리보기" />
+          </div>
+
+          <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
+
+          <a id="btn-download-png" class="btn-download-editorial" href="#" download="insaeng-fortune-report.png">
+            <span>SAVE REPORT IMAGE (PNG)</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4H3v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          </a>
+
+          <div class="caption-meta-row">
+            <span class="caption-label">SHARE CAPTION</span>
+            <span class="caption-instruction">길게 눌러 선택 후 복사하십시오</span>
+          </div>
+          <div id="share-caption-box" class="selectable-caption-box" tabindex="0" role="textbox" aria-readonly="true" aria-label="길게 눌러 복사할 수 있는 공유 텍스트"></div>
+        </div>
+
+        <div class="footer-reset-wrap">
+          <button type="button" class="btn-editorial-link" id="btn-restart">NEW OBSERVATION</button>
+        </div>
+      <!-- 결과 하단 · 익명 한 줄 후기 + 법적 안내 (서브 경로이므로 ../) -->
+      <div class="lf-foot" id="lf-foot">
+        <a id="fb-link" class="lf-feedback" href="__FORM__" target="_blank" rel="noopener noreferrer">
+          <span id="fb-label">한 줄 후기 남기기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <nav class="lf-legal" aria-label="사이트 안내">
+          <a href="../about.html">소개</a>
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+          <a href="https://github.com/kmjzm8624v-dev/future-simulator/issues" target="_blank" rel="noopener">문의</a>
+        </nav>
+        <p class="lf-note">답변은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 익명 방문자 수만 셉니다.<br/>결과는 미래를 예측하지 않는 가상의 이야기입니다.</p>
+      </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Minimalist Toast Notification -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       INSAENG FORTUNE REPORT — SELF-CONTAINED APPLICATION LOGIC
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      /* ------------------------------------------------------------------------
+         1. DATE & SAJU FIVE ELEMENTS (사주 오행) ENGINE
+         ------------------------------------------------------------------------ */
+      const HEAVENLY_STEMS = [
+        { name: '갑', hanja: '甲', el: '목', title: '갑목(甲木) · 곧게 뻗는 큰나무' },
+        { name: '을', hanja: '乙', el: '목', title: '을목(乙木) · 유연한 들꽃과 덩굴' },
+        { name: '병', hanja: '丙', el: '화', title: '병화(丙火) · 한낮의 따스한 태양' },
+        { name: '정', hanja: '丁', el: '화', title: '정화(丁火) · 밤을 밝히는 다정한 촛불' },
+        { name: '무', hanja: '戊', el: '토', title: '무토(戊土) · 듬직한 산과 넓은 대지' },
+        { name: '기', hanja: '己', el: '토', title: '기토(己土) · 포근한 정원의 비옥한 흙' },
+        { name: '경', hanja: '庚', el: '금', title: '경금(庚金) · 단단하고 명쾌한 원석' },
+        { name: '신', hanja: '辛', el: '금', title: '신금(辛金) · 섬세하게 빛나는 보석' },
+        { name: '임', hanja: '壬', el: '수', title: '임수(壬水) · 깊고 넓은 바다와 강물' },
+        { name: '계', hanja: '癸', el: '수', title: '계수(癸水) · 촉촉한 단비와 맑은 샘물' }
+      ];
+
+      const EARTHLY_BRANCHES = [
+        { name: '자', el: '수' }, { name: '축', el: '토' }, { name: '인', el: '목' },
+        { name: '묘', el: '목' }, { name: '진', el: '토' }, { name: '사', el: '화' },
+        { name: '오', el: '화' }, { name: '미', el: '토' }, { name: '신', el: '금' },
+        { name: '유', el: '금' }, { name: '술', el: '토' }, { name: '해', el: '수' }
+      ];
+
+      const ELEMENT_META = {
+        '목': { code: 'WOOD', label: '목(木) · 성장', short: '목(木)', signature: 'CELADON MOSS' },
+        '화': { code: 'FIRE', label: '화(火) · 열정', short: '화(火)', signature: 'AMBER DUSK' },
+        '토': { code: 'EARTH', label: '토(土) · 균형', short: '토(土)', signature: 'RAW SANDSTONE' },
+        '금': { code: 'METAL', label: '금(金) · 결단', short: '금(金)', signature: 'CHAMPAGNE GOLD' },
+        '수': { code: 'WATER', label: '수(水) · 직관', short: '수(水)', signature: 'OBSIDIAN MIST' }
+      };
+
+      function getJulianDayNumber(year, month, day) {
+        const a = Math.floor((14 - month) / 12);
+        const y = year + 4800 - a;
+        const m = month + 12 * a - 3;
+        return day + Math.floor((153 * m + 2) / 5) + 365 * y +
+               Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+      }
+
+      function calculateSajuProfile(year, month, day) {
+        const yearStemIdx = ((year - 4) % 10 + 10) % 10;
+        const yearBranchIdx = ((year - 4) % 12 + 12) % 12;
+
+        const monthBranchIdx = (month % 12);
+        const monthOrderFromYin = (month + 10) % 12;
+        const monthStemIdx = ((yearStemIdx % 5) * 2 + 2 + monthOrderFromYin) % 10;
+
+        const jdn = getJulianDayNumber(year, month, day);
+        const dayStemIdx = ((jdn + 9) % 10 + 10) % 10;
+        const dayBranchIdx = ((jdn + 1) % 12 + 12) % 12;
+
+        const dayMaster = HEAVENLY_STEMS[dayStemIdx];
+
+        const scores = { '목': 10, '화': 10, '토': 10, '금': 10, '수': 10 };
+        scores[HEAVENLY_STEMS[yearStemIdx].el] += 15;
+        scores[EARTHLY_BRANCHES[yearBranchIdx].el] += 15;
+        scores[HEAVENLY_STEMS[monthStemIdx].el] += 18;
+        scores[EARTHLY_BRANCHES[monthBranchIdx].el] += 22;
+        scores[dayMaster.el] += 32;
+        scores[EARTHLY_BRANCHES[dayBranchIdx].el] += 18;
+
+        const total = Object.values(scores).reduce((acc, v) => acc + v, 0);
+        const percentages = {};
+        Object.keys(scores).forEach((k) => {
+          percentages[k] = Math.round((scores[k] / total) * 100);
+        });
+
+        const sumPct = Object.values(percentages).reduce((a, b) => a + b, 0);
+        percentages[dayMaster.el] += (100 - sumPct);
+
+        let dominantEl = dayMaster.el;
+        let maxScore = scores[dayMaster.el];
+        Object.keys(scores).forEach((el) => {
+          if (scores[el] > maxScore + 4) {
+            maxScore = scores[el];
+            dominantEl = el;
+          }
+        });
+
+        return {
+          dayMaster,
+          dominantEl,
+          percentages,
+          scores
+        };
+      }
+
+      /* ------------------------------------------------------------------------
+         2. 7 RELATABLE QUESTIONS FOR 20-30s WOMEN
+         ------------------------------------------------------------------------ */
+      const QUESTIONS = [
+        {
+          category: 'I · CAREER & BOUNDARY',
+          text: '퇴근길 지하철, 팀 단톡방에 “내일 오전 회의 자료 살짝만 수정할게요” 알림이 떴다. 내 속마음은?',
+          options: [
+            { label: '집에 가서 노트북을 켜고 오늘 안에 끝내놔야 마음 편히 잔다', energy: 1, warmth: -2 },
+            { label: '일단 알겠다고 답장하고 내일 아침 30분 일찍 출근해서 마무리한다', energy: 0, warmth: -1 },
+            { label: '한숨 한 번 크게 쉬고 맛있는 저녁부터 주문해 멘탈을 달랜다', energy: 1, warmth: 2 },
+            { label: '읽음 표시만 남기고 내일 아침의 나에게 모든 걸 맡긴다', energy: -2, warmth: 1 }
+          ]
+        },
+        {
+          category: 'II · CONSUMPTION & RITUAL',
+          text: '유독 고단했던 수요일 밤, 나도 모르게 결제 버튼을 누르려는 순간 장바구니에 담긴 건?',
+          options: [
+            { label: '향기 좋은 핸드크림·입욕제나 포근한 파자마 같은 소확행 아이템', energy: -1, warmth: 2 },
+            { label: '눈여겨보던 브랜드 가방이나 주얼리, 나를 위한 과감한 플렉스', energy: 2, warmth: 1 },
+            { label: '영양제, 필라테스 수강권, 업무 효율을 높여주는 갓생 아이템', energy: 1, warmth: -2 },
+            { label: '장바구니만 가득 채워놓고 결제 직전에 창을 닫으며 대리만족 끝', energy: -2, warmth: -1 }
+          ]
+        },
+        {
+          category: 'III · SOLITUDE & RELATIONSHIPS',
+          text: '주말 약속 당일 아침, 친구에게서 “미안한데 몸살 기운이 있어서 다음에 볼까?” 연락이 왔다.',
+          options: [
+            { label: '속으로 조용히 안도하며 이불 속으로 다시 파고든다', energy: -2, warmth: 1 },
+            { label: '걱정부터 되어서 약을 사다 줄까 물어보고 집 근처로 잠깐 들른다', energy: 2, warmth: 2 },
+            { label: '아쉬운 대로 혼자 가보고 싶던 전시회나 카페 투어로 일정을 바꾼다', energy: 2, warmth: -1 },
+            { label: '비어버린 시간에 밀린 집안일과 다음 주 스케줄을 깔끔히 정리한다', energy: -1, warmth: -2 }
+          ]
+        },
+        {
+          category: 'IV · ROMANCE & TEMPERATURE',
+          text: '호감 가는 사람과 이어지던 대화, 어느 순간 답장 텀이 평소보다 길어졌을 때 나는?',
+          options: [
+            { label: '“바쁜가 보네” 하고 내 할 일을 하며 연락이 올 때까지 기다린다', energy: 0, warmth: -2 },
+            { label: '내가 마지막에 보낸 말투가 딱딱했나 스크롤을 세 번쯤 올려본다', energy: -1, warmth: 2 },
+            { label: '재밌는 콘텐츠나 가벼운 화제를 하나 슬쩍 보내 대화를 환기한다', energy: 2, warmth: 1 },
+            { label: '연락 텐션이 식으면 내 마음도 조용히 반 발짝 뒤로 물러난다', energy: -2, warmth: -1 }
+          ]
+        },
+        {
+          category: 'V · MIDNIGHT STILLNESS',
+          text: '머릿속이 복잡해서 잠이 안 오는 밤 12시, 나를 가장 빠르게 진정시키는 방법은?',
+          options: [
+            { label: '좋아하는 플레이리스트를 틀어놓고 다이어리나 메모장에 생각 정리하기', energy: -2, warmth: 2 },
+            { label: '친한 친구에게 전화하거나 보이스톡으로 대화하며 감정 환기하기', energy: 2, warmth: 2 },
+            { label: '내일 할 일 세 가지만 적고 머릿속 스위치를 끈다', energy: -1, warmth: -2 },
+            { label: '따뜻한 차 한 잔을 마시며 조용한 영상을 틀어두고 멍때리기', energy: -1, warmth: 1 }
+          ]
+        },
+        {
+          category: 'VI · INNER PACE',
+          text: '피드에 또래들의 이직, 승진, 결혼, 해외여행 소식이 연달아 올라올 때 내 마음은?',
+          options: [
+            { label: '‘다들 치열하게 잘 사네’ 자극받아 내 커리어 계획을 점검한다', energy: 1, warmth: -2 },
+            { label: '진심으로 축하해주면서도 문득 나만 제자리인 것 같아 살짝 조급해진다', energy: -1, warmth: 2 },
+            { label: '‘남은 남, 나는 나’ 앱을 끄고 나만의 속도대로 주말을 즐긴다', energy: 0, warmth: -1 },
+            { label: '나도 곧 떠나야지 마음먹으며 항공권이나 가고 싶은 곳을 검색해 본다', energy: 2, warmth: 1 }
+          ]
+        },
+        {
+          category: 'VII · DESIRED ESSENCE',
+          text: '지금 당장 내 하루에 한 방울 더할 수 있다면, 가장 간절한 기운은?',
+          options: [
+            { label: '망설임 없이 실행하고 돌파하는 맑고 단단한 추진력', energy: 2, warmth: -1 },
+            { label: '사소한 일에도 흔들리지 않는 포근한 마음의 여유와 안정감', energy: -1, warmth: 1 },
+            { label: '나를 진심으로 아껴주는 다정한 사람들과의 설레는 케미', energy: 1, warmth: 2 },
+            { label: '복잡한 머릿속을 명쾌하게 정리해 주는 직관과 휴식의 시간', energy: -2, warmth: -2 }
+          ]
+        }
+      ];
+
+      /* ------------------------------------------------------------------------
+         3. 10 HYBRID WEATHER FORECASTS (5 ELEMENTS × 2 MOOD MODES)
+         ------------------------------------------------------------------------ */
+      const FORECAST_DB = {
+        '목_ACTIVE': {
+          code: 'WOOD-01 // SPRING BREEZE',
+          weatherType: 'sun_breeze',
+          headline: '연둣빛 햇살과 봄바람 주의보',
+          subline: '멈춰 있던 마음이 기지개를 켜는 상쾌한 상승 기류',
+          temp: '22.4°C',
+          tempTag: 'FAVORABLE',
+          humidity: '46% · CLEAR',
+          truthBomb: '머릿속 시뮬레이션은 이미 백 번을 돌렸습니다. 완벽한 타이밍을 기다리다 계절이 다 지나갑니다. 오늘만큼은 일단 시작하고 다듬는 쪽이 정답입니다.',
+          chemiTitle: "뿌리를 단단히 잡아주는 '토(土) 기운'",
+          chemiScore: '98% SYNERGY',
+          chemiDesc: '아이디어가 샘솟는 당신의 속도에 안정적인 발판을 놓아주는 사람과 조화롭습니다. 차분하게 이야기를 들어주는 동료나 친구와 대화해 보세요.',
+          rx: [
+            '미뤄두었던 연락 한 건이나 작은 제안 오늘 안에 먼저 꺼내보기',
+            '점심시간에 십 분만이라도 햇볕을 쬐며 천천히 산책하기',
+            '할 일 목록 열 개 대신 가장 중요한 두 개만 남기고 비워내기'
+          ]
+        },
+        '목_CALM': {
+          code: 'WOOD-02 // MORNING DEW',
+          weatherType: 'fox_rain',
+          headline: '이슬 머금은 아침 숲속 여우비',
+          subline: '겉은 차분하지만 속으로는 단단히 뿌리를 내리는 회복의 시간',
+          temp: '18.2°C',
+          tempTag: 'RESTORATIVE',
+          humidity: '62% · MIST',
+          truthBomb: '남들의 속도에 맞추느라 내 마음이 지친 줄도 모르고 달려왔습니다. 지금 잠깐 멈춘 것은 뒤처지는 것이 아니라, 다음 계절에 피어날 뿌리를 내리는 과정입니다.',
+          chemiTitle: "어둠을 부드럽게 밝히는 '촛불 같은 화(火) 기운'",
+          chemiScore: '95% SYNERGY',
+          chemiDesc: '조용히 에너지를 비축하는 당신에게 기분 좋은 웃음과 따뜻한 리액션을 건네는 밝은 에너지의 사람과 좋은 시너지를 냅니다.',
+          rx: [
+            '퇴근 후 메시지 알림을 한 시간 끄고 온전한 나만의 쉼표 만들기',
+            '우드 톤 공간이나 식물이 있는 곳에서 따뜻한 차 한 잔 마시기',
+            '오늘 하루를 잘 버텨낸 나에게 짧은 칭찬 한 문장 남겨주기'
+          ]
+        },
+        '화_ACTIVE': {
+          code: 'FIRE-01 // GOLDEN HOUR',
+          weatherType: 'golden_sun',
+          headline: '구름 한 점 없는 한낮의 골든아워',
+          subline: '존재감이 선명해지고 망설이던 일도 단숨에 해내는 맑은 기류',
+          temp: '27.8°C',
+          tempTag: 'RADIANT',
+          humidity: '38% · CRISP',
+          truthBomb: '에너지가 넘쳐 주변 사람들의 몫까지 다 챙겨주려다 정작 밤에 방전되기 쉽습니다. 오늘의 스포트라이트는 타인이 아닌 오직 당신 자신에게 비추세요.',
+          chemiTitle: "열기를 기분 좋게 식혀주는 '맑은 수(水) 기운'",
+          chemiScore: '97% SYNERGY',
+          chemiDesc: '뜨겁게 몰입하는 당신의 텐션을 유연하게 받아주고, 객관적인 시선으로 균형을 맞춰주는 차분한 사람과 호흡이 잘 맞습니다.',
+          rx: [
+            '중요한 발표나 미팅이 있다면 자신감 있게 내 의견 먼저 말하기',
+            '카페인 대신 시원한 물이나 허브티로 수분 충전하기',
+            '거울을 보며 오늘 가장 마음에 드는 내 모습 하나 인정해 주기'
+          ]
+        },
+        '화_CALM': {
+          code: 'FIRE-02 // SUNSET ARC',
+          weatherType: 'rainbow',
+          headline: '소나기 갠 뒤 노을과 쌍무지개',
+          subline: '감정 소모를 털어내고 나만의 온도를 되찾는 치유의 기류',
+          temp: '23.5°C',
+          tempTag: 'WARMTH',
+          humidity: '54% · CALM',
+          truthBomb: '겉으로는 웃으면서 괜찮다고 넘겼지만, 사실 마음 한구석이 예민해져 있었습니다. 모든 사람에게 다정한 사람이 되려 애쓰지 않아도 이미 충분합니다.',
+          chemiTitle: "넓은 품으로 감싸주는 '포근한 토(土) 기운'",
+          chemiScore: '96% SYNERGY',
+          chemiDesc: '감정의 파도가 잔잔해질 때까지 말없이 곁을 지켜주는 든든한 사람과 함께할 때 가장 편안하고 자연스러운 내가 됩니다.',
+          rx: [
+            '기분 전환이 되는 향수나 핸드워시로 나만의 무드 환기하기',
+            '불필요한 단체 대화방 알림은 잠시 무음으로 돌려두기',
+            '좋아하는 저녁 플레이리스트를 틀고 가볍게 스트레칭하기'
+          ]
+        },
+        '토_ACTIVE': {
+          code: 'EARTH-01 // STILL CLOUDS',
+          weatherType: 'fluffy_cloud',
+          headline: '포근한 햇살 아래 뭉게구름 산책',
+          subline: '주변 사람들에게 든든한 쉼터가 되어주는 안정과 신뢰의 날',
+          temp: '21.0°C',
+          tempTag: 'STABLE',
+          humidity: '50% · BALANCED',
+          truthBomb: '주변 사람들의 고민을 너무 잘 들어주어 정작 내 마음을 돌볼 틈이 없었습니다. 오늘은 타인의 감정 짐을 대신 짊어지기보다, 내가 원하는 것을 일순위로 두세요.',
+          chemiTitle: "원석을 정교하게 다듬는 '명쾌한 금(金) 기운'",
+          chemiScore: '99% SYNERGY',
+          chemiDesc: '결정이 어려울 때 깔끔하게 핵심을 짚어주고, 당신의 성실함을 누구보다 정확하게 알아봐 주는 센스 있는 사람과 최고의 궁합입니다.',
+          rx: [
+            '오늘 저녁 메뉴는 타인의 눈치를 보지 말고 내가 가장 원하는 음식 고르기',
+            '지갑이나 가방 속 영수증과 불필요한 물건 삼 분만 정리하기',
+            '고마웠던 지인에게 짧은 안부 인사 하나 건네기'
+          ]
+        },
+        '토_CALM': {
+          code: 'EARTH-02 // AUTUMN BREEZE',
+          weatherType: 'breeze_cloud',
+          headline: '따뜻한 차가 어울리는 선선한 오후',
+          subline: '바빴던 마음을 거두고 나만의 경계선을 단단히 세우는 날',
+          temp: '17.5°C',
+          tempTag: 'GROUNDED',
+          humidity: '45% · DRY',
+          truthBomb: '거절하면 상대가 서운해할까 봐 습관처럼 수락하고 있지는 않았나요. 다정함에도 체력이 필요합니다. 오늘은 내 마음의 울타리를 지키는 연습을 해보세요.',
+          chemiTitle: "새로운 바람을 불어넣는 '싱그러운 목(木) 기운'",
+          chemiScore: '94% SYNERGY',
+          chemiDesc: '익숙한 루틴 속에 머물러 있던 당신에게 기분 좋은 호기심과 신선한 영감을 선물해 주는 사람과 만나면 하루가 활기차집니다.',
+          rx: [
+            '무리한 부탁에는 확인해 보고 말씀드리겠다며 한 템포 여유 갖기',
+            '책상 위나 침대 머리맡 작은 공간 하나만 깔끔하게 정돈하기',
+            '고소한 곡물차나 따뜻한 음료를 천천히 음미하며 마시기'
+          ]
+        },
+        '금_ACTIVE': {
+          code: 'METAL-01 // CRISP ZENITH',
+          weatherType: 'crystal_sun',
+          headline: '청명한 하늘 아래 반짝이는 햇살 특보',
+          subline: '군더더기 없는 결단력, 불필요한 고민을 깔끔히 정리할 타이밍',
+          temp: '19.6°C',
+          tempTag: 'EMERGING',
+          humidity: '36% · CLEAR',
+          truthBomb: '기준이 분명하고 프로페셔널한 것은 당신의 가장 큰 무기지만, 가끔은 나 자신에게도 너무 깐깐한 성적표를 들이밀곤 합니다. 오늘의 팔십 점도 이미 충분합니다.',
+          chemiTitle: "유연하게 흐르며 빛을 더하는 '깊은 수(水) 기운'",
+          chemiScore: '98% SYNERGY',
+          chemiDesc: '완벽주의로 살짝 날이 서 있을 때, 위트 있는 한마디로 긴장을 녹여주고 깊은 대화가 통하는 지적인 사람과 조화를 이룹니다.',
+          rx: [
+            '망설이던 구독 서비스나 안 쓰는 물건 하나 과감히 비워내기',
+            '오늘 해낸 일 세 가지를 적으며 스스로에게 수고했다고 인정해 주기',
+            '단정한 실버 주얼리나 깔끔한 셔츠 룩으로 기분 좋은 긴장감 더하기'
+          ]
+        },
+        '금_CALM': {
+          code: 'METAL-02 // FIRST FROST',
+          weatherType: 'first_snow',
+          headline: '고요한 밤하늘에 내리는 첫눈 예보',
+          subline: '예민해진 감각을 끄고 나만의 취향에 몰입하는 고요한 휴식',
+          temp: '12.8°C',
+          tempTag: 'SERENE',
+          humidity: '42% · STILL',
+          truthBomb: '사소한 말투나 표정 변화까지 다 읽어내는 섬세한 감각 때문에 오늘 유독 피곤했을 것입니다. 세상의 볼륨을 잠시 낮추고 오직 내 취향만 남겨두세요.',
+          chemiTitle: "차가운 손을 녹여주는 '다정한 화(火) 기운'",
+          chemiScore: '96% SYNERGY',
+          chemiDesc: '말하지 않아도 당신의 섬세함을 존중해 주면서, 솔직하고 따뜻한 온기로 마음을 무장해제시키는 사람과 함께할 때 편안해집니다.',
+          rx: [
+            '은은한 조명 하나만 켜두고 좋아하는 책 한 챕터 몰입하기',
+            '불필요한 피드 스크롤을 멈추고 눈과 마음에 휴식 주기',
+            '손끝과 발끝을 따뜻하게 감싸주는 포근한 양말과 담요 챙기기'
+          ]
+        },
+        '수_ACTIVE': {
+          code: 'WATER-01 // LAKE RIPPLE',
+          weatherType: 'lake_breeze',
+          headline: '윤슬이 반짝이는 호수 위 산들바람',
+          subline: '유연한 직관력과 센스가 빛나며 뜻밖의 행운이 흘러들어오는 날',
+          temp: '20.3°C',
+          tempTag: 'FLOWING',
+          humidity: '56% · FLUID',
+          truthBomb: '눈치가 빠르고 감각이 좋아 어디서든 분위기 파악 일등이지만, 정작 내가 진짜 원하는 것이 무엇인지에는 답을 미루고 있었습니다. 오늘은 내 직감을 믿어보세요.',
+          chemiTitle: "물길을 숲으로 이끄는 '생기 가득 목(木) 기운'",
+          chemiScore: '97% SYNERGY',
+          chemiDesc: '당신의 반짝이는 아이디어와 직관을 현실의 멋진 프로젝트나 즐거운 약속으로 실행시켜 주는 추진력 있는 사람과 잘 맞습니다.',
+          rx: [
+            '문득 떠오른 영감이나 가고 싶은 곳을 메모장에 바로 기록해 두기',
+            '평소 걷지 않던 골목길이나 새로운 카페로 퇴근길 동선 바꿔보기',
+            '나만의 감각이 담긴 사진 한 장을 찍어 기록으로 남기기'
+          ]
+        },
+        '수_CALM': {
+          code: 'WATER-02 // LUNAR MIST',
+          weatherType: 'night_mist',
+          headline: '달빛이 스며드는 새벽녘 고요한 밤안개',
+          subline: '깊은 생각과 영감이 차오르는 시간, 억지로 애쓰지 않아도 괜찮은 밤',
+          temp: '15.4°C',
+          tempTag: 'REFLECT',
+          humidity: '66% · DEEP',
+          truthBomb: '밤이 깊어질수록 혼자만의 생각 속으로 너무 깊이 들어가는 경향이 있습니다. 아직 일어나지 않은 내일의 걱정을 오늘 밤에 미리 당겨서 앓지 마세요.',
+          chemiTitle: "안개를 걷어주는 '포근한 대지의 토(土) 기운'",
+          chemiScore: '95% SYNERGY',
+          chemiDesc: '생각이 많아질 때 현실적인 조언과 따뜻한 식사 한 끼로 당신을 현재의 단단한 땅 위로 데려다주는 사람과 시너지를 냅니다.',
+          rx: [
+            '잠들기 삼십 분 전 휴대폰을 침대 밖으로 두고 숙면 준비하기',
+            '따뜻한 물로 샤워하며 오늘 하루의 피로와 잡념 씻어내기',
+            '내일 아침 일어나서 마실 좋아하는 음료를 미리 준비해 두기'
+          ]
+        }
+      };
+
+      /* ------------------------------------------------------------------------
+         4. 1PX CHAMPAGNE GOLD CELESTIAL & LUNAR PHASE LINE SVGS
+         ------------------------------------------------------------------------ */
+      function getWeatherSVG(type) {
+        // Every weather diagram follows the exact 1px #C9A96E celestial astrolabe language
+        const diagrams = {
+          sun_breeze: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M98 64C108 42 132 26 160 26C188 26 212 42 222 64" stroke="#C9A96E" stroke-width="0.8"/>
+              <line x1="160" y1="8" x2="160" y2="20" stroke="#C9A96E" stroke-width="0.8"/>
+              <circle cx="160" cy="26" r="2.8" fill="#111110" stroke="#C9A96E" stroke-width="0.9"/>
+              <circle cx="160" cy="82" r="22" stroke="#C9A96E" stroke-width="1"/>
+              <circle cx="160" cy="82" r="15" stroke="#C9A96E" stroke-width="0.6" stroke-dasharray="2 2"/>
+              <line x1="36" y1="82" x2="124" y2="82" stroke="#C9A96E" stroke-width="0.7"/>
+              <line x1="196" y1="82" x2="284" y2="82" stroke="#C9A96E" stroke-width="0.7"/>
+              <path d="M88 122C112 114 136 130 160 122C184 114 208 130 232 122" stroke="#C9A96E" stroke-width="0.9"/>
+              <path d="M108 136C128 130 144 142 160 136C176 130 192 142 212 136" stroke="#C9A96E" stroke-width="0.7"/>
+            </svg>`,
+          fox_rain: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M104 68C114 44 135 28 160 28C185 28 206 44 216 68" stroke="#C9A96E" stroke-width="0.8"/>
+              <circle cx="160" cy="76" r="18" stroke="#C9A96E" stroke-width="0.95"/>
+              <path d="M114 94H206" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="130" y1="106" x2="124" y2="126" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="150" y1="106" x2="144" y2="132" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="170" y1="106" x2="164" y2="126" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="190" y1="106" x2="184" y2="132" stroke="#C9A96E" stroke-width="0.85"/>
+              <circle cx="160" cy="150" r="2.5" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="116" y1="150" x2="150" y2="150" stroke="#C9A96E" stroke-width="0.6"/>
+              <line x1="170" y1="150" x2="204" y2="150" stroke="#C9A96E" stroke-width="0.6"/>
+            </svg>`,
+          golden_sun: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="160" cy="88" r="56" stroke="#C9A96E" stroke-width="0.6" stroke-dasharray="2 3"/>
+              <circle cx="160" cy="88" r="34" stroke="#C9A96E" stroke-width="0.8"/>
+              <circle cx="160" cy="88" r="20" stroke="#C9A96E" stroke-width="1.1"/>
+              <line x1="160" y1="14" x2="160" y2="44" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="160" y1="132" x2="160" y2="162" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="40" y1="88" x2="116" y2="88" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="204" y1="88" x2="280" y2="88" stroke="#C9A96E" stroke-width="0.85"/>
+              <line x1="112" y1="40" x2="130" y2="58" stroke="#C9A96E" stroke-width="0.75"/>
+              <line x1="208" y1="136" x2="190" y2="118" stroke="#C9A96E" stroke-width="0.75"/>
+              <line x1="208" y1="40" x2="190" y2="58" stroke="#C9A96E" stroke-width="0.75"/>
+              <line x1="112" y1="136" x2="130" y2="118" stroke="#C9A96E" stroke-width="0.75"/>
+            </svg>`,
+          rainbow: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M84 124C84 82 118 48 160 48C202 48 236 82 236 124" stroke="#C9A96E" stroke-width="1"/>
+              <path d="M98 124C98 89.8 125.8 62 160 62C194.2 62 222 89.8 222 124" stroke="#C9A96E" stroke-width="0.8"/>
+              <path d="M112 124C112 97.5 133.5 76 160 76C186.5 76 208 97.5 208 124" stroke="#C9A96E" stroke-width="0.6" stroke-dasharray="2 2"/>
+              <line x1="44" y1="124" x2="276" y2="124" stroke="#C9A96E" stroke-width="0.85"/>
+              <polygon points="160,30 163,34 160,38 157,34" fill="#C9A96E"/>
+              <circle cx="160" cy="124" r="3" fill="#111110" stroke="#C9A96E" stroke-width="0.9"/>
+            </svg>`,
+          fluffy_cloud: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="160" cy="88" r="46" stroke="#C9A96E" stroke-width="0.7"/>
+              <line x1="38" y1="88" x2="282" y2="88" stroke="#C9A96E" stroke-width="0.7"/>
+              <path d="M108 104H212C222 104 230 96 230 86C230 76.8 223.2 69.2 214.2 68.2C211.2 55.6 199.8 46 186 46C170.8 46 158.2 57.6 157.2 72.4C148.2 73.8 141.2 81.4 141.2 90.6" stroke="#C9A96E" stroke-width="0.95"/>
+              <line x1="96" y1="120" x2="224" y2="120" stroke="#C9A96E" stroke-width="0.7" stroke-dasharray="3 3"/>
+            </svg>`,
+          breeze_cloud: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M104 66C114 44 135 28 160 28C185 28 206 44 216 66" stroke="#C9A96E" stroke-width="0.8"/>
+              <line x1="66" y1="78" x2="254" y2="78" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="88" y1="96" x2="232" y2="96" stroke="#C9A96E" stroke-width="0.8"/>
+              <line x1="112" y1="114" x2="208" y2="114" stroke="#C9A96E" stroke-width="0.7"/>
+              <circle cx="160" cy="54" r="10" stroke="#C9A96E" stroke-width="0.9"/>
+              <polygon points="160,132 163,136 160,140 157,136" fill="#C9A96E"/>
+            </svg>`,
+          crystal_sun: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="160,24 182,66 224,88 182,110 160,152 138,110 96,88 138,66" stroke="#C9A96E" stroke-width="0.95"/>
+              <circle cx="160" cy="88" r="22" stroke="#C9A96E" stroke-width="0.8"/>
+              <circle cx="160" cy="88" r="4" fill="#C9A96E"/>
+              <line x1="42" y1="88" x2="96" y2="88" stroke="#C9A96E" stroke-width="0.7"/>
+              <line x1="224" y1="88" x2="278" y2="88" stroke="#C9A96E" stroke-width="0.7"/>
+            </svg>`,
+          first_snow: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <line x1="160" y1="24" x2="160" y2="152" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="96" y1="88" x2="224" y2="88" stroke="#C9A96E" stroke-width="0.9"/>
+              <line x1="115" y1="43" x2="205" y2="133" stroke="#C9A96E" stroke-width="0.8"/>
+              <line x1="205" y1="43" x2="115" y2="133" stroke="#C9A96E" stroke-width="0.8"/>
+              <circle cx="160" cy="88" r="14" fill="#111110" stroke="#C9A96E" stroke-width="0.95"/>
+              <circle cx="160" cy="88" r="3" fill="#C9A96E"/>
+            </svg>`,
+          lake_breeze: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="160" cy="64" r="20" stroke="#C9A96E" stroke-width="0.95"/>
+              <line x1="42" y1="96" x2="278" y2="96" stroke="#C9A96E" stroke-width="0.85"/>
+              <path d="M84 114C110 108 134 120 160 114C186 108 210 120 236 114" stroke="#C9A96E" stroke-width="0.85"/>
+              <path d="M108 130C128 125 144 135 160 130C176 125 192 135 212 130" stroke="#C9A96E" stroke-width="0.7"/>
+            </svg>`,
+          night_mist: `
+            <svg viewBox="0 0 320 176" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M104 68C114 44 135 28 160 28C185 28 206 44 216 68" stroke="#C9A96E" stroke-width="0.8"/>
+              <path d="M170 50C153.4 52.2 140.6 66.4 140.6 83.6C140.6 102.3 155.7 117.4 174.4 117.4C182.6 117.4 190.1 114.5 196 109.6C181.1 108.4 169.4 95.9 169.4 80.6C169.4 68.2 177.2 57.5 188.1 53.3C182.5 51.1 176.4 49.9 170 50Z" stroke="#C9A96E" stroke-width="1"/>
+              <line x1="68" y1="134" x2="252" y2="134" stroke="#C9A96E" stroke-width="0.8"/>
+              <line x1="102" y1="148" x2="218" y2="148" stroke="#C9A96E" stroke-width="0.65"/>
+            </svg>`
+        };
+        return diagrams[type] || diagrams.sun_breeze;
+      }
+
+      /* ------------------------------------------------------------------------
+         5. APPLICATION STATE & DOM REFERENCES
+         ------------------------------------------------------------------------ */
+      const state = {
+        birthYear: 1997,
+        birthMonth: 5,
+        birthDay: 14,
+        currentQ: 0,
+        answers: new Array(QUESTIONS.length).fill(null),
+        resultData: null
+      };
+
+      const elYear = document.getElementById('birth-year');
+      const elMonth = document.getElementById('birth-month');
+      const elDay = document.getElementById('birth-day');
+      const elLiveLabel = document.getElementById('live-element-label');
+      const elStage = document.getElementById('question-stage');
+      const elStepCounter = document.getElementById('step-counter');
+      const elProgressFill = document.getElementById('progress-fill');
+      const elProgressBar = document.getElementById('progress-bar');
+
+      /* ------------------------------------------------------------------------
+         6. DATE FORMATTING & INITIALIZATION
+         ------------------------------------------------------------------------ */
+      function getFormattedToday() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        const monthNames = ['JANUARY', 'FEBRUARY', 'MARCH', 'APRIL', 'MAY', 'JUNE', 'JULY', 'AUGUST', 'SEPTEMBER', 'OCTOBER', 'NOVEMBER', 'DECEMBER'];
+        const days = ['SUN', 'MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT'];
+        return {
+          short: `${yyyy}. ${mm}. ${dd}`,
+          editorial: `${monthNames[now.getMonth()]} ${dd} — ${yyyy} · ${days[now.getDay()]}`,
+          compact: `${yyyy}${mm}${dd}`
+        };
+      }
+
+      function populateDateSelects() {
+        const currentYear = new Date().getFullYear();
+        for (let y = currentYear - 15; y >= 1975; y--) {
+          const opt = document.createElement('option');
+          opt.value = y;
+          opt.textContent = `${y}년`;
+          if (y === state.birthYear) opt.selected = true;
+          elYear.appendChild(opt);
+        }
+
+        for (let m = 1; m <= 12; m++) {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = `${m}월`;
+          if (m === state.birthMonth) opt.selected = true;
+          elMonth.appendChild(opt);
+        }
+
+        updateDaysDropdown();
+      }
+
+      function updateDaysDropdown() {
+        const y = parseInt(elYear.value, 10);
+        const m = parseInt(elMonth.value, 10);
+        const maxDays = new Date(y, m, 0).getDate();
+        const prevDay = Math.min(state.birthDay, maxDays);
+
+        elDay.innerHTML = '';
+        for (let d = 1; d <= maxDays; d++) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = `${d}일`;
+          if (d === prevDay) opt.selected = true;
+          elDay.appendChild(opt);
+        }
+        state.birthYear = y;
+        state.birthMonth = m;
+        state.birthDay = prevDay;
+        updateLiveSajuPreview();
+      }
+
+      function updateLiveSajuPreview() {
+        try {
+          const profile = calculateSajuProfile(state.birthYear, state.birthMonth, state.birthDay);
+          elLiveLabel.textContent = profile.dayMaster.title;
+        } catch (err) {
+          console.error('Saju preview error:', err);
+        }
+      }
+
+      function switchScreen(screenId) {
+        document.querySelectorAll('.screen').forEach((s) => s.classList.remove('active'));
+        const target = document.getElementById(screenId);
+        if (target) {
+          target.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2300);
+      }
+
+      /* ------------------------------------------------------------------------
+         7. QUIZ RENDERING & INTERACTION
+         ------------------------------------------------------------------------ */
+      function renderQuestion(index) {
+        const q = QUESTIONS[index];
+        const total = QUESTIONS.length;
+        const pct = ((index + 1) / total) * 100;
+
+        elStepCounter.textContent = `${String(index + 1).padStart(2, '0')} / ${String(total).padStart(2, '0')}`;
+        elProgressFill.style.width = `${pct}%`;
+        elProgressBar.setAttribute('aria-valuenow', String(index + 1));
+
+        const numerals = ['I', 'II', 'III', 'IV'];
+        const optionsHtml = q.options.map((opt, idx) => {
+          const isSelected = state.answers[index] === idx ? 'selected' : '';
+          return `
+            <button type="button" class="option-row-btn ${isSelected}" data-opt-idx="${idx}">
+              <span class="option-roman">${numerals[idx]}</span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        elStage.innerHTML = `
+          <div class="q-header-block">
+            <span class="q-category-label">${q.category}</span>
+            <h2 class="q-serif-prompt">${q.text}</h2>
+          </div>
+          <div class="options-stack" role="radiogroup" aria-label="${q.category}">
+            ${optionsHtml}
+          </div>
+        `;
+
+        elStage.querySelectorAll('.option-row-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosenIdx = parseInt(btn.getAttribute('data-opt-idx'), 10);
+            state.answers[index] = chosenIdx;
+
+            elStage.querySelectorAll('.option-row-btn').forEach((b) => b.classList.remove('selected'));
+            btn.classList.add('selected');
+
+            setTimeout(() => {
+              if (index < total - 1) {
+                state.currentQ = index + 1;
+                renderQuestion(state.currentQ);
+              } else {
+                finalizeForecast();
+              }
+            }, 220);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         8. RESULT COMPUTATION & REPORT RENDERING
+         ------------------------------------------------------------------------ */
+      function finalizeForecast() {
+        switchScreen('screen-loading');
+
+        setTimeout(() => {
+          try {
+            const saju = calculateSajuProfile(state.birthYear, state.birthMonth, state.birthDay);
+
+            let totalEnergy = 0;
+            let totalWarmth = 0;
+            state.answers.forEach((ansIdx, qIdx) => {
+              const chosen = QUESTIONS[qIdx].options[ansIdx !== null ? ansIdx : 0];
+              totalEnergy += chosen.energy;
+              totalWarmth += chosen.warmth;
+            });
+
+            const mode = totalEnergy >= 0 ? 'ACTIVE' : 'CALM';
+            const key = `${saju.dominantEl}_${mode}`;
+            const forecast = FORECAST_DB[key] || FORECAST_DB['목_ACTIVE'];
+            const elMeta = ELEMENT_META[saju.dominantEl];
+            const today = getFormattedToday();
+
+            state.resultData = {
+              saju,
+              forecast,
+              elMeta,
+              today,
+              totalEnergy,
+              totalWarmth
+            };
+
+            populateResultReport(state.resultData);
+            renderStoryCanvas9x16(state.resultData);
+            switchScreen('screen-result');
+            window.LF_RESULT_TRACK(state.resultData, state.answers);
+          } catch (err) {
+            console.error('Forecast generation error:', err);
+            showToast('리포트 발행 중 일시적인 오류가 발생했습니다.');
+            switchScreen('screen-intro');
+          }
+        }, 900);
+      }
+
+      function populateResultReport(data) {
+        const { saju, forecast, elMeta, today } = data;
+
+        document.getElementById('ticket-date').textContent = today.short;
+        document.getElementById('res-code').textContent = `YOUR FORTUNE REPORT // ${forecast.code}`;
+        document.getElementById('res-headline').textContent = forecast.headline;
+        document.getElementById('res-subline').textContent = forecast.subline;
+        document.getElementById('res-day-master-line').textContent =
+          `${today.editorial} · ${saju.dayMaster.name}${saju.dayMaster.el}(${saju.dayMaster.hanja})`;
+
+        document.getElementById('res-weather-svg').innerHTML = getWeatherSVG(forecast.weatherType);
+
+        document.getElementById('res-element-pill').textContent = elMeta.label;
+        document.getElementById('res-temp').textContent = `${forecast.temp} · ${forecast.tempTag}`;
+        document.getElementById('res-humidity').textContent = forecast.humidity;
+        document.getElementById('res-lucky-color').textContent = elMeta.signature;
+
+        document.getElementById('res-truth-bomb').textContent = `“${forecast.truthBomb}”`;
+        document.getElementById('res-chemi-title').textContent = forecast.chemiTitle;
+        document.getElementById('res-chemi-score').textContent = forecast.chemiScore;
+        document.getElementById('res-chemi-desc').textContent = forecast.chemiDesc;
+
+        // Interactive Action Prescriptions
+        const rxList = document.getElementById('res-rx-list');
+        rxList.innerHTML = forecast.rx.map((item) => `
+          <div class="rx-item" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="rx-box" aria-hidden="true">
+              <svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><polyline points="2 6 5 9 10 3"/></svg>
+            </span>
+            <span class="rx-text">${item}</span>
+          </div>
+        `).join('');
+
+        rxList.querySelectorAll('.rx-item').forEach((itemEl) => {
+          const toggleCheck = () => {
+            const isChecked = itemEl.classList.toggle('checked');
+            itemEl.setAttribute('aria-checked', String(isChecked));
+            if (isChecked) {
+              showToast('오늘의 행동 처방 항목이 기록되었습니다.');
+            }
+          };
+          itemEl.addEventListener('click', toggleCheck);
+          itemEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleCheck();
+            }
+          });
+        });
+
+        // Five Elements Balance Bars
+        const elementsOrder = ['목', '화', '토', '금', '수'];
+        const barsContainer = document.getElementById('res-elements-bars');
+        barsContainer.innerHTML = elementsOrder.map((el) => {
+          const m = ELEMENT_META[el];
+          const pct = saju.percentages[el];
+          return `
+            <div class="el-row">
+              <span class="el-name">${m.short}</span>
+              <div class="el-track">
+                <div class="el-fill" style="width:${pct}%;"></div>
+              </div>
+              <span class="el-pct">${pct}%</span>
+            </div>
+          `;
+        }).join('');
+
+        // Long-press Copyable Caption Box (user-select: text, NO navigator.clipboard)
+        const captionBox = document.getElementById('share-caption-box');
+        captionBox.textContent =
+          `[${today.short} INSAENG FORTUNE REPORT]\n` +
+          `오늘의 인생 기상 특보 — '${forecast.headline}' (${forecast.temp})\n` +
+          `타고난 오행: ${elMeta.label} (${saju.dayMaster.name}${saju.dayMaster.el})\n` +
+          `2026 환상의 케미: ${forecast.chemiTitle}\n` +
+          `#인생예보 #오늘의기상특보 #사주오행 #2026운세`;
+      }
+
+      /* ------------------------------------------------------------------------
+         9. HTML5 CANVAS 9:16 DARK LUXURY EDITORIAL POSTER (1080 × 1920)
+         - Matte Black (#111110), Champagne Gold (#C9A96E), Warm Off-White (#EAE6DF)
+         - Sharp 0px corners, 1px hairline borders, zero gradients/shadows/emojis
+         ------------------------------------------------------------------------ */
+      function wrapKoreanText(ctx, text, maxWidth) {
+        const lines = [];
+        let currentLine = '';
+        const chars = Array.from(text);
+
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          if (ch === '\n') {
+            lines.push(currentLine);
+            currentLine = '';
+            continue;
+          }
+          const testLine = currentLine + ch;
+          if (ctx.measureText(testLine).width > maxWidth && currentLine.length > 0) {
+            lines.push(currentLine);
+            currentLine = ch;
+          } else {
+            currentLine = testLine;
+          }
+        }
+        if (currentLine) lines.push(currentLine);
+        return lines;
+      }
+
+      function drawCanvasCelestialDiagram(ctx, cx, cy) {
+        ctx.save();
+        ctx.strokeStyle = '#C9A96E';
+        ctx.fillStyle = '#C9A96E';
+
+        // Upper & Lower Concentric Arcs
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 148, 1.18 * Math.PI, 1.82 * Math.PI);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy, 148, 0.18 * Math.PI, 0.82 * Math.PI);
+        ctx.stroke();
+
+        // Top & Bottom Small Open Circles
+        ctx.fillStyle = '#111110';
+        ctx.beginPath();
+        ctx.arc(cx, cy - 148, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx, cy + 148, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Horizontal Celestial Axis
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(cx - 340, cy);
+        ctx.lineTo(cx - 265, cy);
+        ctx.moveTo(cx + 265, cy);
+        ctx.lineTo(cx + 340, cy);
+        ctx.stroke();
+
+        // Center Full Moon
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 52, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.save();
+        ctx.setLineDash([5, 5]);
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 42, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        // Left & Right Half Moons
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx - 108, cy, 42, -0.5 * Math.PI, 0.5 * Math.PI);
+        ctx.closePath();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx + 108, cy, 42, 0.5 * Math.PI, 1.5 * Math.PI);
+        ctx.closePath();
+        ctx.stroke();
+
+        // Outer Crescents
+        ctx.beginPath();
+        ctx.arc(cx - 196, cy, 34, -0.45 * Math.PI, 0.45 * Math.PI);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(cx + 196, cy, 34, 0.55 * Math.PI, 1.45 * Math.PI);
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function renderStoryCanvas9x16(data) {
+        const canvas = document.getElementById('story-canvas');
+        const ctx = canvas.getContext('2d');
+        const { saju, forecast, elMeta, today } = data;
+        const W = 1080;
+        const H = 1920;
+
+        // 1. Deep Matte Charcoal Black Background
+        ctx.fillStyle = '#111110';
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Outer Architectural Hairline Frame (0px sharp corners)
+        const fx = 56;
+        const fy = 56;
+        const fw = W - 112;
+        const fh = H - 112;
+
+        ctx.strokeStyle = 'rgba(201, 169, 110, 0.48)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(fx, fy, fw, fh);
+
+        // Architectural Corner Notches
+        const notch = 20;
+        ctx.fillStyle = '#111110';
+        [
+          [fx - 2, fy - 2],
+          [fx + fw - notch + 2, fy - 2],
+          [fx - 2, fy + fh - notch + 2],
+          [fx + fw - notch + 2, fy + fh - notch + 2]
+        ].forEach(([nx, ny]) => {
+          ctx.fillRect(nx, ny, notch, notch);
+          ctx.strokeRect(nx, ny, notch, notch);
+        });
+
+        const padX = 112;
+        const contentW = W - padX * 2;
+
+        // 3. Header Bar: INSAENG Wordmark & Minimalist 3-Line Menu
+        ctx.fillStyle = '#C9A96E';
+        ctx.font = '400 28px "Noto Serif KR", Georgia, serif';
+        ctx.textAlign = 'left';
+        ctx.fillText('I N S A E N G', padX, 146);
+
+        ctx.strokeStyle = '#C9A96E';
+        ctx.lineWidth = 2;
+        [124, 136, 148].forEach((ly) => {
+          ctx.beginPath();
+          ctx.moveTo(W - padX - 54, ly);
+          ctx.lineTo(W - padX, ly);
+          ctx.stroke();
+        });
+
+        // 4. Eyebrow, Serif Display Headline & Date Metadata
+        ctx.fillStyle = '#C9A96E';
+        ctx.font = '400 22px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText('Y O U R   F O R T U N E   R E P O R T', padX, 248);
+
+        ctx.fillStyle = '#EAE6DF';
+        ctx.font = '400 62px "Noto Serif KR", Georgia, serif';
+        const titleLines = wrapKoreanText(ctx, forecast.headline, contentW);
+        let titleY = 332;
+        titleLines.slice(0, 2).forEach((line) => {
+          ctx.fillText(line, padX, titleY);
+          titleY += 82;
+        });
+
+        ctx.fillStyle = '#C9A96E';
+        ctx.font = '400 22px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText(`${today.editorial}   ·   ${saju.dayMaster.name}${saju.dayMaster.el}(${saju.dayMaster.hanja})`, padX, titleY + 14);
+
+        // 5. Centerpiece Celestial Lunar Diagram
+        drawCanvasCelestialDiagram(ctx, W / 2, 675);
+
+        // 6. Structured Editorial Index Rows (Matching Reference Image)
+        const rows = [
+          { key: 'E L E M E N T', val: elMeta.label },
+          { key: 'F E E L S   L I K E', val: `${forecast.temp}  ·  ${forecast.tempTag}` },
+          { key: 'H U M I D I T Y', val: forecast.humidity },
+          { key: 'S I G N A T U R E', val: elMeta.signature }
+        ];
+
+        let rowY = 910;
+        const rowH = 98;
+        ctx.strokeStyle = 'rgba(201, 169, 110, 0.35)';
+        ctx.lineWidth = 1.5;
+
+        ctx.beginPath();
+        ctx.moveTo(padX, rowY);
+        ctx.lineTo(W - padX, rowY);
+        ctx.stroke();
+
+        rows.forEach((r) => {
+          const midY = rowY + rowH / 2 + 8;
+
+          // Minimalist 1px Gold Diamond Marker on Left
+          ctx.strokeStyle = '#C9A96E';
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(padX + 12, midY - 16);
+          ctx.lineTo(padX + 22, midY - 6);
+          ctx.lineTo(padX + 12, midY + 4);
+          ctx.lineTo(padX + 2, midY - 6);
+          ctx.closePath();
+          ctx.stroke();
+
+          ctx.textAlign = 'left';
+          ctx.fillStyle = '#EAE6DF';
+          ctx.font = '400 25px "Noto Serif KR", Georgia, serif';
+          ctx.fillText(r.key, padX + 46, midY);
+
+          ctx.textAlign = 'right';
+          ctx.fillStyle = '#C9A96E';
+          ctx.font = '400 22px "Pretendard", -apple-system, sans-serif';
+          ctx.fillText(r.val, W - padX, midY);
+
+          rowY += rowH;
+          ctx.strokeStyle = 'rgba(201, 169, 110, 0.25)';
+          ctx.beginPath();
+          ctx.moveTo(padX, rowY);
+          ctx.lineTo(W - padX, rowY);
+          ctx.stroke();
+        });
+
+        // 7. Notched Editorial Quote Box (Today's One-Line Truth Bomb)
+        const qBoxY = 1358;
+        const qBoxH = 340;
+
+        ctx.fillStyle = '#181816';
+        ctx.fillRect(padX, qBoxY, contentW, qBoxH);
+        ctx.strokeStyle = 'rgba(201, 169, 110, 0.45)';
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(padX, qBoxY, contentW, qBoxH);
+
+        // Quote Box Corner Notches
+        const qn = 14;
+        ctx.fillStyle = '#111110';
+        [
+          [padX - 2, qBoxY - 2],
+          [padX + contentW - qn + 2, qBoxY - 2],
+          [padX - 2, qBoxY + qBoxH - qn + 2],
+          [padX + contentW - qn + 2, qBoxY + qBoxH - qn + 2]
+        ].forEach(([nx, ny]) => {
+          ctx.fillRect(nx, ny, qn, qn);
+          ctx.strokeRect(nx, ny, qn, qn);
+        });
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#EAE6DF';
+        ctx.font = '400 31px "Noto Serif KR", Georgia, serif';
+        const qLines = wrapKoreanText(ctx, `“${forecast.truthBomb}”`, contentW - 96);
+        let qTextY = qBoxY + 86;
+        qLines.slice(0, 4).forEach((line) => {
+          ctx.fillText(line, W / 2, qTextY);
+          qTextY += 48;
+        });
+
+        // ——— ○ ——— Ornament Divider inside Quote Box
+        const ornY = qBoxY + qBoxH - 44;
+        ctx.strokeStyle = 'rgba(201, 169, 110, 0.48)';
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 90, ornY);
+        ctx.lineTo(W / 2 - 20, ornY);
+        ctx.moveTo(W / 2 + 20, ornY);
+        ctx.lineTo(W / 2 + 90, ornY);
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(W / 2, ornY, 8, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // 8. Bottom Underlined Editorial Footer
+        ctx.fillStyle = '#C9A96E';
+        ctx.font = '400 21px "Pretendard", -apple-system, sans-serif';
+        ctx.fillText(`I N S A E N G   A R C H I V E   //   ${today.compact}`, W / 2, 1782);
+
+        ctx.strokeStyle = 'rgba(201, 169, 110, 0.6)';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 190, 1802);
+        ctx.lineTo(W / 2 + 190, 1802);
+        ctx.stroke();
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const previewImg = document.getElementById('story-preview-img');
+        const downloadBtn = document.getElementById('btn-download-png');
+        previewImg.src = dataUrl;
+        downloadBtn.href = dataUrl;
+        downloadBtn.download = `insaeng-report-${today.compact}.png`;
+      }
+
+      /* ------------------------------------------------------------------------
+         10. EVENT LISTENERS & BOOTSTRAP
+         ------------------------------------------------------------------------ */
+      function init() {
+        const today = getFormattedToday();
+        document.getElementById('intro-date-pill').textContent = `VOL. ${String(new Date().getFullYear()).slice(2)}`;
+        document.getElementById('intro-date-range').textContent = today.editorial;
+
+        populateDateSelects();
+
+        elYear.addEventListener('change', updateDaysDropdown);
+        elMonth.addEventListener('change', updateDaysDropdown);
+        elDay.addEventListener('change', () => {
+          state.birthDay = parseInt(elDay.value, 10);
+          updateLiveSajuPreview();
+        });
+
+        document.getElementById('btn-start').addEventListener('click', () => {
+          state.currentQ = 0;
+          renderQuestion(0);
+          switchScreen('screen-quiz');
+        });
+
+        document.getElementById('btn-prev-q').addEventListener('click', () => {
+          if (state.currentQ > 0) {
+            state.currentQ -= 1;
+            renderQuestion(state.currentQ);
+          } else {
+            switchScreen('screen-intro');
+          }
+        });
+
+        document.getElementById('btn-download-png').addEventListener('click', () => {
+          showToast('9:16 기상 리포트 이미지가 저장되었습니다.');
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+          state.answers.fill(null);
+          state.currentQ = 0;
+          switchScreen('screen-intro');
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

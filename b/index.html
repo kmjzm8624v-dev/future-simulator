@@ -1179,6 +1179,61 @@
       color: var(--bg-panel);
     }
 
+    /* SNS 공유 */
+    .sns-share-block {
+      margin: 0 0 16px;
+      padding-top: 10px;
+      border-top: 1px solid var(--ink-black);
+    }
+
+    .sns-share-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .sns-share-head span:last-child {
+      font-weight: 400;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--ink-muted);
+      text-align: right;
+    }
+
+    .sns-share-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .btn-sns {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 6px;
+      background-color: #FFFFFF;
+      border: 1px solid var(--ink-black);
+      color: var(--ink-black);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-sns:active {
+      background-color: var(--ink-black);
+      color: #FFFFFF;
+    }
+
     .copy-header {
       display: flex;
       align-items: center;
@@ -1874,10 +1929,23 @@
 
         <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
 
-        <a id="btn-download-png" class="btn-download-png" href="#" download="life-forecast-ticket.png">
-          <span>DOWNLOAD TICKET IMAGE (PNG)</span>
+        <button type="button" id="btn-download-png" class="btn-download-png">
+          <span>IMAGE SAVE · 9:16 이미지 저장</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4H3v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        </a>
+        </button>
+
+        <!-- SNS 공유 -->
+        <div class="sns-share-block">
+          <div class="sns-share-head">
+            <span>SNS SHARE</span>
+            <span>공유 시트 → 이미지 저장</span>
+          </div>
+          <div class="sns-share-row">
+            <button type="button" class="btn-sns" id="sns-share">공유하기</button>
+            <a class="btn-sns" id="sns-x" href="#" target="_blank" rel="noopener noreferrer">X 공유</a>
+            <button type="button" class="btn-sns" id="sns-copy">링크 복사</button>
+          </div>
+        </div>
 
         <div class="copy-header">
           <span class="copy-label">SHARE CAPTION</span>
@@ -1912,6 +1980,9 @@
   <!-- Minimalist Toast Notification -->
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
+  <!-- 공용 이미지 저장 · SNS 공유 도구 -->
+  <script src="../share-kit.js"></script>
+
   <script>
     /* ==========================================================================
        LIFE FORECAST TICKET — SELF-CONTAINED APPLICATION LOGIC
@@ -1920,6 +1991,8 @@
       'use strict';
 
       const STORAGE_KEY = 'insaeng_forecast_swiss_v1';
+      let lastPngDataUrl = '';
+      let lastPngName = 'life-forecast-ticket.png';
 
       /* ------------------------------------------------------------------------
          1. SAJU FIVE ELEMENTS (사주 오행) ENGINE
@@ -3279,13 +3352,17 @@
           bx += (w + 1) * unitPx;
         });
 
-        // Export to Preview IMG & Download Anchor
+        // Export to Preview IMG
         const dataUrl = canvas.toDataURL('image/png');
         const previewImg = document.getElementById('story-preview-img');
-        const downloadBtn = document.getElementById('btn-download-png');
         previewImg.src = dataUrl;
-        downloadBtn.href = dataUrl;
-        downloadBtn.download = `life-forecast-ticket-${today.compact}.png`;
+        lastPngDataUrl = dataUrl;
+        lastPngName = `life-forecast-ticket-${today.compact}.png`;
+
+        // X 공유 링크 (공유 문구 + 현재 주소)
+        const captionEl = document.getElementById('share-caption-box');
+        const xLink = document.getElementById('sns-x');
+        if (xLink) xLink.href = LFShare.xUrl(captionEl ? captionEl.textContent.split('\n').slice(0, 3).join('\n') : '', LFShare.baseUrl());
       }
 
       /* ------------------------------------------------------------------------
@@ -3326,8 +3403,37 @@
         });
 
         document.getElementById('btn-download-png').addEventListener('click', () => {
-          showToast('9:16 기상 관측 티켓 이미지가 저장되었습니다.');
+          const cap = document.getElementById('share-caption-box');
+          LFShare.saveImage({
+            dataUrl: lastPngDataUrl,
+            filename: lastPngName,
+            title: '인생예보 · 기상 관측 티켓',
+            text: (cap ? cap.textContent : '') + '\n' + LFShare.baseUrl(),
+            lang: 'ko',
+            savedText: '9:16 기상 관측 티켓 이미지를 저장했습니다.',
+            failText: '이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'
+          });
         });
+
+        const snsShareBtn = document.getElementById('sns-share');
+        if (snsShareBtn) {
+          snsShareBtn.addEventListener('click', () => {
+            const cap = document.getElementById('share-caption-box');
+            LFShare.sharePage({
+              title: '인생예보 · 기상 관측 티켓',
+              text: cap ? cap.textContent : '',
+              url: LFShare.baseUrl(),
+              copiedText: '링크를 복사했습니다. 붙여넣기만 하면 됩니다.'
+            });
+          });
+        }
+
+        const snsCopyBtn = document.getElementById('sns-copy');
+        if (snsCopyBtn) {
+          snsCopyBtn.addEventListener('click', () => {
+            LFShare.copyLink(LFShare.baseUrl(), { copiedText: '링크를 복사했습니다. 붙여넣기만 하면 됩니다.' });
+          });
+        }
 
         document.getElementById('btn-restart').addEventListener('click', () => {
           state.answers.fill(null);

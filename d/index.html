@@ -804,6 +804,41 @@
       box-shadow: 0 1px 0 #1E3A6D;
     }
 
+    /* SNS 공유 */
+    .sns-metal-block {
+      margin-top: 12px;
+    }
+
+    .sns-metal-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .btn-sns-metal {
+      min-height: 42px;
+      padding: 0 4px;
+      border-radius: 10px;
+      border: 1.5px solid #586170;
+      background: linear-gradient(180deg, #F2F5F9 0%, #D8DEE6 55%, #C2C9D2 100%);
+      box-shadow: 0 2px 0 #586170, inset 0 1px 1px rgba(255, 255, 255, 0.9);
+      color: #0B274D;
+      font-family: var(--font-pixel);
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-sns-metal:active {
+      transform: translateY(2px);
+      box-shadow: 0 0 0 #586170, inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
     /* ==========================================================================
        12. DETAILED RESULT CARDS & 9:16 STORY EXPORT (Y2K LCD MODULE STYLE)
        ========================================================================== */
@@ -1521,9 +1556,22 @@
 
         <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
 
-        <a id="btn-download-png" class="btn-metal-action" href="#" download="insaeng-forecast-2003.png">
-          <span>▼ 폴더폰 기상 카드 PNG 저장</span>
-        </a>
+        <button type="button" id="btn-download-png" class="btn-metal-action">
+          <span>▼ 폴더폰 기상 카드 저장</span>
+        </button>
+
+        <!-- SNS 공유 -->
+        <div class="sns-metal-block">
+          <div class="caption-copy-label">
+            <span>■ SNS 공유</span>
+            <span>공유 시트 → 사진에 저장</span>
+          </div>
+          <div class="sns-metal-row">
+            <button type="button" class="btn-sns-metal" id="sns-share">공유하기</button>
+            <a class="btn-sns-metal" id="sns-x" href="#" target="_blank" rel="noopener noreferrer">X 공유</a>
+            <button type="button" class="btn-sns-metal" id="sns-copy">링크 복사</button>
+          </div>
+        </div>
 
         <div class="caption-copy-label">
           <span>■ 공유 문구 박스</span>
@@ -1554,6 +1602,9 @@
 
   <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
 
+  <!-- 공용 이미지 저장 · SNS 공유 도구 -->
+  <script src="../share-kit.js"></script>
+
   <script>
     /* ==========================================================================
        INSAENG FORECAST 2003 — SELF-CONTAINED Y2K FOLDER PHONE APPLICATION
@@ -1562,6 +1613,8 @@
       'use strict';
 
       const STORAGE_KEY = 'insaeng_forecast_2003_v1';
+      let lastPngDataUrl = '';
+      let lastPngName = 'insaeng-forecast-2003.png';
 
       /* ------------------------------------------------------------------------
          1. SAJU FIVE ELEMENTS (사주 오행) ENGINE
@@ -2839,13 +2892,17 @@
           ctx.fillText(keyLabels[k], kx + keyW / 2, ky + 114);
         }
 
-        // Export to Preview IMG & Download Anchor
+        // Export to Preview IMG
         const dataUrl = canvas.toDataURL('image/png');
         const previewImg = document.getElementById('story-preview-img');
-        const downloadBtn = document.getElementById('btn-download-png');
         previewImg.src = dataUrl;
-        downloadBtn.href = dataUrl;
-        downloadBtn.download = `insaeng-forecast-2003-${today.compact}.png`;
+        lastPngDataUrl = dataUrl;
+        lastPngName = `insaeng-forecast-2003-${today.compact}.png`;
+
+        // X 공유 링크 (공유 문구 + 현재 주소)
+        const captionEl = document.getElementById('share-caption-box');
+        const xLink = document.getElementById('sns-x');
+        if (xLink) xLink.href = LFShare.xUrl(captionEl ? captionEl.textContent.split('\n').slice(0, 3).join('\n') : '', LFShare.baseUrl());
       }
 
       /* ------------------------------------------------------------------------
@@ -2906,8 +2963,37 @@
         });
 
         document.getElementById('btn-download-png').addEventListener('click', () => {
-          showToast('9:16 폴더폰 기상 카드가 저장되었습니다.');
+          const cap = document.getElementById('share-caption-box');
+          LFShare.saveImage({
+            dataUrl: lastPngDataUrl,
+            filename: lastPngName,
+            title: '인생예보 2003 · 폴더폰 기상 카드',
+            text: (cap ? cap.textContent : '') + '\n' + LFShare.baseUrl(),
+            lang: 'ko',
+            savedText: '9:16 폴더폰 기상 카드를 저장했습니다.',
+            failText: '이미지를 만들지 못했습니다. 잠시 후 다시 시도해 주세요.'
+          });
         });
+
+        const snsShareBtn = document.getElementById('sns-share');
+        if (snsShareBtn) {
+          snsShareBtn.addEventListener('click', () => {
+            const cap = document.getElementById('share-caption-box');
+            LFShare.sharePage({
+              title: '인생예보 2003 · 폴더폰 기상 카드',
+              text: cap ? cap.textContent : '',
+              url: LFShare.baseUrl(),
+              copiedText: '링크를 복사했습니다. 붙여넣기만 하면 됩니다.'
+            });
+          });
+        }
+
+        const snsCopyBtn = document.getElementById('sns-copy');
+        if (snsCopyBtn) {
+          snsCopyBtn.addEventListener('click', () => {
+            LFShare.copyLink(LFShare.baseUrl(), { copiedText: '링크를 복사했습니다. 붙여넣기만 하면 됩니다.' });
+          });
+        }
 
         document.getElementById('btn-restart').addEventListener('click', () => {
           state.answers.fill(null);

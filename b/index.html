@@ -1293,42 +1293,63 @@
       overflow-wrap: anywhere;
     }
 
-    /* 디자인 선택 바 — 0px 모서리, 1px 검정 괘선, 활성 칸만 오렌지 */
+    /* 상단 테마 선택 툴바 — 풀폭 1줄, 스위스 괘선 + 오렌지 활성 칸 */
     .lf-theme-bar {
       display: flex;
-      align-items: stretch;
-      margin: 10px 16px 0;
-      border: 1px solid var(--ink-black);
-      background-color: var(--bg-panel);
-    }
-    .lf-theme-cap {
-      display: flex;
       align-items: center;
-      padding: 0 8px;
+      gap: 8px;
+      margin: 0;
+      padding: 7px 12px;
+      border-bottom: 1px solid var(--ink-black);
+      background-color: #EDEBE1;
+    }
+    .lf-theme-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex: 0 0 auto;
       font-family: var(--font-sans);
       font-size: 8.5px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
-      border-right: 1px solid var(--ink-black);
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-orange);
+      white-space: nowrap;
+    }
+    .lf-theme-icon { width: 11px; height: 11px; flex: 0 0 auto; }
+    .lf-theme-list {
+      display: flex;
+      flex: 1 1 auto;
+      min-width: 0;
+      gap: 4px;
     }
     .lf-theme-btn {
-      flex: 1;
-      padding: 7px 4px;
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 6px 2px;
       text-align: center;
       font-family: var(--font-sans);
       font-size: 10px;
       font-weight: 700;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       text-decoration: none;
+      white-space: nowrap;
       color: var(--ink-sub);
-      border-left: 1px solid rgba(17, 17, 17, 0.16);
+      border: 1px solid var(--ink-black);
+      background-color: #FBFAF4;
     }
-    .lf-theme-btn:first-of-type { border-left: none; }
+    .lf-theme-btn:active { background-color: #E7E4D8; }
     .lf-theme-btn[aria-current] {
       background-color: var(--accent-orange);
+      border-color: var(--accent-orange);
       color: #FFFFFF;
+    }
+    @media (max-width: 400px) {
+      .lf-theme-bar { gap: 6px; padding: 6px 10px; }
+      .lf-theme-label { font-size: 8px; letter-spacing: 0.06em; }
+      .lf-theme-icon { display: none; }
+      .lf-theme-btn { font-size: 9px; letter-spacing: 0.03em; }
     }
   </style>
 </head>
@@ -1470,6 +1491,24 @@
 
       if(window.lfChannel) window.LF_COUNT('landing_' + window.lfChannel, 'channel landing · ' + window.lfChannel);
 
+    /* 테마 선택 바 라벨 — 방문자 언어(10개)로 '여기서 디자인을 고른다'를 알린다. */
+    var LF_THEME_LABELS = {
+      ko: '테마 변경', en: 'THEME', ja: 'テーマ変更',
+      'zh-CN': '切换主题', 'zh-TW': '切換主題', es: 'CAMBIAR TEMA',
+      pt: 'MUDAR TEMA', fr: 'CHANGER DE THÈME', de: 'DESIGN WECHSELN', id: 'GANTI TEMA'
+    };
+    function lfThemeLabel(){
+      var el = document.getElementById('lf-theme-label-text');
+      if(!el) return;
+      var l = document.documentElement.lang || 'ko';
+      el.textContent = LF_THEME_LABELS[l] || LF_THEME_LABELS.en;
+    }
+    lfThemeLabel();
+    try{
+      new MutationObserver(lfThemeLabel).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    }catch(e){}
+
+
     /* 디자인 선택 바 — 누른 디자인을 먼저 기록하고, ?쿼리(UTM)를 그대로 들고 이동한다. */
     var themeBar = document.querySelector('.lf-theme-bar, .theme-bar');
     if(themeBar) themeBar.addEventListener('click', function(e){
@@ -1478,7 +1517,7 @@
       e.preventDefault();
       var theme = a.getAttribute('data-theme');
       var href = a.getAttribute('href');
-      var EV = {classic: 'theme-pick_classic', b: 'theme-pick_b', c: 'theme-pick_c'};
+      var EV = {classic: 'theme-pick_classic', b: 'theme-pick_b', c: 'theme-pick_c', d: 'theme-pick_d'};
       window.LF_COUNT(EV[theme] || ('theme-pick_' + theme), 'theme pick → ' + theme);
       var t0 = Date.now();
       (function leave(){
@@ -1493,11 +1532,17 @@
   })();
   </script>
   <main class="app-shell">
-    <nav class="lf-theme-bar" aria-label="디자인 선택">
-      <span class="lf-theme-cap">DESIGN</span>
-      <a class="lf-theme-btn" href="../" data-theme="classic">Classic</a>
-      <a class="lf-theme-btn" href="../b/" data-theme="b" aria-current="page">Ticket</a>
-      <a class="lf-theme-btn" href="../c/" data-theme="c">Noir</a>
+    <nav class="lf-theme-bar" id="lf-theme-bar" aria-label="디자인 선택">
+      <span class="lf-theme-label" id="lf-theme-label">
+        <svg class="lf-theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="6"/><rect x="8.5" y="1.5" width="6" height="6" fill="currentColor"/><rect x="1.5" y="8.5" width="6" height="6"/><rect x="8.5" y="8.5" width="6" height="6"/></svg>
+        <span id="lf-theme-label-text">테마 변경</span>
+      </span>
+      <div class="lf-theme-list">
+        <a class="lf-theme-btn" href="../" data-theme="classic">Classic</a>
+        <a class="lf-theme-btn" href="../b/" data-theme="b" aria-current="page">Ticket</a>
+        <a class="lf-theme-btn" href="../c/" data-theme="c">Noir</a>
+        <a class="lf-theme-btn" href="../d/" data-theme="d">2003</a>
+      </div>
     </nav>
     <!-- ======================================================================
          SCREEN 1: INTRO (SWISS METEOROLOGICAL OBSERVATION SETUP)

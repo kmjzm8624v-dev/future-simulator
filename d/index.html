@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#14181F" />
+  <title>인생예보 2003 — Y2K 폴더폰 기상 관측기</title>
+  <meta name="description" content="인생예보 2003 — Y2K 폴더폰 기상 관측기. 양력 생년월일과 일곱 번의 선택으로 오늘의 인생 기상 특보를 2003년 폴더폰 액정으로 수신합니다. 가입 없이 1분." />
+  <link rel="canonical" href="https://life-forecast.netlify.app/d/" />
+
+  <!-- Open Graph (카카오톡·페이스북·스레드·블루스카이 등) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="인생예보" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:title" content="인생예보 2003 · Y2K 폴더폰 기상 관측기" />
+  <meta property="og:description" content="양력 생년월일과 일곱 번의 선택으로 오늘의 인생 기상 특보를 2003년 폴더폰 액정으로 수신합니다. 가입 없이 1분." />
+  <meta property="og:url" content="https://life-forecast.netlify.app/d/" />
+  <meta property="og:image" content="https://life-forecast.netlify.app/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="인생예보 — 지금의 나로 읽는 10년" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="인생예보 2003 · Y2K 폴더폰 기상 관측기" />
+  <meta name="twitter:description" content="양력 생년월일과 일곱 번의 선택으로 오늘의 인생 기상 특보를 2003년 폴더폰 액정으로 수신합니다." />
+  <meta name="twitter:image" content="https://life-forecast.netlify.app/og.png" />
+  <meta name="twitter:image:alt" content="인생예보 2003 폴더폰 기상 관측기 미리보기 카드" />
+  <style>
+    /* ==========================================================================
+       1. 2003 TRANSPARENT METALLIC FOLDER PHONE × BLUE BACKLIGHT LCD TOKENS
+       - Brushed Metallic Silver Faceplate + Clear Polycarbonate Acrylic Shell
+       - Luminous Blue Backlight Mono LCD (#B8D8F8 ~ #88BCEB)
+       - Deep Cobalt Pixel Ink (#0B274D) & 1~2px Crisp Pixel Borders
+       - Tactile Physical Metallic 1-2-3-4 Keypad Buttons
+       - Zero external CDNs/fonts/images, zero modern emojis (pixel SVGs only)
+       ========================================================================== */
+    :root {
+      --bg-void: #0F1319;
+      --acrylic-clear: rgba(235, 243, 252, 0.42);
+      --acrylic-edge: rgba(255, 255, 255, 0.85);
+      --acrylic-shadow: rgba(22, 32, 48, 0.55);
+
+      --metal-light: #E2E6EC;
+      --metal-mid: #C4CAD3;
+      --metal-dark: #9BA3B0;
+      --metal-stroke: #586170;
+
+      /* Blue Backlight Mono LCD Palette */
+      --lcd-top: #B8D8F8;
+      --lcd-bottom: #88BCEB;
+      --lcd-panel: rgba(196, 224, 252, 0.52);
+      --lcd-ink: #0B274D;
+      --lcd-ink-soft: #1E497D;
+      --lcd-border: #0E3263;
+
+      /* Blue LED Accent */
+      --led-blue: #3B82F6;
+      --led-glow: #8CC5FF;
+
+      /* Crisp Pixel / Monospace Font Stack */
+      --font-pixel: "Galmuri11", "NeoDunggeunmo", "DungGeunMo", "Courier New", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+      --font-ui: "Galmuri11", "Apple SD Gothic Neo", "Malgun Gothic", monospace;
+
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    /* ==========================================================================
+       2. GLOBAL RESET & 390px FOLDER PHONE HARDWARE CHASSIS
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      width: 100%;
+      min-height: 100%;
+      background-color: var(--bg-void);
+      background-image:
+        radial-gradient(circle at 50% 15%, rgba(86, 134, 196, 0.16), transparent 60%);
+      color: var(--lcd-ink);
+      font-family: var(--font-ui);
+      font-size: 13px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: none;
+    }
+
+    /* 390px Mobile Folder Phone Body */
+    .phone-chassis {
+      width: 100%;
+      max-width: 390px;
+      min-height: 100dvh;
+      margin: 0 auto;
+      padding: calc(8px + var(--safe-top)) 8px calc(18px + var(--safe-bottom));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    /* ==========================================================================
+       3. UPPER FLIP LID (TRANSPARENT ACRYLIC RIM + BRUSHED SILVER BEZEL)
+       ========================================================================== */
+    .flip-upper-shell {
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.65) 0%, rgba(190, 206, 226, 0.35) 50%, rgba(255, 255, 255, 0.58) 100%);
+      border: 2px solid var(--acrylic-edge);
+      border-radius: 34px 34px 22px 22px;
+      padding: 9px;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.9),
+        inset 0 -3px 6px rgba(32, 46, 68, 0.45),
+        0 10px 24px rgba(0, 0, 0, 0.65);
+      position: relative;
+    }
+
+    /* Top Acrylic Latch & Engraved CYBERCORE 2003 */
+    .top-acrylic-crest {
+      width: 146px;
+      height: 20px;
+      margin: -4px auto 6px;
+      background: linear-gradient(180deg, rgba(242, 247, 255, 0.85), rgba(182, 194, 212, 0.55));
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #545E6E;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* Brushed Metallic Silver Faceplate */
+    .metallic-faceplate {
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.08) 0px,
+          rgba(255, 255, 255, 0.08) 1px,
+          rgba(80, 92, 110, 0.05) 1px,
+          rgba(80, 92, 110, 0.05) 2px
+        ),
+        linear-gradient(145deg, #E3E7ED 0%, #BCC3CE 42%, #D4D9E2 72%, #A6AFBC 100%);
+      border: 2px solid #727C8C;
+      border-radius: 24px 24px 16px 16px;
+      padding: 10px 11px 12px;
+      position: relative;
+      box-shadow:
+        inset 0 1px 2px rgba(255, 255, 255, 0.92),
+        inset 0 -2px 4px rgba(42, 50, 64, 0.35);
+    }
+
+    /* Earpiece Speaker with Glowing Blue LED */
+    .earpiece-led-unit {
+      width: 58px;
+      height: 13px;
+      margin: 0 auto 5px;
+      background: linear-gradient(180deg, #4E5868, #8E99AA);
+      border: 1.5px solid #444D5B;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.65);
+    }
+
+    .led-core {
+      width: 28px;
+      height: 6px;
+      border-radius: 4px;
+      background: radial-gradient(circle, #E0F2FE 0%, #3B82F6 65%, #1D4ED8 100%);
+      box-shadow: 0 0 8px #60A5FA, 0 0 14px rgba(59, 130, 246, 0.75);
+      animation: ledPulse 2.4s ease-in-out infinite;
+    }
+
+    @keyframes ledPulse {
+      0%, 100% { opacity: 0.85; }
+      50% { opacity: 1; }
+    }
+
+    /* ==========================================================================
+       4. TWO HOLOGRAPHIC STICKER BADGES ('행운 수신중' & '기상특보 발령')
+       ========================================================================== */
+    .holo-sticker-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: -14px;
+      margin-bottom: 4px;
+      padding: 0 2px;
+      position: relative;
+      z-index: 3;
+    }
+
+    /* Left Heart-Inspired Holographic Badge: 행운 수신중 */
+    .holo-badge-left {
+      position: relative;
+      padding: 6px 11px;
+      border-radius: 16px 16px 18px 18px;
+      transform: rotate(-7deg);
+      background: linear-gradient(
+        125deg,
+        #C9F2FF 0%,
+        #F7D4FF 28%,
+        #FFF6C2 55%,
+        #C7FFE2 82%,
+        #D1E5FF 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 2px 5px rgba(28, 39, 58, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    /* Right Oval Holographic Badge: 기상특보 발령 */
+    .holo-badge-right {
+      position: relative;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transform: rotate(6deg);
+      background: linear-gradient(
+        135deg,
+        #D4EAFF 0%,
+        #FCE1FF 32%,
+        #FFF5C7 64%,
+        #C9FFE7 100%
+      );
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 2px 5px rgba(28, 39, 58, 0.35),
+        inset 0 1px 2px rgba(255, 255, 255, 0.95);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      overflow: hidden;
+    }
+
+    .holo-badge-left::after,
+    .holo-badge-right::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.72) 48%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .holo-text {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #1B2B44;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Engraved Metallic Brand Title */
+    .phone-brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 7px;
+    }
+
+    .brand-pixel-title {
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      color: #252E3C;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* ==========================================================================
+       5. BLUE BACKLIGHT MONO LCD DISPLAY (#B8D8F8 ~ #88BCEB)
+       ========================================================================== */
+    .lcd-bezel-frame {
+      background: linear-gradient(180deg, #4B5565 0%, #262E3A 100%);
+      border: 2px solid #1E242E;
+      border-radius: 12px;
+      padding: 5px;
+      box-shadow:
+        inset 0 2px 4px rgba(0, 0, 0, 0.75),
+        0 1px 0 rgba(255, 255, 255, 0.75);
+    }
+
+    .lcd-screen {
+      background: linear-gradient(180deg, var(--lcd-top) 0%, #9EC9F2 50%, var(--lcd-bottom) 100%);
+      background-image:
+        linear-gradient(rgba(11, 39, 77, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 39, 77, 0.05) 1px, transparent 1px),
+        linear-gradient(180deg, var(--lcd-top) 0%, #9EC9F2 50%, var(--lcd-bottom) 100%);
+      background-size: 3px 3px, 3px 3px, 100% 100%;
+      border: 2px solid var(--lcd-border);
+      border-radius: 7px;
+      padding: 8px 9px 10px;
+      color: var(--lcd-ink);
+      box-shadow:
+        inset 0 0 14px rgba(14, 50, 99, 0.28),
+        inset 0 2px 3px rgba(11, 39, 77, 0.22);
+      position: relative;
+    }
+
+    /* Top LCD Status Bar: Signal Antenna + Date/Step + Battery */
+    .lcd-status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      border-bottom: 1.5px solid var(--lcd-border);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .lcd-signal-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    /* Screen Transitions inside LCD */
+    .lcd-view {
+      display: none;
+      animation: lcdFlicker 0.22s steps(3) forwards;
+    }
+
+    .lcd-view.active {
+      display: block;
+    }
+
+    @keyframes lcdFlicker {
+      0% { opacity: 0.35; }
+      50% { opacity: 0.85; }
+      100% { opacity: 1; }
+    }
+
+    /* Lower Faceplate Etched Footnote */
+    .faceplate-footer-etch {
+      margin-top: 7px;
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #2D3646;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.78);
+    }
+
+    /* ==========================================================================
+       6. INTRO VIEW INSIDE BLUE BACKLIGHT LCD
+       ========================================================================== */
+    .lcd-split-hero {
+      display: grid;
+      grid-template-columns: 1fr 1.08fr;
+      gap: 7px;
+      align-items: stretch;
+      margin-bottom: 8px;
+    }
+
+    .lcd-mascot-box {
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(212, 234, 255, 0.34);
+      padding: 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      text-align: center;
+    }
+
+    .lcd-prompt-chip {
+      width: 100%;
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(214, 236, 255, 0.55);
+      padding: 3px 4px;
+      font-size: 10px;
+      font-weight: 800;
+      margin-top: 4px;
+    }
+
+    /* Weekly Weather Pixel Table (Matches Reference Right Table) */
+    .lcd-weekly-table {
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(212, 234, 255, 0.34);
+      padding: 5px 6px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .weekly-table-head {
+      text-align: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      padding-bottom: 3px;
+      margin-bottom: 3px;
+      border-bottom: 1.5px solid var(--lcd-border);
+      letter-spacing: -0.02em;
+    }
+
+    .weekly-row {
+      display: grid;
+      grid-template-columns: 30px 18px 1fr;
+      align-items: center;
+      font-size: 9.5px;
+      font-weight: 800;
+      line-height: 1.38;
+    }
+
+    .weekly-pct {
+      text-align: right;
+    }
+
+    /* Solar Birthdate Pixel Input Box inside LCD */
+    .lcd-birthdate-panel {
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(214, 236, 255, 0.48);
+      padding: 7px 8px;
+    }
+
+    .lcd-panel-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .lcd-select-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr 1fr;
+      gap: 5px;
+      margin-bottom: 5px;
+    }
+
+    .pixel-select {
+      width: 100%;
+      height: 30px;
+      background-color: #CFE6FC;
+      border: 1.5px solid var(--lcd-border);
+      color: var(--lcd-ink);
+      font-family: var(--font-pixel);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 0 4px;
+      cursor: pointer;
+    }
+
+    .pixel-select:focus {
+      outline: 2px solid var(--lcd-ink);
+    }
+
+    .lcd-saju-readout {
+      font-size: 10.5px;
+      font-weight: 800;
+      padding-top: 4px;
+      border-top: 1px dashed var(--lcd-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    /* ==========================================================================
+       7. QUIZ STEP VIEW INSIDE LCD (7 QUESTIONS)
+       ========================================================================== */
+    .lcd-progress-track {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 2px;
+      height: 9px;
+      border: 1.5px solid var(--lcd-border);
+      padding: 1.5px;
+      margin-bottom: 8px;
+      background-color: rgba(214, 236, 255, 0.45);
+    }
+
+    .lcd-prog-cell {
+      background-color: transparent;
+    }
+
+    .lcd-prog-cell.filled {
+      background-color: var(--lcd-ink);
+    }
+
+    .lcd-q-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      display: inline-block;
+      background-color: var(--lcd-ink);
+      color: #B8D8F8;
+      padding: 1px 6px;
+    }
+
+    .lcd-q-text {
+      font-size: 13px;
+      font-weight: 800;
+      line-height: 1.48;
+      margin-bottom: 9px;
+      word-break: keep-all;
+    }
+
+    .lcd-options-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lcd-opt-item {
+      width: 100%;
+      background-color: rgba(214, 236, 255, 0.48);
+      border: 1.5px solid var(--lcd-border);
+      padding: 7px 8px;
+      text-align: left;
+      font-family: var(--font-pixel);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.42;
+      color: var(--lcd-ink);
+      cursor: pointer;
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 4px;
+      align-items: flex-start;
+      word-break: keep-all;
+    }
+
+    .lcd-opt-item:active,
+    .lcd-opt-item.selected {
+      background-color: var(--lcd-ink);
+      color: #B8D8F8;
+    }
+
+    .lcd-opt-num {
+      font-weight: 900;
+    }
+
+    /* ==========================================================================
+       8. LOADING VIEW INSIDE LCD
+       ========================================================================== */
+    .lcd-loading-box {
+      padding: 28px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pixel-bounce {
+      animation: pixelHop 0.7s steps(2) infinite;
+    }
+
+    @keyframes pixelHop {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ==========================================================================
+       9. RESULT VIEW INSIDE BLUE BACKLIGHT LCD
+       ========================================================================== */
+    .lcd-result-banner {
+      border: 1.5px solid var(--lcd-border);
+      background-color: var(--lcd-ink);
+      color: #B8D8F8;
+      padding: 5px 8px;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .lcd-res-headline {
+      font-size: 13px;
+      font-weight: 900;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .lcd-res-temp {
+      font-size: 15px;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+
+    .lcd-result-metrics {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(214, 236, 255, 0.45);
+      margin-bottom: 7px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .lcd-metric-cell {
+      padding: 5px 7px;
+    }
+
+    .lcd-metric-cell:first-child {
+      border-right: 1.5px solid var(--lcd-border);
+    }
+
+    .lcd-elements-bar-box {
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(214, 236, 255, 0.42);
+      padding: 6px 7px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+
+    .lcd-el-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    .lcd-el-pill {
+      border: 1px solid var(--lcd-border);
+      padding: 2px 1px;
+      font-size: 9.5px;
+    }
+
+    .lcd-el-pill.dom {
+      background-color: var(--lcd-ink);
+      color: #B8D8F8;
+    }
+
+    /* ==========================================================================
+       10. FOLDER PHONE CENTER HINGE (CYBERCORE BARREL)
+       ========================================================================== */
+    .folder-hinge {
+      height: 22px;
+      margin: -2px 18px;
+      background: linear-gradient(180deg, #E6ECF5 0%, #98A3B4 48%, #DCE3EE 80%, #7C8798 100%);
+      border: 1.5px solid #596373;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      position: relative;
+      z-index: 4;
+      box-shadow:
+        0 3px 6px rgba(0, 0, 0, 0.45),
+        inset 0 1px 1px rgba(255, 255, 255, 0.9);
+    }
+
+    .hinge-joint {
+      width: 24px;
+      height: 18px;
+      border-left: 1.5px solid #596373;
+      border-right: 1.5px solid #596373;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.7), rgba(145, 160, 182, 0.5));
+    }
+
+    .hinge-brand {
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #3E4756;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* ==========================================================================
+       11. LOWER METALLIC PHYSICAL KEYPAD DECK (1 · 2 · 3 · 4 TACTILE BUTTONS)
+       ========================================================================== */
+    .flip-lower-shell {
+      background: linear-gradient(175deg, rgba(255, 255, 255, 0.62) 0%, rgba(185, 200, 220, 0.35) 55%, rgba(255, 255, 255, 0.52) 100%);
+      border: 2px solid var(--acrylic-edge);
+      border-radius: 20px 20px 30px 30px;
+      padding: 8px;
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.85),
+        0 10px 24px rgba(0, 0, 0, 0.65);
+    }
+
+    .keypad-metal-plate {
+      background: linear-gradient(160deg, #DCE1E8 0%, #B8C0CC 55%, #CED4DE 100%);
+      border: 2px solid #727C8C;
+      border-radius: 14px 14px 22px 22px;
+      padding: 10px 9px 11px;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.9);
+    }
+
+    .keypad-caption-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #2C3544;
+      margin-bottom: 8px;
+      padding: 0 3px;
+    }
+
+    /* 4-Column Tactile Physical Keypad Grid (Matches Reference 1 2 3 4 Buttons) */
+    .physical-keypad-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 7px;
+    }
+
+    .key-socket {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(145, 160, 182, 0.45));
+      border: 1.5px solid rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 4px 4px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      box-shadow: inset 0 1px 3px rgba(38, 48, 66, 0.35);
+    }
+
+    .metallic-key-btn {
+      width: 100%;
+      height: 44px;
+      border-radius: 13px;
+      border: 1.5px solid #4E5868;
+      background:
+        radial-gradient(circle at 35% 25%, #F8FAFC 0%, #C8D0DC 48%, #8F99A8 100%);
+      box-shadow:
+        0 4px 0 #4B5564,
+        0 6px 8px rgba(15, 23, 42, 0.38),
+        inset 0 2px 2px rgba(255, 255, 255, 0.95);
+      font-family: var(--font-pixel);
+      font-size: 20px;
+      font-weight: 900;
+      color: #2563EB;
+      text-shadow:
+        0 1px 0 rgba(255, 255, 255, 0.9),
+        0 0 6px rgba(59, 130, 246, 0.45);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    /* Physical Press-Down Click Effect */
+    .metallic-key-btn:active,
+    .metallic-key-btn.pressed {
+      transform: translateY(3px);
+      box-shadow:
+        0 1px 0 #4B5564,
+        0 2px 3px rgba(15, 23, 42, 0.35),
+        inset 0 2px 4px rgba(30, 41, 59, 0.35);
+      background: radial-gradient(circle at 50% 50%, #DCE8FA 0%, #B3C0D1 60%, #8691A1 100%);
+    }
+
+    .key-sub-label {
+      margin-top: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #2C3544;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* Primary Full-Width Metallic Action Button (Start / Download / Restart) */
+    .btn-metal-action {
+      width: 100%;
+      min-height: 44px;
+      margin-top: 9px;
+      border-radius: 12px;
+      border: 1.5px solid #1E3A6D;
+      background: linear-gradient(180deg, #9EC9F5 0%, #6BA6E6 52%, #4B8CD6 100%);
+      box-shadow:
+        0 3px 0 #1E3A6D,
+        inset 0 1px 2px rgba(255, 255, 255, 0.85);
+      color: #081E3E;
+      font-family: var(--font-pixel);
+      font-size: 12.5px;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .btn-metal-action:active {
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #1E3A6D;
+    }
+
+    /* ==========================================================================
+       12. DETAILED RESULT CARDS & 9:16 STORY EXPORT (Y2K LCD MODULE STYLE)
+       ========================================================================== */
+    .result-extension-deck {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .result-extension-deck.active {
+      display: flex;
+    }
+
+    .lcd-detail-card {
+      background: linear-gradient(180deg, #B8D8F8 0%, #96C4F0 100%);
+      border: 2px solid var(--lcd-border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      color: var(--lcd-ink);
+      box-shadow:
+        0 0 0 2px #CBD2DC,
+        0 6px 14px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-pixel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 5px;
+      margin-bottom: 7px;
+      border-bottom: 1.5px solid var(--lcd-border);
+      font-size: 10.5px;
+      font-weight: 900;
+    }
+
+    .card-pixel-body {
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.58;
+      word-break: keep-all;
+    }
+
+    /* Interactive Action Prescription Checklist */
+    .rx-pixel-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .rx-pixel-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 7px 8px;
+      border: 1.5px solid var(--lcd-border);
+      background-color: rgba(216, 237, 255, 0.5);
+      cursor: pointer;
+    }
+
+    .rx-pixel-box {
+      width: 15px;
+      height: 15px;
+      border: 1.5px solid var(--lcd-border);
+      background-color: #D8EDFF;
+      flex-shrink: 0;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      font-weight: 900;
+      color: transparent;
+    }
+
+    .rx-pixel-item.checked .rx-pixel-box {
+      background-color: var(--lcd-ink);
+      color: #B8D8F8;
+    }
+
+    .rx-pixel-item.checked .rx-pixel-text {
+      text-decoration: line-through;
+      opacity: 0.65;
+    }
+
+    .rx-pixel-text {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.48;
+      word-break: keep-all;
+    }
+
+    /* 9:16 Story Preview & Long-Press Copy Box */
+    .story-frame-preview {
+      width: 182px;
+      aspect-ratio: 9 / 16;
+      margin: 4px auto 10px;
+      border: 2px solid var(--lcd-border);
+      background-color: #14181F;
+    }
+
+    .story-frame-preview img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .caption-copy-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 900;
+      margin: 10px 0 5px;
+    }
+
+    .selectable-caption-box {
+      width: 100%;
+      background-color: rgba(218, 238, 255, 0.65);
+      border: 1.5px solid var(--lcd-border);
+      padding: 8px 9px;
+      font-family: var(--font-pixel);
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--lcd-ink);
+      user-select: text;
+      -webkit-user-select: text;
+      cursor: text;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: calc(18px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%) translateY(14px);
+      background-color: var(--lcd-ink);
+      border: 2px solid #B8D8F8;
+      color: #B8D8F8;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 14px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 99;
+      white-space: nowrap;
+    }
+
+    .toast-banner.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* ==========================================================================
+       테마 선택 툴바(4종) — 폴더폰 금속 키패드 톤 + 결과 하단 후기/법적 안내
+       ========================================================================== */
+    .lf-theme-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 0 0 auto;
+      margin: 0 0 7px;
+      padding: 5px 6px;
+      border: 1.5px solid var(--metal-stroke);
+      background: linear-gradient(180deg, #E6EBF3 0%, #BEC6D2 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 5px rgba(0, 0, 0, 0.5);
+    }
+    .lf-theme-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      flex: 0 0 auto;
+      padding: 0 2px;
+      font-family: var(--font-pixel);
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #243043;
+      white-space: nowrap;
+    }
+    .lf-theme-icon { width: 10px; height: 10px; flex: 0 0 auto; color: var(--led-blue); }
+    .lf-theme-list { display: flex; flex: 1 1 auto; min-width: 0; gap: 3px; }
+    .lf-theme-btn {
+      flex: 1 1 0;
+      min-width: 0;
+      padding: 5px 1px;
+      text-align: center;
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      font-weight: 800;
+      text-decoration: none;
+      white-space: nowrap;
+      color: #243043;
+      background: linear-gradient(180deg, #F6F9FD 0%, #DDE3EC 100%);
+      border: 1.5px solid #6A7484;
+      box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 #8A94A4;
+    }
+    .lf-theme-btn:active { transform: translateY(1px); box-shadow: inset 0 1px 0 #FFFFFF; }
+    .lf-theme-btn[aria-current] {
+      background: linear-gradient(180deg, #63A4F7 0%, #2563EB 100%);
+      border-color: #1B4FA8;
+      color: #F4FAFF;
+      text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35);
+    }
+
+    .lf-foot {
+      margin: 14px 0 0;
+      padding: 16px 6px 2px;
+      border-top: 1.5px dashed rgba(160, 196, 240, 0.35);
+      text-align: center;
+    }
+    .lf-foot .lf-feedback {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--font-pixel);
+      font-size: 11px;
+      font-weight: 800;
+      color: #CFE4FC;
+      text-decoration: none;
+      border-bottom: 1px solid var(--led-glow);
+      padding-bottom: 3px;
+    }
+    .lf-foot .lf-feedback svg { width: 11px; height: 11px; }
+    .lf-foot .lf-legal {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2px 12px;
+      margin-top: 14px;
+    }
+    .lf-foot .lf-legal a {
+      font-family: var(--font-pixel);
+      font-size: 10px;
+      color: #8FA6C4;
+      text-decoration: none;
+    }
+    .lf-foot .lf-legal a:active { color: #CFE4FC; }
+    .lf-foot .lf-note {
+      margin-top: 11px;
+      font-family: var(--font-pixel);
+      font-size: 9.5px;
+      line-height: 1.7;
+      color: #7C8FAA;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    @media (max-width: 360px) {
+      .lf-theme-label { font-size: 8px; }
+      .lf-theme-btn { font-size: 9px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ===== Life Forecast · 유입 채널 라벨 + GoatCounter 설정 (메인과 동일 규칙) ===== -->
+  <script>
+  window.lfChannel = (function(){
+    function q(n){
+      var m = String(location.search || '').match(new RegExp('[?&]' + n + '=([^&]*)'));
+      if(!m) return '';
+      var v = m[1].replace(/\+/g, ' ');
+      try{ v = decodeURIComponent(v); }catch(e){}
+      return String(v).toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '').slice(0, 24);
+    }
+    var src = q('utm_source') || q('ref') || q('src') || q('source');
+    var med = q('utm_medium');
+    if(!src && !med) return '';
+    return (src || 'referral') + ((med && med !== src) ? '-' + med : '');
+  })();
+  window.goatcounter = window.goatcounter || {};
+  /* GoatCounter는 페이지뷰 경로에서 ?뒤를 잘라내므로 경로만 남기고,
+     채널은 landing_<채널> 이벤트로 따로 보낸다. */
+  window.goatcounter.path = function(p){
+    var s = String(p == null ? '' : p).split('?')[0].split('#')[0];
+    return s || '/d/';
+  };
+  </script>
+  <script data-goatcounter="https://life-forecast-kr.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <!-- ===== Life Forecast · 이벤트 측정 (버전 접미사 d) ===== -->
+  <script>
+  (function(){
+    'use strict';
+    window.LF_VER = 'd';
+    var VER = window.LF_VER;
+    window.LF_FEEDBACK = 'https://docs.google.com/forms/d/e/1FAIpQLSdw2aSa2ssy1Fd2cOlmD4ITrbkPP-URSk2WAJQKwfoFEVPpZw/viewform';
+
+    /* 익명 한 줄 후기 링크 라벨 — 메인의 10개 언어 라벨을 그대로 쓴다.
+       이 페이지는 한국어(html lang="ko")라 한국어가 표시된다. */
+    var FB_LABELS = {
+      ko: '한 줄 후기 남기기',
+      en: 'Leave quick feedback',
+      ja: 'ひとこと感想を送る',
+      'zh-CN': '留一句反馈',
+      'zh-TW': '留一句回饋',
+      es: 'Dejar un comentario',
+      pt: 'Deixar um comentário',
+      fr: 'Laisser un mot',
+      de: 'Kurzes Feedback geben',
+      id: 'Tinggalkan masukan singkat'
+    };
+
+    /* count.js는 async라 첫 이벤트가 먼저 생길 수 있어 준비될 때까지 몇 번 다시 보낸다. */
+    var QUEUE = [];
+    function flush(attempt){
+      attempt = attempt || 0;
+      if(window.goatcounter && window.goatcounter.count){
+        var q = QUEUE; QUEUE = [];
+        for(var i = 0; i < q.length; i++){ try{ window.goatcounter.count(q[i]); }catch(e){} }
+        return;
+      }
+      if(attempt < 8) setTimeout(function(){ flush(attempt + 1); }, 700);
+    }
+    function send(path, title){
+      var item = {path: path, title: title || path, event: true};
+      if(window.goatcounter && window.goatcounter.count){
+        try{ window.goatcounter.count(item); }catch(e){}
+        return;
+      }
+      QUEUE.push(item);
+      if(QUEUE.length === 1) setTimeout(function(){ flush(0); }, 700);
+    }
+    /* 기본 이벤트명과 버전 이벤트명을 함께 보내, 기존 누적 수치를 끊지 않으면서
+       대시보드에서 Classic/B/C를 나눠 볼 수 있게 한다. */
+    window.LF_COUNT = function(path, title){
+      send(path, title);
+      send(path + '_' + VER, (title || path) + ' · ' + VER);
+    };
+
+    /* 성향 코드 — 네 숫자의 구간(1~4)과 등급(a~e)만 쓴다. 답의 원문은 담지 않는 익명 라벨. */
+    window.LF_TYPE = function(nums, score){
+      var band = '';
+      for(var i = 0; i < 4; i++){
+        var v = Number(nums[i]) || 0;
+        band += (v < 35 ? 1 : (v < 55 ? 2 : (v < 75 ? 3 : 4)));
+      }
+      var s = Number(score) || 0;
+      var gi = s >= 90 ? 0 : (s >= 80 ? 1 : (s >= 70 ? 2 : (s >= 60 ? 3 : 4)));
+      return band + '-' + 'abcde'.charAt(gi);
+    };
+
+    /* 결과 직후: 완주 이벤트 + (재방문이면) 재방문 이벤트, 아니면 성향 코드. */
+    window.LF_RESULT = function(p){
+      window.LF_COUNT('complete-12', 'completed all questions');
+      var key = 'lf_' + VER + '_answers_v1', prev = null;
+      try{ var raw = localStorage.getItem(key); if(raw) prev = JSON.parse(raw); }catch(e){}
+      var same = !!(prev && prev.a && p && p.answers && String(prev.a) === String(p.answers));
+      if(same){
+        window.LF_COUNT('result-restored', 'saved result viewed');
+      } else if(p && p.code){
+        window.LF_COUNT('type_' + p.code, 'type ' + p.code);
+      }
+      try{ localStorage.setItem(key, JSON.stringify({a: (p && p.answers) || [], t: Date.now()})); }catch(e){}
+    };
+
+    /* 이 화면의 결과 데이터 → 성향 코드. 네 숫자는 답에서 나온 값만 쓴다. */
+    window.LF_RESULT_TRACK = function(data, answers){
+      try{
+        var f = (data && data.forecast) || {};
+        var src = (f.impactScore != null) ? f.impactScore : (f.chemiScore != null ? f.chemiScore : '');
+        var score = parseFloat(String(src).replace(/[^0-9.]/g, '')) || 0;
+        var saju = (data && data.saju) || {};
+        var dpct = (saju.percentages && saju.dominantEl) ? (saju.percentages[saju.dominantEl] || 0) : 0;
+        var e = Number(data.totalEnergy) || 0;   /* 7문항 × ±2 = -14 ~ +14 */
+        var w = Number(data.totalWarmth) || 0;
+        var code = window.LF_TYPE([
+          Math.round((e + 14) / 28 * 100),
+          Math.round((w + 14) / 28 * 100),
+          score,
+          dpct
+        ], score);
+        window.LF_RESULT({answers: (answers || []).slice(), code: code});
+      }catch(err){}
+    };
+
+    document.addEventListener('DOMContentLoaded', function(){
+      var lab = document.getElementById('fb-label');
+      if(lab){
+        var lang = document.documentElement.lang || 'ko';
+        lab.textContent = FB_LABELS[lang] || FB_LABELS.ko;
+      }
+      var fb = document.getElementById('fb-link');
+      if(fb) fb.addEventListener('click', function(){ window.LF_COUNT('feedback-click', 'one-line feedback'); });
+
+      var dl = document.getElementById('btn-download-png');
+      if(dl) dl.addEventListener('click', function(){
+        window.LF_COUNT('share-click', 'story card save');
+        window.LF_COUNT('save-card', 'story card');
+      });
+
+      if(window.lfChannel) window.LF_COUNT('landing_' + window.lfChannel, 'channel landing · ' + window.lfChannel);
+
+    /* 테마 선택 바 라벨 — 방문자 언어(10개)로 '여기서 디자인을 고른다'를 알린다. */
+    var LF_THEME_LABELS = {
+      ko: '테마 변경', en: 'THEME', ja: 'テーマ変更',
+      'zh-CN': '切换主题', 'zh-TW': '切換主題', es: 'CAMBIAR TEMA',
+      pt: 'MUDAR TEMA', fr: 'CHANGER DE THÈME', de: 'DESIGN WECHSELN', id: 'GANTI TEMA'
+    };
+    function lfThemeLabel(){
+      var el = document.getElementById('lf-theme-label-text');
+      if(!el) return;
+      var l = document.documentElement.lang || 'ko';
+      el.textContent = LF_THEME_LABELS[l] || LF_THEME_LABELS.en;
+    }
+    lfThemeLabel();
+    try{
+      new MutationObserver(lfThemeLabel).observe(document.documentElement, {attributes: true, attributeFilter: ['lang']});
+    }catch(e){}
+
+
+    /* 디자인 선택 바 — 누른 디자인을 먼저 기록하고, ?쿼리(UTM)를 그대로 들고 이동한다. */
+    var themeBar = document.querySelector('.lf-theme-bar, .theme-bar');
+    if(themeBar) themeBar.addEventListener('click', function(e){
+      var a = e.target && e.target.closest ? e.target.closest('a[data-theme]') : null;
+      if(!a) return;
+      e.preventDefault();
+      var theme = a.getAttribute('data-theme');
+      var href = a.getAttribute('href');
+      var EV = {classic: 'theme-pick_classic', b: 'theme-pick_b', c: 'theme-pick_c', d: 'theme-pick_d'};
+      window.LF_COUNT(EV[theme] || ('theme-pick_' + theme), 'theme pick → ' + theme);
+      var t0 = Date.now();
+      (function leave(){
+        if((window.goatcounter && window.goatcounter.count) || Date.now() - t0 > 500){
+          setTimeout(function(){ location.href = href + (location.search || ''); }, 80);
+          return;
+        }
+        setTimeout(leave, 50);
+      })();
+    });
+    });
+  })();
+  </script>
+  <main class="phone-chassis">
+    <nav class="lf-theme-bar" id="lf-theme-bar" aria-label="디자인 선택">
+      <span class="lf-theme-label" id="lf-theme-label">
+        <svg class="lf-theme-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="1.5" y="1.5" width="6" height="6"/><rect x="8.5" y="1.5" width="6" height="6" fill="currentColor"/><rect x="1.5" y="8.5" width="6" height="6"/><rect x="8.5" y="8.5" width="6" height="6"/></svg>
+        <span id="lf-theme-label-text">테마 변경</span>
+      </span>
+      <div class="lf-theme-list">
+        <a class="lf-theme-btn" href="../" data-theme="classic">Classic</a>
+        <a class="lf-theme-btn" href="../b/" data-theme="b">Ticket</a>
+        <a class="lf-theme-btn" href="../c/" data-theme="c">Noir</a>
+        <a class="lf-theme-btn" href="../d/" data-theme="d" aria-current="page">2003</a>
+      </div>
+    </nav>
+    <!-- ======================================================================
+         UPPER FLIP LID: TRANSPARENT ACRYLIC SHELL + BRUSHED METALLIC SILVER
+         ====================================================================== -->
+    <section class="flip-upper-shell" aria-label="2003 폴더폰 액정 상단부">
+      <div class="top-acrylic-crest">CYBERCORE 2003</div>
+
+      <div class="metallic-faceplate">
+        <!-- Earpiece Speaker with Blue Backlight LED -->
+        <div class="earpiece-led-unit" aria-hidden="true">
+          <span class="led-core"></span>
+        </div>
+
+        <!-- Two Holographic Sticker Badges ('행운 수신중' & '기상특보 발령') -->
+        <div class="holo-sticker-row">
+          <div class="holo-badge-left">
+            <!-- Pixel Heart SVG -->
+            <svg width="11" height="10" viewBox="0 0 11 10" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="1" y="0" width="3" height="1" fill="#1B2B44"/>
+              <rect x="7" y="0" width="3" height="1" fill="#1B2B44"/>
+              <rect x="0" y="1" width="5" height="2" fill="#1B2B44"/>
+              <rect x="6" y="1" width="5" height="2" fill="#1B2B44"/>
+              <rect x="0" y="3" width="11" height="2" fill="#1B2B44"/>
+              <rect x="1" y="5" width="9" height="2" fill="#1B2B44"/>
+              <rect x="3" y="7" width="5" height="2" fill="#1B2B44"/>
+              <rect x="5" y="9" width="1" height="1" fill="#1B2B44"/>
+            </svg>
+            <span class="holo-text">행운 수신중</span>
+          </div>
+
+          <div class="holo-badge-right">
+            <!-- Pixel Sparkle SVG -->
+            <svg width="10" height="10" viewBox="0 0 10 10" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="0" width="2" height="10" fill="#1B2B44"/>
+              <rect x="0" y="4" width="10" height="2" fill="#1B2B44"/>
+              <rect x="3" y="3" width="4" height="4" fill="#1B2B44"/>
+            </svg>
+            <span class="holo-text">기상특보 발령</span>
+          </div>
+        </div>
+
+        <!-- Engraved Brand Header -->
+        <div class="phone-brand-header">
+          <span class="brand-pixel-title">인생예보 2003</span>
+        </div>
+
+        <!-- BLUE BACKLIGHT MONO LCD DISPLAY -->
+        <div class="lcd-bezel-frame">
+          <div class="lcd-screen">
+            <!-- LCD Top Status Bar (Signal Antenna + Status + Battery) -->
+            <div class="lcd-status-bar">
+              <div class="lcd-signal-group">
+                <!-- Pixel Antenna & Signal Bars SVG -->
+                <svg width="24" height="12" viewBox="0 0 24 12" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="2" y="0" width="2" height="12" fill="#0B274D"/>
+                  <rect x="0" y="1" width="6" height="2" fill="#0B274D"/>
+                  <rect x="1" y="3" width="4" height="2" fill="#0B274D"/>
+                  <rect x="7" y="9" width="2" height="3" fill="#0B274D"/>
+                  <rect x="11" y="7" width="2" height="5" fill="#0B274D"/>
+                  <rect x="15" y="4" width="2" height="8" fill="#0B274D"/>
+                  <rect x="19" y="1" width="2" height="11" fill="#0B274D"/>
+                </svg>
+                <span id="lcd-top-label">FORECAST</span>
+              </div>
+
+              <span id="lcd-top-center">2003-LINK</span>
+
+              <!-- Pixel Battery Icon SVG -->
+              <svg width="24" height="11" viewBox="0 0 24 11" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="0" y="1" width="21" height="9" fill="none" stroke="#0B274D" stroke-width="1.5"/>
+                <rect x="21" y="3" width="3" height="5" fill="#0B274D"/>
+                <rect x="3" y="3" width="4" height="5" fill="#0B274D"/>
+                <rect x="9" y="3" width="4" height="5" fill="#0B274D"/>
+                <rect x="15" y="3" width="4" height="5" fill="#0B274D"/>
+              </svg>
+            </div>
+
+            <!-- ==============================================================
+                 LCD VIEW 1: INTRO (MASCOT + WEEKLY FORECAST + SOLAR BIRTHDATE)
+                 ============================================================== -->
+            <div id="view-intro" class="lcd-view active">
+              <div class="lcd-split-hero">
+                <!-- Left: Cute 8-bit Pixel Weather Mascot with Umbrella & Bow -->
+                <div class="lcd-mascot-box">
+                  <div style="font-size:10px; font-weight:800;">현재 심정 날씨는?</div>
+                  <div id="intro-mascot-svg" style="margin:2px 0;"></div>
+                  <div class="lcd-prompt-chip">오늘의 운세를 골라줘!</div>
+                </div>
+
+                <!-- Right: Weekly Weather Table (♥ 인생예보 주간날씨 ♥) -->
+                <div class="lcd-weekly-table" id="intro-weekly-table"></div>
+              </div>
+
+              <!-- Solar Birthdate Input Panel inside LCD -->
+              <div class="lcd-birthdate-panel">
+                <div class="lcd-panel-title">
+                  <span>■ 양력 생년월일 입력</span>
+                  <span>SAJU-5EL</span>
+                </div>
+                <div class="lcd-select-row">
+                  <select id="birth-year" class="pixel-select" aria-label="출생 연도"></select>
+                  <select id="birth-month" class="pixel-select" aria-label="출생 월"></select>
+                  <select id="birth-day" class="pixel-select" aria-label="출생 일"></select>
+                </div>
+                <div class="lcd-saju-readout">
+                  <span>타고난 일간:</span>
+                  <span id="live-element-label">갑목(甲木) · 곧게 뻗는 큰나무</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- ==============================================================
+                 LCD VIEW 2: 7 QUESTIONS STEP UI
+                 ============================================================== -->
+            <div id="view-quiz" class="lcd-view">
+              <div class="lcd-progress-track" id="lcd-progress-bar" role="progressbar" aria-valuemin="1" aria-valuemax="7" aria-valuenow="1">
+                <div class="lcd-prog-cell filled"></div>
+                <div class="lcd-prog-cell"></div>
+                <div class="lcd-prog-cell"></div>
+                <div class="lcd-prog-cell"></div>
+                <div class="lcd-prog-cell"></div>
+                <div class="lcd-prog-cell"></div>
+                <div class="lcd-prog-cell"></div>
+              </div>
+
+              <div id="question-stage">
+                <!-- Dynamically rendered single question + [1]~[4] options -->
+              </div>
+            </div>
+
+            <!-- ==============================================================
+                 LCD VIEW 3: ANALYZING / RECEIVING SIGNAL
+                 ============================================================== -->
+            <div id="view-loading" class="lcd-view">
+              <div class="lcd-loading-box">
+                <div class="pixel-bounce" id="loading-mascot-svg"></div>
+                <div style="font-size:13px; font-weight:900;">기상 주파수 수신중...</div>
+                <div style="font-size:10.5px; font-weight:700;">사주 오행 × 7문항 데이터 연산중</div>
+              </div>
+            </div>
+
+            <!-- ==============================================================
+                 LCD VIEW 4: RESULT SUMMARY INSIDE LCD
+                 ============================================================== -->
+            <div id="view-result" class="lcd-view">
+              <div class="lcd-result-banner">
+                <span class="lcd-res-headline" id="res-headline">연둣빛 햇살과 봄바람 주의보</span>
+                <span class="lcd-res-temp" id="res-temp">22.4°C</span>
+              </div>
+
+              <div class="lcd-split-hero">
+                <div class="lcd-mascot-box">
+                  <div style="font-size:9.5px; font-weight:800;" id="res-subline-short">오늘의 기상 캐릭터</div>
+                  <div id="res-mascot-svg" style="margin:2px 0;"></div>
+                  <div class="lcd-prompt-chip" id="res-element-badge">목(木) · WOOD</div>
+                </div>
+
+                <div class="lcd-weekly-table" id="res-weekly-table"></div>
+              </div>
+
+              <div class="lcd-elements-bar-box">
+                <div style="display:flex; justify-content:space-between;">
+                  <span>■ 오행 기운 분포</span>
+                  <span id="res-day-master">갑목(甲木)</span>
+                </div>
+                <div class="lcd-el-grid" id="res-elements-grid"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="faceplate-footer-etch">
+          ☆★ 오늘의 기상 주파수는? ★☆<br/>
+          ©cybercore all rights reserved.
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         CENTER FOLDER HINGE
+         ====================================================================== -->
+    <div class="folder-hinge" aria-hidden="true">
+      <span class="hinge-joint"></span>
+      <span class="hinge-brand">CYBERCORE</span>
+      <span class="hinge-joint"></span>
+    </div>
+
+    <!-- ======================================================================
+         LOWER BODY: METALLIC PHYSICAL KEYPAD (1 · 2 · 3 · 4 TACTILE BUTTONS)
+         ====================================================================== -->
+    <section class="flip-lower-shell" aria-label="2003 폴더폰 물리 키패드">
+      <div class="keypad-metal-plate">
+        <div class="keypad-caption-bar">
+          <span id="keypad-mode-hint">KEYPAD // 1-4 번호 키로도 선택 가능</span>
+          <span id="keypad-step-label">READY</span>
+        </div>
+
+        <!-- 4 Physical Metallic Buttons (1, 2, 3, 4) -->
+        <div class="physical-keypad-grid">
+          <div class="key-socket">
+            <button type="button" class="metallic-key-btn" data-key="0" aria-label="1번 키">1</button>
+            <span class="key-sub-label">맑음</span>
+          </div>
+          <div class="key-socket">
+            <button type="button" class="metallic-key-btn" data-key="1" aria-label="2번 키">2</button>
+            <span class="key-sub-label">흐림</span>
+          </div>
+          <div class="key-socket">
+            <button type="button" class="metallic-key-btn" data-key="2" aria-label="3번 키">3</button>
+            <span class="key-sub-label">비</span>
+          </div>
+          <div class="key-socket">
+            <button type="button" class="metallic-key-btn" data-key="3" aria-label="4번 키">4</button>
+            <span class="key-sub-label">번개</span>
+          </div>
+        </div>
+
+        <!-- Context Primary Action Button -->
+        <button type="button" class="btn-metal-action" id="btn-primary-action">
+          <span>▶ 오늘의 인생예보 수신 시작</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         RESULT EXTENSION DECK (TRUTH BOMB, 2026 SYNERGY, PRESCRIPTION, 9:16 PNG)
+         ====================================================================== -->
+    <section id="result-extension-deck" class="result-extension-deck" aria-label="상세 기상 리포트 및 스토리 카드">
+      <!-- 01. Today's One-Line Truth Bomb -->
+      <article class="lcd-detail-card">
+        <div class="card-pixel-header">
+          <span>♥ 01. 오늘의 한 줄 팩폭</span>
+          <span>ADVISORY</span>
+        </div>
+        <p class="card-pixel-body" id="res-truth-bomb"></p>
+      </article>
+
+      <!-- 02. 2026 Synergy Chemistry -->
+      <article class="lcd-detail-card">
+        <div class="card-pixel-header">
+          <span>♥ 02. 2026 환상의 케미 기운</span>
+          <span id="res-chemi-score">98%</span>
+        </div>
+        <div style="font-size:13px; font-weight:900; margin-bottom:4px;" id="res-chemi-title"></div>
+        <p class="card-pixel-body" id="res-chemi-desc"></p>
+      </article>
+
+      <!-- 03. Action Prescription Checklist -->
+      <article class="lcd-detail-card">
+        <div class="card-pixel-header">
+          <span>♥ 03. 오늘의 행동 처방</span>
+          <span>TAP CHECK</span>
+        </div>
+        <div class="rx-pixel-list" id="res-rx-list"></div>
+      </article>
+
+      <!-- 04. 9:16 Story Card PNG Export & Long-Press Copy Box -->
+      <article class="lcd-detail-card">
+        <div class="card-pixel-header">
+          <span>♥ 04. 9:16 스토리 폴더폰 카드</span>
+          <span>1080×1920</span>
+        </div>
+
+        <div class="story-frame-preview">
+          <img id="story-preview-img" alt="9:16 2003 폴더폰 인생예보 스토리 이미지" />
+        </div>
+
+        <canvas id="story-canvas" width="1080" height="1920" style="display:none;"></canvas>
+
+        <a id="btn-download-png" class="btn-metal-action" href="#" download="insaeng-forecast-2003.png">
+          <span>▼ 폴더폰 기상 카드 PNG 저장</span>
+        </a>
+
+        <div class="caption-copy-label">
+          <span>■ 공유 문구 박스</span>
+          <span>길게 눌러 선택 후 복사</span>
+        </div>
+        <div id="share-caption-box" class="selectable-caption-box" tabindex="0" role="textbox" aria-readonly="true" aria-label="길게 눌러 복사할 수 있는 공유 텍스트"></div>
+      </article>
+
+      <button type="button" class="btn-metal-action" id="btn-restart" style="margin-top:0;">
+        <span>↺ 처음부터 다시 예보 받기</span>
+      </button>
+      <!-- 결과 하단 · 익명 한 줄 후기 + 법적 안내 (서브 경로이므로 ../) -->
+      <div class="lf-foot" id="lf-foot">
+        <a id="fb-link" class="lf-feedback" href="https://docs.google.com/forms/d/e/1FAIpQLSdw2aSa2ssy1Fd2cOlmD4ITrbkPP-URSk2WAJQKwfoFEVPpZw/viewform" target="_blank" rel="noopener noreferrer">
+          <span id="fb-label">한 줄 후기 남기기</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+        </a>
+        <nav class="lf-legal" aria-label="사이트 안내">
+          <a href="../about.html">소개</a>
+          <a href="../privacy.html">개인정보처리방침</a>
+          <a href="../terms.html">이용약관</a>
+          <a href="https://github.com/kmjzm8624v-dev/future-simulator/issues" target="_blank" rel="noopener">문의</a>
+        </nav>
+        <p class="lf-note">답변은 서버로 전송되지 않고 이 브라우저에서만 계산됩니다. 익명 방문자 수만 셉니다.<br/>결과는 미래를 예측하지 않는 가상의 이야기입니다.</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <script>
+    /* ==========================================================================
+       INSAENG FORECAST 2003 — SELF-CONTAINED Y2K FOLDER PHONE APPLICATION
+       ========================================================================== */
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'insaeng_forecast_2003_v1';
+
+      /* ------------------------------------------------------------------------
+         1. SAJU FIVE ELEMENTS (사주 오행) ENGINE
+         ------------------------------------------------------------------------ */
+      const HEAVENLY_STEMS = [
+        { name: '갑', hanja: '甲', el: '목', title: '갑목(甲木) · 곧게 뻗는 큰나무' },
+        { name: '을', hanja: '乙', el: '목', title: '을목(乙木) · 유연한 들꽃과 덩굴' },
+        { name: '병', hanja: '丙', el: '화', title: '병화(丙火) · 한낮의 따스한 태양' },
+        { name: '정', hanja: '丁', el: '화', title: '정화(丁火) · 밤을 밝히는 다정한 촛불' },
+        { name: '무', hanja: '戊', el: '토', title: '무토(戊土) · 듬직한 산과 넓은 대지' },
+        { name: '기', hanja: '己', el: '토', title: '기토(己土) · 포근한 정원의 비옥한 흙' },
+        { name: '경', hanja: '庚', el: '금', title: '경금(庚金) · 단단하고 명쾌한 원석' },
+        { name: '신', hanja: '辛', el: '금', title: '신금(辛金) · 섬세하게 빛나는 보석' },
+        { name: '임', hanja: '壬', el: '수', title: '임수(壬水) · 깊고 넓은 바다와 강물' },
+        { name: '계', hanja: '癸', el: '수', title: '계수(癸水) · 촉촉한 단비와 맑은 샘물' }
+      ];
+
+      const EARTHLY_BRANCHES = [
+        { name: '자', el: '수' }, { name: '축', el: '토' }, { name: '인', el: '목' },
+        { name: '묘', el: '목' }, { name: '진', el: '토' }, { name: '사', el: '화' },
+        { name: '오', el: '화' }, { name: '미', el: '토' }, { name: '신', el: '금' },
+        { name: '유', el: '금' }, { name: '술', el: '토' }, { name: '해', el: '수' }
+      ];
+
+      const ELEMENT_META = {
+        '목': { label: '목(木) · WOOD', short: '목(木)', eng: 'WOOD' },
+        '화': { label: '화(火) · FIRE', short: '화(火)', eng: 'FIRE' },
+        '토': { label: '토(土) · EARTH', short: '토(土)', eng: 'EARTH' },
+        '금': { label: '금(金) · METAL', short: '금(金)', eng: 'METAL' },
+        '수': { label: '수(水) · WATER', short: '수(水)', eng: 'WATER' }
+      };
+
+      function getJulianDayNumber(year, month, day) {
+        const a = Math.floor((14 - month) / 12);
+        const y = year + 4800 - a;
+        const m = month + 12 * a - 3;
+        return day + Math.floor((153 * m + 2) / 5) + 365 * y +
+               Math.floor(y / 4) - Math.floor(y / 100) + Math.floor(y / 400) - 32045;
+      }
+
+      function calculateSajuProfile(year, month, day) {
+        const yearStemIdx = ((year - 4) % 10 + 10) % 10;
+        const yearBranchIdx = ((year - 4) % 12 + 12) % 12;
+
+        const monthBranchIdx = (month % 12);
+        const monthOrderFromYin = (month + 10) % 12;
+        const monthStemIdx = ((yearStemIdx % 5) * 2 + 2 + monthOrderFromYin) % 10;
+
+        const jdn = getJulianDayNumber(year, month, day);
+        const dayStemIdx = ((jdn + 9) % 10 + 10) % 10;
+        const dayBranchIdx = ((jdn + 1) % 12 + 12) % 12;
+
+        const dayMaster = HEAVENLY_STEMS[dayStemIdx];
+
+        const scores = { '목': 10, '화': 10, '토': 10, '금': 10, '수': 10 };
+        scores[HEAVENLY_STEMS[yearStemIdx].el] += 15;
+        scores[EARTHLY_BRANCHES[yearBranchIdx].el] += 15;
+        scores[HEAVENLY_STEMS[monthStemIdx].el] += 18;
+        scores[EARTHLY_BRANCHES[monthBranchIdx].el] += 22;
+        scores[dayMaster.el] += 32;
+        scores[EARTHLY_BRANCHES[dayBranchIdx].el] += 18;
+
+        const total = Object.values(scores).reduce((acc, v) => acc + v, 0);
+        const percentages = {};
+        Object.keys(scores).forEach((k) => {
+          percentages[k] = Math.round((scores[k] / total) * 100);
+        });
+
+        const sumPct = Object.values(percentages).reduce((a, b) => a + b, 0);
+        percentages[dayMaster.el] += (100 - sumPct);
+
+        let dominantEl = dayMaster.el;
+        let maxScore = scores[dayMaster.el];
+        Object.keys(scores).forEach((el) => {
+          if (scores[el] > maxScore + 4) {
+            maxScore = scores[el];
+            dominantEl = el;
+          }
+        });
+
+        return {
+          dayMaster,
+          dominantEl,
+          percentages,
+          scores
+        };
+      }
+
+      /* ------------------------------------------------------------------------
+         2. 7 RELATABLE QUESTIONS FOR 20-30s WOMEN
+         ------------------------------------------------------------------------ */
+      const QUESTIONS = [
+        {
+          category: 'Q01 // 퇴근길 단톡방',
+          text: '퇴근길 지하철, 팀 단톡방에 “내일 오전 회의 자료 살짝만 수정할게요” 알림이 떴다. 내 속마음은?',
+          options: [
+            { label: '집에 가서 노트북을 켜고 오늘 안에 끝내놔야 마음 편히 잔다', energy: 1, warmth: -2 },
+            { label: '일단 알겠다고 답장하고 내일 아침 30분 일찍 출근해서 마무리한다', energy: 0, warmth: -1 },
+            { label: '한숨 한 번 크게 쉬고 맛있는 저녁부터 주문해 멘탈을 달랜다', energy: 1, warmth: 2 },
+            { label: '읽음 표시만 남기고 내일 아침의 나에게 모든 걸 맡긴다', energy: -2, warmth: 1 }
+          ]
+        },
+        {
+          category: 'Q02 // 수요일 밤 장바구니',
+          text: '유독 고단했던 수요일 밤, 나도 모르게 결제 버튼을 누르려는 순간 장바구니에 담긴 건?',
+          options: [
+            { label: '향기 좋은 핸드크림·입욕제나 포근한 파자마 같은 소확행 아이템', energy: -1, warmth: 2 },
+            { label: '눈여겨보던 브랜드 가방이나 주얼리, 나를 위한 과감한 플렉스', energy: 2, warmth: 1 },
+            { label: '영양제, 필라테스 수강권, 업무 효율을 높여주는 갓생 아이템', energy: 1, warmth: -2 },
+            { label: '장바구니만 가득 채워놓고 결제 직전에 창을 닫으며 대리만족 끝', energy: -2, warmth: -1 }
+          ]
+        },
+        {
+          category: 'Q03 // 주말 약속 취소',
+          text: '주말 약속 당일 아침, 친구에게서 “미안한데 몸살 기운이 있어서 다음에 볼까?” 연락이 왔다.',
+          options: [
+            { label: '속으로 조용히 안도하며 이불 속으로 다시 파고든다', energy: -2, warmth: 1 },
+            { label: '걱정부터 되어서 약을 사다 줄까 물어보고 집 근처로 잠깐 들른다', energy: 2, warmth: 2 },
+            { label: '아쉬운 대로 혼자 가보고 싶던 전시회나 카페 투어로 일정을 바꾼다', energy: 2, warmth: -1 },
+            { label: '비어버린 시간에 밀린 집안일과 다음 주 스케줄을 깔끔히 정리한다', energy: -1, warmth: -2 }
+          ]
+        },
+        {
+          category: 'Q04 // 썸 & 연락 온도',
+          text: '호감 가는 사람과 이어지던 대화, 어느 순간 답장 텀이 평소보다 길어졌을 때 나는?',
+          options: [
+            { label: '“바쁜가 보네” 하고 내 할 일을 하며 연락이 올 때까지 기다린다', energy: 0, warmth: -2 },
+            { label: '내가 마지막에 보낸 말투가 딱딱했나 스크롤을 세 번쯤 올려본다', energy: -1, warmth: 2 },
+            { label: '재밌는 콘텐츠나 가벼운 화제를 하나 슬쩍 보내 대화를 환기한다', energy: 2, warmth: 1 },
+            { label: '연락 텐션이 식으면 내 마음도 조용히 반 발짝 뒤로 물러난다', energy: -2, warmth: -1 }
+          ]
+        },
+        {
+          category: 'Q05 // 새벽 12시 마음 진정',
+          text: '머릿속이 복잡해서 잠이 안 오는 밤 12시, 나를 가장 빠르게 진정시키는 방법은?',
+          options: [
+            { label: '좋아하는 플레이리스트를 틀어놓고 다이어리나 메모장에 생각 정리하기', energy: -2, warmth: 2 },
+            { label: '친한 친구에게 전화하거나 보이스톡으로 대화하며 감정 환기하기', energy: 2, warmth: 2 },
+            { label: '내일 할 일 세 가지만 적고 머릿속 스위치를 끈다', energy: -1, warmth: -2 },
+            { label: '따뜻한 차 한 잔을 마시며 조용한 영상을 틀어두고 멍때리기', energy: -1, warmth: 1 }
+          ]
+        },
+        {
+          category: 'Q06 // 피드 속 또래 소식',
+          text: '피드에 또래들의 이직, 승진, 결혼, 해외여행 소식이 연달아 올라올 때 내 마음은?',
+          options: [
+            { label: '‘다들 치열하게 잘 사네’ 자극받아 내 커리어 계획을 점검한다', energy: 1, warmth: -2 },
+            { label: '진심으로 축하해주면서도 문득 나만 제자리인 것 같아 살짝 조급해진다', energy: -1, warmth: 2 },
+            { label: '‘남은 남, 나는 나’ 앱을 끄고 나만의 속도대로 주말을 즐긴다', energy: 0, warmth: -1 },
+            { label: '나도 곧 떠나야지 마음먹으며 항공권이나 가고 싶은 곳을 검색해 본다', energy: 2, warmth: 1 }
+          ]
+        },
+        {
+          category: 'Q07 // 오늘 필요한 기운',
+          text: '지금 당장 내 하루에 한 방울 더할 수 있다면, 가장 간절한 기운은?',
+          options: [
+            { label: '망설임 없이 실행하고 돌파하는 맑고 단단한 추진력', energy: 2, warmth: -1 },
+            { label: '사소한 일에도 흔들리지 않는 포근한 마음의 여유와 안정감', energy: -1, warmth: 1 },
+            { label: '나를 진심으로 아껴주는 다정한 사람들과의 설레는 케미', energy: 1, warmth: 2 },
+            { label: '복잡한 머릿속을 명쾌하게 정리해 주는 직관과 휴식의 시간', energy: -2, warmth: -2 }
+          ]
+        }
+      ];
+
+      /* ------------------------------------------------------------------------
+         3. 10 HYBRID WEATHER FORECASTS (5 ELEMENTS × 2 MOOD MODES)
+         ------------------------------------------------------------------------ */
+      const FORECAST_DB = {
+        '목_ACTIVE': {
+          mascotMood: 'sun',
+          headline: '연둣빛 햇살과 봄바람 주의보',
+          temp: '22.4°C',
+          weekly: [
+            { day: 'MON', icon: 'sun', pct: '85%' },
+            { day: 'TUE', icon: 'cloud', pct: '40%' },
+            { day: 'WED', icon: 'sun', pct: '90%' },
+            { day: 'THU', icon: 'cloud', pct: '30%' },
+            { day: 'FRI', icon: 'sun', pct: '80%' },
+            { day: 'SAT', icon: 'sun', pct: '95%' },
+            { day: 'SUN', icon: 'cloud', pct: '50%' }
+          ],
+          truthBomb: '머릿속 시뮬레이션은 이미 100번을 돌렸어. 완벽한 타이밍을 기다리다 계절이 다 지나가니까, 오늘만큼은 일단 시작하고 다듬는 쪽이 정답이야.',
+          chemiTitle: "뿌리를 단단히 잡아주는 '토(土) 기운'",
+          chemiScore: '98% MATCH',
+          chemiDesc: '아이디어가 샘솟는 너의 속도에 안정적인 발판을 놓아주는 사람과 찰떡이야. 차분하게 이야기를 들어주는 동료나 친구와 대화해 봐.',
+          rx: [
+            '미뤄두었던 연락 1건이나 작은 제안 오늘 안에 먼저 꺼내보기',
+            '점심시간에 10분만이라도 햇볕을 쬐며 천천히 산책하기',
+            '할 일 목록 10개 대신 가장 중요한 2개만 남기고 비워내기'
+          ]
+        },
+        '목_CALM': {
+          mascotMood: 'rain',
+          headline: '이슬 머금은 아침 숲속 여우비',
+          temp: '18.2°C',
+          weekly: [
+            { day: 'MON', icon: 'rain', pct: '80%' },
+            { day: 'TUE', icon: 'cloud', pct: '40%' },
+            { day: 'WED', icon: 'sun', pct: '10%' },
+            { day: 'THU', icon: 'cloud', pct: '30%' },
+            { day: 'FRI', icon: 'rain', pct: '60%' },
+            { day: 'SAT', icon: 'sun', pct: '20%' },
+            { day: 'SUN', icon: 'cloud', pct: '50%' }
+          ],
+          truthBomb: '남들의 속도에 맞추느라 내 마음이 지친 줄도 모르고 달려왔어. 지금 잠깐 멈춘 건 뒤처지는 게 아니라, 다음 계절에 피어날 뿌리를 내리는 과정이야.',
+          chemiTitle: "어둠을 부드럽게 밝히는 '촛불 같은 화(火) 기운'",
+          chemiScore: '95% MATCH',
+          chemiDesc: '조용히 에너지를 비축하는 너에게 기분 좋은 웃음과 따뜻한 리액션을 건네는 밝은 에너지의 사람과 환상의 시너지를 내.',
+          rx: [
+            '퇴근 후 메시지 알림을 1시간 끄고 온전한 나만의 쉼표 만들기',
+            '우드 톤 공간이나 식물이 있는 곳에서 따뜻한 차 한 잔 마시기',
+            '오늘 하루를 잘 버텨낸 나에게 짧은 칭찬 한 문장 남겨주기'
+          ]
+        },
+        '화_ACTIVE': {
+          mascotMood: 'sun',
+          headline: '구름 한 점 없는 한낮의 골든아워',
+          temp: '27.8°C',
+          weekly: [
+            { day: 'MON', icon: 'sun', pct: '95%' },
+            { day: 'TUE', icon: 'sun', pct: '90%' },
+            { day: 'WED', icon: 'cloud', pct: '35%' },
+            { day: 'THU', icon: 'sun', pct: '85%' },
+            { day: 'FRI', icon: 'sun', pct: '92%' },
+            { day: 'SAT', icon: 'cloud', pct: '45%' },
+            { day: 'SUN', icon: 'sun', pct: '88%' }
+          ],
+          truthBomb: '에너지가 넘쳐 주변 사람들의 몫까지 다 챙겨주려다 정작 밤에 방전되기 쉬워. 오늘의 스포트라이트는 타인이 아닌 오직 너 자신에게 비춰줘.',
+          chemiTitle: "열기를 기분 좋게 식혀주는 '맑은 수(水) 기운'",
+          chemiScore: '97% MATCH',
+          chemiDesc: '뜨겁게 몰입하는 너의 텐션을 유연하게 받아주고, 객관적인 시선으로 균형을 맞춰주는 차분한 사람과 호흡이 잘 맞아.',
+          rx: [
+            '중요한 발표나 미팅이 있다면 자신감 있게 내 의견 먼저 말하기',
+            '카페인 대신 시원한 물이나 허브티로 수분 충전하기',
+            '거울을 보며 오늘 가장 마음에 드는 내 모습 하나 인정해 주기'
+          ]
+        },
+        '화_CALM': {
+          mascotMood: 'rain',
+          headline: '소나기 갠 뒤 노을과 쌍무지개',
+          temp: '23.5°C',
+          weekly: [
+            { day: 'MON', icon: 'rain', pct: '70%' },
+            { day: 'TUE', icon: 'cloud', pct: '50%' },
+            { day: 'WED', icon: 'sun', pct: '80%' },
+            { day: 'THU', icon: 'cloud', pct: '40%' },
+            { day: 'FRI', icon: 'sun', pct: '85%' },
+            { day: 'SAT', icon: 'sun', pct: '90%' },
+            { day: 'SUN', icon: 'cloud', pct: '30%' }
+          ],
+          truthBomb: '겉으로는 웃으면서 괜찮다고 넘겼지만, 사실 마음 한구석이 예민해져 있었어. 모든 사람에게 다정한 사람이 되려 애쓰지 않아도 이미 충분해.',
+          chemiTitle: "넓은 품으로 감싸주는 '포근한 토(土) 기운'",
+          chemiScore: '96% MATCH',
+          chemiDesc: '감정의 파도가 잔잔해질 때까지 말없이 곁을 지켜주는 든든한 사람과 함께할 때 가장 편안하고 자연스러운 네가 돼.',
+          rx: [
+            '기분 전환이 되는 향수나 핸드워시로 나만의 무드 환기하기',
+            '불필요한 단체 대화방 알림은 잠시 무음으로 돌려두기',
+            '좋아하는 저녁 플레이리스트를 틀고 가볍게 스트레칭하기'
+          ]
+        },
+        '토_ACTIVE': {
+          mascotMood: 'cloud',
+          headline: '포근한 햇살 아래 뭉게구름 산책',
+          temp: '21.0°C',
+          weekly: [
+            { day: 'MON', icon: 'cloud', pct: '60%' },
+            { day: 'TUE', icon: 'sun', pct: '80%' },
+            { day: 'WED', icon: 'cloud', pct: '55%' },
+            { day: 'THU', icon: 'sun', pct: '85%' },
+            { day: 'FRI', icon: 'cloud', pct: '50%' },
+            { day: 'SAT', icon: 'sun', pct: '90%' },
+            { day: 'SUN', icon: 'cloud', pct: '65%' }
+          ],
+          truthBomb: '주변 사람들의 고민을 너무 잘 들어주어 정작 내 마음을 돌볼 틈이 없었어. 오늘은 타인의 감정 짐을 대신 짊어지기보다, 내가 원하는 것을 1순위로 둬.',
+          chemiTitle: "원석을 정교하게 다듬는 '명쾌한 금(金) 기운'",
+          chemiScore: '99% MATCH',
+          chemiDesc: '결정이 어려울 때 깔끔하게 핵심을 짚어주고, 너의 성실함을 누구보다 정확하게 알아봐 주는 센스 있는 사람과 최고의 궁합이야.',
+          rx: [
+            '오늘 저녁 메뉴는 타인의 눈치를 보지 말고 내가 가장 원하는 음식 고르기',
+            '지갑이나 가방 속 영수증과 불필요한 물건 3분만 정리하기',
+            '고마웠던 지인에게 짧은 안부 인사 하나 건네기'
+          ]
+        },
+        '토_CALM': {
+          mascotMood: 'cloud',
+          headline: '따뜻한 차가 어울리는 선선한 오후',
+          temp: '17.5°C',
+          weekly: [
+            { day: 'MON', icon: 'cloud', pct: '75%' },
+            { day: 'TUE', icon: 'cloud', pct: '65%' },
+            { day: 'WED', icon: 'sun', pct: '45%' },
+            { day: 'THU', icon: 'cloud', pct: '70%' },
+            { day: 'FRI', icon: 'sun', pct: '60%' },
+            { day: 'SAT', icon: 'cloud', pct: '55%' },
+            { day: 'SUN', icon: 'sun', pct: '80%' }
+          ],
+          truthBomb: '거절하면 상대가 서운해할까 봐 습관처럼 수락하고 있지는 않았니? 다정함에도 체력이 필요해. 오늘은 내 마음의 울타리를 지키는 연습을 해봐.',
+          chemiTitle: "새로운 바람을 불어넣는 '싱그러운 목(木) 기운'",
+          chemiScore: '94% MATCH',
+          chemiDesc: '익숙한 루틴 속에 머물러 있던 너에게 기분 좋은 호기심과 신선한 영감을 선물해 주는 사람과 만나면 하루가 활기차져.',
+          rx: [
+            '무리한 부탁에는 확인해 보고 말씀드리겠다며 한 템포 여유 갖기',
+            '책상 위나 침대 머리맡 작은 공간 하나만 깔끔하게 정돈하기',
+            '고소한 곡물차나 따뜻한 음료를 천천히 음미하며 마시기'
+          ]
+        },
+        '금_ACTIVE': {
+          mascotMood: 'sun',
+          headline: '청명한 하늘 아래 반짝이는 햇살 특보',
+          temp: '19.6°C',
+          weekly: [
+            { day: 'MON', icon: 'sun', pct: '90%' },
+            { day: 'TUE', icon: 'cloud', pct: '30%' },
+            { day: 'WED', icon: 'sun', pct: '95%' },
+            { day: 'THU', icon: 'sun', pct: '88%' },
+            { day: 'FRI', icon: 'cloud', pct: '25%' },
+            { day: 'SAT', icon: 'sun', pct: '92%' },
+            { day: 'SUN', icon: 'sun', pct: '85%' }
+          ],
+          truthBomb: '기준이 분명하고 프로페셔널한 건 너의 가장 큰 무기지만, 가끔은 나 자신에게도 너무 깐깐한 성적표를 들이밀곤 해. 오늘의 80점도 이미 충분해.',
+          chemiTitle: "유연하게 흐르며 빛을 더하는 '깊은 수(水) 기운'",
+          chemiScore: '98% MATCH',
+          chemiDesc: '완벽주의로 살짝 날이 서 있을 때, 위트 있는 한마디로 긴장을 녹여주고 깊은 대화가 통하는 지적인 사람과 조화를 이뤄.',
+          rx: [
+            '망설이던 구독 서비스나 안 쓰는 물건 하나 과감히 비워내기',
+            '오늘 해낸 일 3가지를 적으며 스스로에게 수고했다고 인정해 주기',
+            '단정한 실버 주얼리나 깔끔한 셔츠 룩으로 기분 좋은 긴장감 더하기'
+          ]
+        },
+        '금_CALM': {
+          mascotMood: 'rain',
+          headline: '고요한 밤하늘에 내리는 첫눈 예보',
+          temp: '12.8°C',
+          weekly: [
+            { day: 'MON', icon: 'cloud', pct: '70%' },
+            { day: 'TUE', icon: 'rain', pct: '80%' },
+            { day: 'WED', icon: 'cloud', pct: '50%' },
+            { day: 'THU', icon: 'sun', pct: '35%' },
+            { day: 'FRI', icon: 'rain', pct: '75%' },
+            { day: 'SAT', icon: 'cloud', pct: '45%' },
+            { day: 'SUN', icon: 'sun', pct: '60%' }
+          ],
+          truthBomb: '사소한 말투나 표정 변화까지 다 읽어내는 섬세한 감각 때문에 오늘 유독 피곤했을 거야. 세상의 볼륨을 잠시 낮추고 오직 내 취향만 남겨둬.',
+          chemiTitle: "차가운 손을 녹여주는 '다정한 화(火) 기운'",
+          chemiScore: '96% MATCH',
+          chemiDesc: '말하지 않아도 너의 섬세함을 존중해 주면서, 솔직하고 따뜻한 온기로 마음을 무장해제시키는 사람과 함께할 때 편안해져.',
+          rx: [
+            '은은한 조명 하나만 켜두고 좋아하는 책 한 챕터 몰입하기',
+            '불필요한 피드 스크롤을 멈추고 눈과 마음에 휴식 주기',
+            '손끝과 발끝을 따뜻하게 감싸주는 포근한 양말과 담요 챙기기'
+          ]
+        },
+        '수_ACTIVE': {
+          mascotMood: 'sun',
+          headline: '윤슬이 반짝이는 호수 위 산들바람',
+          temp: '20.3°C',
+          weekly: [
+            { day: 'MON', icon: 'cloud', pct: '45%' },
+            { day: 'TUE', icon: 'sun', pct: '85%' },
+            { day: 'WED', icon: 'sun', pct: '90%' },
+            { day: 'THU', icon: 'cloud', pct: '40%' },
+            { day: 'FRI', icon: 'sun', pct: '88%' },
+            { day: 'SAT', icon: 'rain', pct: '55%' },
+            { day: 'SUN', icon: 'sun', pct: '92%' }
+          ],
+          truthBomb: '눈치가 빠르고 감각이 좋아 어디서든 분위기 파악 1등이지만, 정작 내가 진짜 원하는 게 뭔지에는 답을 미루고 있었어. 오늘은 내 직감을 믿어봐.',
+          chemiTitle: "물길을 숲으로 이끄는 '생기 가득 목(木) 기운'",
+          chemiScore: '97% MATCH',
+          chemiDesc: '너의 반짝이는 아이디어와 직관을 현실의 멋진 프로젝트나 즐거운 약속으로 실행시켜 주는 추진력 있는 사람과 잘 맞아.',
+          rx: [
+            '문득 떠오른 영감이나 가고 싶은 곳을 메모장에 바로 기록해 두기',
+            '평소 걷지 않던 골목길이나 새로운 카페로 퇴근길 동선 바꿔보기',
+            '나만의 감각이 담긴 사진 1장을 찍어 기록으로 남기기'
+          ]
+        },
+        '수_CALM': {
+          mascotMood: 'rain',
+          headline: '달빛이 스며드는 새벽녘 고요한 밤안개',
+          temp: '15.4°C',
+          weekly: [
+            { day: 'MON', icon: 'rain', pct: '85%' },
+            { day: 'TUE', icon: 'cloud', pct: '65%' },
+            { day: 'WED', icon: 'rain', pct: '75%' },
+            { day: 'THU', icon: 'cloud', pct: '55%' },
+            { day: 'FRI', icon: 'sun', pct: '30%' },
+            { day: 'SAT', icon: 'cloud', pct: '50%' },
+            { day: 'SUN', icon: 'sun', pct: '70%' }
+          ],
+          truthBomb: '밤이 깊어질수록 혼자만의 생각 속으로 너무 깊이 들어가는 경향이 있어. 아직 일어나지 않은 내일의 걱정을 오늘 밤에 미리 당겨서 앓지 마.',
+          chemiTitle: "안개를 걷어주는 '포근한 대지의 토(土) 기운'",
+          chemiScore: '95% MATCH',
+          chemiDesc: '생각이 많아질 때 현실적인 조언과 따뜻한 식사 한 끼로 너를 현재의 단단한 땅 위로 데려다주는 사람과 시너지를 내.',
+          rx: [
+            '잠들기 30분 전 휴대폰을 침대 밖으로 두고 숙면 준비하기',
+            '따뜻한 물로 샤워하며 오늘 하루의 피로와 잡념 씻어내기',
+            '내일 아침 일어나서 마실 좋아하는 음료를 미리 준비해 두기'
+          ]
+        }
+      };
+
+      /* ------------------------------------------------------------------------
+         4. 8-BIT PIXEL ART MASCOT & MINI WEATHER ICON SVGs (NO EMOJIS)
+         ------------------------------------------------------------------------ */
+      function getPixelMascotSVG(mood) {
+        // Adorable 8-bit chibi cloud mascot with bow, pixel eyes, puddle, and mood prop (umbrella/sun/cloud)
+        const baseMascot = `
+          <!-- Puddle -->
+          <rect x="14" y="49" width="36" height="3" fill="#0B274D"/>
+          <rect x="18" y="52" width="28" height="2" fill="#0B274D"/>
+          <!-- Feet -->
+          <rect x="24" y="46" width="5" height="3" fill="#0B274D"/>
+          <rect x="35" y="46" width="5" height="3" fill="#0B274D"/>
+          <!-- Cloud Body Outline -->
+          <rect x="22" y="24" width="20" height="2" fill="#0B274D"/>
+          <rect x="18" y="26" width="4" height="2" fill="#0B274D"/>
+          <rect x="42" y="26" width="4" height="2" fill="#0B274D"/>
+          <rect x="15" y="28" width="3" height="5" fill="#0B274D"/>
+          <rect x="46" y="28" width="3" height="5" fill="#0B274D"/>
+          <rect x="13" y="33" width="2" height="8" fill="#0B274D"/>
+          <rect x="49" y="33" width="2" height="8" fill="#0B274D"/>
+          <rect x="15" y="41" width="3" height="3" fill="#0B274D"/>
+          <rect x="46" y="41" width="3" height="3" fill="#0B274D"/>
+          <rect x="18" y="44" width="28" height="2" fill="#0B274D"/>
+          <!-- Cloud Inner Highlight Fill -->
+          <rect x="22" y="26" width="20" height="18" fill="#D8EDFF"/>
+          <rect x="18" y="28" width="28" height="16" fill="#D8EDFF"/>
+          <rect x="15" y="33" width="34" height="8" fill="#D8EDFF"/>
+          <!-- Cute Pixel Ribbon on Left -->
+          <rect x="14" y="23" width="3" height="5" fill="#0B274D"/>
+          <rect x="17" y="25" width="2" height="2" fill="#0B274D"/>
+          <rect x="19" y="23" width="3" height="5" fill="#0B274D"/>
+          <!-- Pixel Eyes & Mouth -->
+          <rect x="25" y="35" width="2" height="3" fill="#0B274D"/>
+          <rect x="37" y="35" width="2" height="3" fill="#0B274D"/>
+          <rect x="30" y="38" width="4" height="2" fill="#0B274D"/>
+        `;
+
+        if (mood === 'sun') {
+          return `
+            <svg width="74" height="66" viewBox="0 0 64 56" shape-rendering="crispEdges" aria-hidden="true">
+              <!-- Pixel Sun Above Mascot -->
+              <rect x="30" y="2" width="4" height="3" fill="#0B274D"/>
+              <rect x="26" y="6" width="12" height="10" fill="#0B274D"/>
+              <rect x="28" y="8" width="8" height="6" fill="#D8EDFF"/>
+              <rect x="20" y="10" width="4" height="2" fill="#0B274D"/>
+              <rect x="40" y="10" width="4" height="2" fill="#0B274D"/>
+              <rect x="22" y="4" width="2" height="2" fill="#0B274D"/>
+              <rect x="40" y="4" width="2" height="2" fill="#0B274D"/>
+              ${baseMascot}
+            </svg>`;
+        }
+
+        if (mood === 'cloud') {
+          return `
+            <svg width="74" height="66" viewBox="0 0 64 56" shape-rendering="crispEdges" aria-hidden="true">
+              <!-- Floating Pixel Hearts / Sparkles -->
+              <rect x="20" y="8" width="2" height="6" fill="#0B274D"/>
+              <rect x="18" y="10" width="6" height="2" fill="#0B274D"/>
+              <rect x="42" y="6" width="2" height="6" fill="#0B274D"/>
+              <rect x="40" y="8" width="6" height="2" fill="#0B274D"/>
+              ${baseMascot}
+            </svg>`;
+        }
+
+        // Default 'rain': Pixel Umbrella + Raindrops (Exact match to reference mascot!)
+        return `
+          <svg width="74" height="66" viewBox="0 0 64 56" shape-rendering="crispEdges" aria-hidden="true">
+            <!-- Pixel Umbrella Canopy -->
+            <rect x="31" y="2" width="2" height="2" fill="#0B274D"/>
+            <rect x="25" y="4" width="14" height="2" fill="#0B274D"/>
+            <rect x="20" y="6" width="24" height="3" fill="#0B274D"/>
+            <rect x="17" y="9" width="30" height="4" fill="#0B274D"/>
+            <rect x="22" y="7" width="20" height="4" fill="#4B88C7"/>
+            <!-- Umbrella Handle -->
+            <rect x="31" y="13" width="2" height="11" fill="#0B274D"/>
+            <!-- Pixel Raindrops -->
+            <rect x="9" y="16" width="1" height="4" fill="#0B274D"/>
+            <rect x="54" y="18" width="1" height="4" fill="#0B274D"/>
+            <rect x="8" y="30" width="1" height="4" fill="#0B274D"/>
+            <rect x="55" y="32" width="1" height="4" fill="#0B274D"/>
+            ${baseMascot}
+          </svg>`;
+      }
+
+      function getMiniPixelWeatherSVG(type) {
+        if (type === 'sun') {
+          return `
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="6" y="0" width="2" height="2" fill="#0B274D"/>
+              <rect x="6" y="12" width="2" height="2" fill="#0B274D"/>
+              <rect x="0" y="6" width="2" height="2" fill="#0B274D"/>
+              <rect x="12" y="6" width="2" height="2" fill="#0B274D"/>
+              <rect x="4" y="4" width="6" height="6" fill="#0B274D"/>
+              <rect x="5" y="5" width="4" height="4" fill="#B8D8F8"/>
+            </svg>`;
+        }
+        if (type === 'rain') {
+          return `
+            <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="4" y="2" width="6" height="2" fill="#0B274D"/>
+              <rect x="2" y="4" width="10" height="4" fill="#0B274D"/>
+              <rect x="4" y="4" width="6" height="2" fill="#B8D8F8"/>
+              <rect x="4" y="10" width="1" height="3" fill="#0B274D"/>
+              <rect x="7" y="10" width="1" height="3" fill="#0B274D"/>
+              <rect x="10" y="10" width="1" height="3" fill="#0B274D"/>
+            </svg>`;
+        }
+        return `
+          <svg width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+            <rect x="4" y="4" width="6" height="2" fill="#0B274D"/>
+            <rect x="2" y="6" width="10" height="4" fill="#0B274D"/>
+            <rect x="4" y="6" width="6" height="2" fill="#B8D8F8"/>
+          </svg>`;
+      }
+
+      function renderWeeklyTable(containerId, rows) {
+        const el = document.getElementById(containerId);
+        if (!el) return;
+        const rowsHtml = rows.map((r) => `
+          <div class="weekly-row">
+            <span>${r.day}</span>
+            <span>${getMiniPixelWeatherSVG(r.icon)}</span>
+            <span class="weekly-pct">${r.pct}</span>
+          </div>
+        `).join('');
+        el.innerHTML = `
+          <div class="weekly-table-head">♥ 인생예보 주간날씨 ♥</div>
+          ${rowsHtml}
+        `;
+      }
+
+      /* ------------------------------------------------------------------------
+         5. APPLICATION STATE & LOCALSTORAGE
+         ------------------------------------------------------------------------ */
+      const DEFAULT_WEEKLY = [
+        { day: 'MON', icon: 'rain', pct: '80%' },
+        { day: 'TUE', icon: 'cloud', pct: '40%' },
+        { day: 'WED', icon: 'sun', pct: '10%' },
+        { day: 'THU', icon: 'cloud', pct: '30%' },
+        { day: 'FRI', icon: 'rain', pct: '60%' },
+        { day: 'SAT', icon: 'sun', pct: '20%' },
+        { day: 'SUN', icon: 'cloud', pct: '50%' }
+      ];
+
+      const state = {
+        mode: 'INTRO', // 'INTRO' | 'QUIZ' | 'LOADING' | 'RESULT'
+        birthYear: 1997,
+        birthMonth: 5,
+        birthDay: 14,
+        currentQ: 0,
+        answers: new Array(QUESTIONS.length).fill(null),
+        resultData: null
+      };
+
+      function loadSavedState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.birthYear && parsed.birthMonth && parsed.birthDay) {
+            state.birthYear = parsed.birthYear;
+            state.birthMonth = parsed.birthMonth;
+            state.birthDay = parsed.birthDay;
+          }
+        } catch (e) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      function saveCurrentState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({
+            birthYear: state.birthYear,
+            birthMonth: state.birthMonth,
+            birthDay: state.birthDay,
+            answers: state.answers,
+            updatedAt: Date.now()
+          }));
+        } catch (e) {
+          /* Ignore storage restrictions */
+        }
+      }
+
+      const elYear = document.getElementById('birth-year');
+      const elMonth = document.getElementById('birth-month');
+      const elDay = document.getElementById('birth-day');
+      const elLiveLabel = document.getElementById('live-element-label');
+      const elStage = document.getElementById('question-stage');
+      const elProgressBar = document.getElementById('lcd-progress-bar');
+      const elPrimaryBtn = document.getElementById('btn-primary-action');
+      const elKeypadHint = document.getElementById('keypad-mode-hint');
+      const elKeypadStep = document.getElementById('keypad-step-label');
+
+      function getFormattedToday() {
+        const now = new Date();
+        const yyyy = now.getFullYear();
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const dd = String(now.getDate()).padStart(2, '0');
+        return {
+          short: `${yyyy}.${mm}.${dd}`,
+          compact: `${yyyy}${mm}${dd}`
+        };
+      }
+
+      function populateDateSelects() {
+        const currentYear = new Date().getFullYear();
+        for (let y = currentYear - 15; y >= 1975; y--) {
+          const opt = document.createElement('option');
+          opt.value = y;
+          opt.textContent = `${y}년`;
+          if (y === state.birthYear) opt.selected = true;
+          elYear.appendChild(opt);
+        }
+
+        for (let m = 1; m <= 12; m++) {
+          const opt = document.createElement('option');
+          opt.value = m;
+          opt.textContent = `${m}월`;
+          if (m === state.birthMonth) opt.selected = true;
+          elMonth.appendChild(opt);
+        }
+
+        updateDaysDropdown();
+      }
+
+      function updateDaysDropdown() {
+        const y = parseInt(elYear.value, 10);
+        const m = parseInt(elMonth.value, 10);
+        const maxDays = new Date(y, m, 0).getDate();
+        const prevDay = Math.min(state.birthDay, maxDays);
+
+        elDay.innerHTML = '';
+        for (let d = 1; d <= maxDays; d++) {
+          const opt = document.createElement('option');
+          opt.value = d;
+          opt.textContent = `${d}일`;
+          if (d === prevDay) opt.selected = true;
+          elDay.appendChild(opt);
+        }
+        state.birthYear = y;
+        state.birthMonth = m;
+        state.birthDay = prevDay;
+        saveCurrentState();
+        updateLiveSajuPreview();
+      }
+
+      function updateLiveSajuPreview() {
+        try {
+          const profile = calculateSajuProfile(state.birthYear, state.birthMonth, state.birthDay);
+          elLiveLabel.textContent = profile.dayMaster.title;
+        } catch (err) {
+          console.error('Saju preview error:', err);
+        }
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast-banner');
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toast._timer);
+        toast._timer = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 2200);
+      }
+
+      /* ------------------------------------------------------------------------
+         6. LCD VIEW & PHYSICAL KEYPAD SYNCHRONIZATION
+         ------------------------------------------------------------------------ */
+      function setLCDMode(mode) {
+        state.mode = mode;
+        document.querySelectorAll('.lcd-view').forEach((v) => v.classList.remove('active'));
+        const extDeck = document.getElementById('result-extension-deck');
+        extDeck.classList.remove('active');
+
+        if (mode === 'INTRO') {
+          document.getElementById('view-intro').classList.add('active');
+          document.getElementById('lcd-top-label').textContent = 'FORECAST';
+          elKeypadHint.textContent = 'KEYPAD // 하단 버튼으로 시작';
+          elKeypadStep.textContent = 'READY';
+          elPrimaryBtn.innerHTML = '<span>▶ 오늘의 인생예보 수신 시작</span>';
+        } else if (mode === 'QUIZ') {
+          document.getElementById('view-quiz').classList.add('active');
+          document.getElementById('lcd-top-label').textContent = `STEP 0${state.currentQ + 1}/07`;
+          elKeypadHint.textContent = 'KEYPAD // 1·2·3·4 키를 눌러 선택';
+          elKeypadStep.textContent = `0${state.currentQ + 1} / 07`;
+          elPrimaryBtn.innerHTML = state.currentQ > 0
+            ? '<span>◀ 이전 문항으로 돌아가기</span>'
+            : '<span>◀ 생년월일 입력으로 돌아가기</span>';
+        } else if (mode === 'LOADING') {
+          document.getElementById('view-loading').classList.add('active');
+          document.getElementById('lcd-top-label').textContent = 'RECEIVING';
+          elKeypadStep.textContent = 'BUSY';
+        } else if (mode === 'RESULT') {
+          document.getElementById('view-result').classList.add('active');
+          document.getElementById('lcd-top-label').textContent = 'REPORT';
+          elKeypadHint.textContent = 'KEYPAD // 아래 상세 리포트 확인';
+          elKeypadStep.textContent = 'DONE';
+          elPrimaryBtn.innerHTML = '<span>▼ 9:16 스토리 폴더폰 카드 저장</span>';
+          extDeck.classList.add('active');
+        }
+      }
+
+      function selectQuizOption(chosenIdx) {
+        if (state.mode !== 'QUIZ') return;
+        const idx = state.currentQ;
+        state.answers[idx] = chosenIdx;
+        saveCurrentState();
+
+        // Highlight option inside LCD
+        elStage.querySelectorAll('.lcd-opt-item').forEach((b) => b.classList.remove('selected'));
+        const targetOpt = elStage.querySelector(`.lcd-opt-item[data-opt-idx="${chosenIdx}"]`);
+        if (targetOpt) targetOpt.classList.add('selected');
+
+        // Animate corresponding physical keypad button (1, 2, 3, 4)
+        const keyBtn = document.querySelector(`.metallic-key-btn[data-key="${chosenIdx}"]`);
+        if (keyBtn) {
+          keyBtn.classList.add('pressed');
+          setTimeout(() => keyBtn.classList.remove('pressed'), 160);
+        }
+
+        setTimeout(() => {
+          if (idx < QUESTIONS.length - 1) {
+            state.currentQ = idx + 1;
+            renderQuestion(state.currentQ);
+          } else {
+            finalizeForecast();
+          }
+        }, 220);
+      }
+
+      function renderQuestion(index) {
+        const q = QUESTIONS[index];
+        const total = QUESTIONS.length;
+
+        document.getElementById('lcd-top-label').textContent = `STEP 0${index + 1}/0${total}`;
+        elKeypadStep.textContent = `0${index + 1} / 0${total}`;
+        elProgressBar.setAttribute('aria-valuenow', String(index + 1));
+
+        const cells = elProgressBar.querySelectorAll('.lcd-prog-cell');
+        cells.forEach((cell, cIdx) => {
+          cell.classList.toggle('filled', cIdx <= index);
+        });
+
+        elPrimaryBtn.innerHTML = index > 0
+          ? '<span>◀ 이전 문항으로 돌아가기</span>'
+          : '<span>◀ 생년월일 입력으로 돌아가기</span>';
+
+        const optionsHtml = q.options.map((opt, idx) => {
+          const isSelected = state.answers[index] === idx ? 'selected' : '';
+          return `
+            <button type="button" class="lcd-opt-item ${isSelected}" data-opt-idx="${idx}">
+              <span class="lcd-opt-num">[${idx + 1}]</span>
+              <span>${opt.label}</span>
+            </button>
+          `;
+        }).join('');
+
+        elStage.innerHTML = `
+          <span class="lcd-q-tag">${q.category}</span>
+          <h2 class="lcd-q-text">${q.text}</h2>
+          <div class="lcd-options-stack" role="radiogroup" aria-label="${q.category}">
+            ${optionsHtml}
+          </div>
+        `;
+
+        elStage.querySelectorAll('.lcd-opt-item').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const chosenIdx = parseInt(btn.getAttribute('data-opt-idx'), 10);
+            selectQuizOption(chosenIdx);
+          });
+        });
+      }
+
+      /* ------------------------------------------------------------------------
+         7. RESULT COMPUTATION & POPULATE UI
+         ------------------------------------------------------------------------ */
+      function finalizeForecast() {
+        setLCDMode('LOADING');
+
+        setTimeout(() => {
+          try {
+            const saju = calculateSajuProfile(state.birthYear, state.birthMonth, state.birthDay);
+
+            let totalEnergy = 0;
+            let totalWarmth = 0;
+            state.answers.forEach((ansIdx, qIdx) => {
+              const chosen = QUESTIONS[qIdx].options[ansIdx !== null ? ansIdx : 0];
+              totalEnergy += chosen.energy;
+              totalWarmth += chosen.warmth;
+            });
+
+            const mode = totalEnergy >= 0 ? 'ACTIVE' : 'CALM';
+            const key = `${saju.dominantEl}_${mode}`;
+            const forecast = FORECAST_DB[key] || FORECAST_DB['목_ACTIVE'];
+            const elMeta = ELEMENT_META[saju.dominantEl];
+            const today = getFormattedToday();
+
+            state.resultData = {
+              saju,
+              forecast,
+              elMeta,
+              today,
+              totalEnergy,
+              totalWarmth
+            };
+
+            populateResultUI(state.resultData);
+            renderStoryCanvas9x16(state.resultData);
+            setLCDMode('RESULT');
+            window.LF_RESULT_TRACK(state.resultData, state.answers);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          } catch (err) {
+            console.error('Forecast error:', err);
+            showToast('기상 주파수 수신 중 오류가 발생했습니다.');
+            setLCDMode('INTRO');
+          }
+        }, 850);
+      }
+
+      function populateResultUI(data) {
+        const { saju, forecast, elMeta, today } = data;
+
+        document.getElementById('res-headline').textContent = forecast.headline;
+        document.getElementById('res-temp').textContent = forecast.temp;
+        document.getElementById('res-mascot-svg').innerHTML = getPixelMascotSVG(forecast.mascotMood);
+        document.getElementById('res-element-badge').textContent = elMeta.label;
+        document.getElementById('res-day-master').textContent =
+          `${saju.dayMaster.name}${saju.dayMaster.el}(${saju.dayMaster.hanja})`;
+
+        renderWeeklyTable('res-weekly-table', forecast.weekly);
+
+        // Five Elements Grid inside LCD
+        const elOrder = ['목', '화', '토', '금', '수'];
+        document.getElementById('res-elements-grid').innerHTML = elOrder.map((el) => {
+          const isDom = el === saju.dominantEl ? 'dom' : '';
+          return `
+            <div class="lcd-el-pill ${isDom}">
+              <div>${el}</div>
+              <div>${saju.percentages[el]}%</div>
+            </div>
+          `;
+        }).join('');
+
+        // Extension Cards
+        document.getElementById('res-truth-bomb').textContent = forecast.truthBomb;
+        document.getElementById('res-chemi-score').textContent = forecast.chemiScore;
+        document.getElementById('res-chemi-title').textContent = forecast.chemiTitle;
+        document.getElementById('res-chemi-desc').textContent = forecast.chemiDesc;
+
+        // Interactive Action Prescriptions
+        const rxList = document.getElementById('res-rx-list');
+        rxList.innerHTML = forecast.rx.map((item) => `
+          <div class="rx-pixel-item" role="checkbox" aria-checked="false" tabindex="0">
+            <span class="rx-pixel-box" aria-hidden="true">V</span>
+            <span class="rx-pixel-text">${item}</span>
+          </div>
+        `).join('');
+
+        rxList.querySelectorAll('.rx-pixel-item').forEach((row) => {
+          const toggleCheck = () => {
+            const isChecked = row.classList.toggle('checked');
+            row.setAttribute('aria-checked', String(isChecked));
+            if (isChecked) showToast('오늘의 행동 처방이 체크되었습니다.');
+          };
+          row.addEventListener('click', toggleCheck);
+          row.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              toggleCheck();
+            }
+          });
+        });
+
+        // Long-press Copyable Caption Box (user-select: text, NO navigator.clipboard)
+        const captionBox = document.getElementById('share-caption-box');
+        captionBox.textContent =
+          `[인생예보 2003 · ${today.short} 기상특보]\n` +
+          `오늘의 날씨: '${forecast.headline}' (${forecast.temp})\n` +
+          `타고난 오행: ${elMeta.label} (${saju.dayMaster.name}${saju.dayMaster.el})\n` +
+          `2026 환상의 케미: ${forecast.chemiTitle}\n` +
+          `#인생예보2003 #폴더폰기상예보 #사주오행 #2026운세`;
+      }
+
+      /* ------------------------------------------------------------------------
+         8. HTML5 CANVAS 9:16 2003 FOLDER PHONE STORY CARD (1080 × 1920)
+         ------------------------------------------------------------------------ */
+      function wrapKoreanText(ctx, text, maxWidth) {
+        const lines = [];
+        let currentLine = '';
+        const chars = Array.from(text);
+
+        for (let i = 0; i < chars.length; i++) {
+          const ch = chars[i];
+          if (ch === '\n') {
+            lines.push(currentLine);
+            currentLine = '';
+            continue;
+          }
+          const testLine = currentLine + ch;
+          if (ctx.measureText(testLine).width > maxWidth && currentLine.length > 0) {
+            lines.push(currentLine);
+            currentLine = ch;
+          } else {
+            currentLine = testLine;
+          }
+        }
+        if (currentLine) lines.push(currentLine);
+        return lines;
+      }
+
+      function drawRoundedRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+      }
+
+      function drawCanvasPixelMascot(ctx, cx, cy, scale, mood) {
+        // Draws crisp 8-bit pixel cloud mascot on HTML5 Canvas
+        const px = (gx, gy, gw, gh, color) => {
+          ctx.fillStyle = color;
+          ctx.fillRect(cx + gx * scale, cy + gy * scale, gw * scale, gh * scale);
+        };
+
+        // Puddle & Feet
+        px(-16, 17, 32, 3, '#0B274D');
+        px(-7, 14, 4, 3, '#0B274D');
+        px(3, 14, 4, 3, '#0B274D');
+
+        // Cloud Body
+        px(-9, -7, 18, 21, '#0B274D');
+        px(-13, -4, 26, 16, '#0B274D');
+        px(-15, 0, 30, 9, '#0B274D');
+
+        px(-7, -5, 14, 17, '#D8EDFF');
+        px(-11, -2, 22, 12, '#D8EDFF');
+        px(-13, 1, 26, 7, '#D8EDFF');
+
+        // Bow on Left
+        px(-14, -9, 3, 5, '#0B274D');
+        px(-11, -7, 2, 2, '#0B274D');
+        px(-9, -9, 3, 5, '#0B274D');
+
+        // Eyes & Mouth
+        px(-6, 3, 2, 3, '#0B274D');
+        px(4, 3, 2, 3, '#0B274D');
+        px(-2, 6, 4, 2, '#0B274D');
+
+        if (mood === 'sun') {
+          px(-5, -24, 10, 9, '#0B274D');
+          px(-3, -22, 6, 5, '#D8EDFF');
+          px(-1, -28, 2, 3, '#0B274D');
+          px(-10, -20, 3, 2, '#0B274D');
+          px(7, -20, 3, 2, '#0B274D');
+        } else if (mood === 'rain') {
+          // Umbrella
+          px(-1, -27, 2, 2, '#0B274D');
+          px(-7, -25, 14, 2, '#0B274D');
+          px(-12, -23, 24, 3, '#0B274D');
+          px(-15, -20, 30, 3, '#0B274D');
+          px(-10, -22, 20, 3, '#4B88C7');
+          px(-1, -17, 2, 10, '#0B274D');
+          // Raindrops
+          px(-20, -12, 1, 4, '#0B274D');
+          px(19, -10, 1, 4, '#0B274D');
+          px(-21, 2, 1, 4, '#0B274D');
+          px(20, 4, 1, 4, '#0B274D');
+        }
+      }
+
+      function renderStoryCanvas9x16(data) {
+        const canvas = document.getElementById('story-canvas');
+        const ctx = canvas.getContext('2d');
+        const { saju, forecast, elMeta, today } = data;
+        const W = 1080;
+        const H = 1920;
+
+        // 1. Dark Studio Background
+        ctx.fillStyle = '#0F1319';
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Outer Transparent Polycarbonate Folder Phone Shell
+        const pad = 44;
+        const shellW = W - pad * 2;
+        const upperH = 1490;
+
+        ctx.save();
+        drawRoundedRect(ctx, pad, pad, shellW, upperH, 76);
+        const acrylicGrad = ctx.createLinearGradient(pad, pad, W - pad, pad + upperH);
+        acrylicGrad.addColorStop(0, '#DCE4EF');
+        acrylicGrad.addColorStop(0.5, '#A9B6C8');
+        acrylicGrad.addColorStop(1, '#D3DCE8');
+        ctx.fillStyle = acrylicGrad;
+        ctx.fill();
+        ctx.lineWidth = 6;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.restore();
+
+        // Brushed Metallic Silver Faceplate
+        const fpPad = pad + 26;
+        const fpW = shellW - 52;
+        const fpH = upperH - 52;
+        ctx.save();
+        drawRoundedRect(ctx, fpPad, fpPad, fpW, fpH, 54);
+        const metalGrad = ctx.createLinearGradient(fpPad, fpPad, fpPad + fpW, fpPad + fpH);
+        metalGrad.addColorStop(0, '#E3E7ED');
+        metalGrad.addColorStop(0.45, '#BCC3CE');
+        metalGrad.addColorStop(0.75, '#D4D9E2');
+        metalGrad.addColorStop(1, '#A6AFBC');
+        ctx.fillStyle = metalGrad;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#6C7686';
+        ctx.stroke();
+        ctx.restore();
+
+        // Top Earpiece & Glowing Blue LED
+        drawRoundedRect(ctx, W / 2 - 84, fpPad + 28, 168, 34, 17);
+        ctx.fillStyle = '#4B5565';
+        ctx.fill();
+        drawRoundedRect(ctx, W / 2 - 44, fpPad + 37, 88, 16, 8);
+        ctx.fillStyle = '#3B82F6';
+        ctx.fill();
+
+        // Two Holographic Sticker Badges ('행운 수신중' & '기상특보 발령')
+        ctx.save();
+        ctx.translate(fpPad + 165, fpPad + 75);
+        ctx.rotate(-0.11);
+        drawRoundedRect(ctx, -125, -34, 250, 68, 34);
+        const holo1 = ctx.createLinearGradient(-125, -34, 125, 34);
+        holo1.addColorStop(0, '#C9F2FF');
+        holo1.addColorStop(0.4, '#F7D4FF');
+        holo1.addColorStop(0.7, '#FFF6C2');
+        holo1.addColorStop(1, '#C7FFE2');
+        ctx.fillStyle = holo1;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.fillStyle = '#1B2B44';
+        ctx.textAlign = 'center';
+        ctx.font = '800 28px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        ctx.fillText('♥ 행운 수신중', 0, 10);
+        ctx.restore();
+
+        ctx.save();
+        ctx.translate(W - fpPad - 175, fpPad + 75);
+        ctx.rotate(0.1);
+        drawRoundedRect(ctx, -135, -34, 270, 68, 34);
+        const holo2 = ctx.createLinearGradient(-135, -34, 135, 34);
+        holo2.addColorStop(0, '#D4EAFF');
+        holo2.addColorStop(0.4, '#FCE1FF');
+        holo2.addColorStop(0.7, '#FFF5C7');
+        holo2.addColorStop(1, '#C9FFE7');
+        ctx.fillStyle = holo2;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+        ctx.fillStyle = '#1B2B44';
+        ctx.textAlign = 'center';
+        ctx.font = '800 28px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        ctx.fillText('✦ 기상특보 발령', 0, 10);
+        ctx.restore();
+
+        // Metallic Brand Title: 인생예보 2003
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#252E3C';
+        ctx.font = '900 48px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        ctx.fillText('인생예보 2003', W / 2, fpPad + 165);
+
+        // 3. Blue Backlight Mono LCD Screen
+        const lcdX = fpPad + 36;
+        const lcdY = fpPad + 195;
+        const lcdW = fpW - 72;
+        const lcdH = 1140;
+
+        // Dark LCD Bezel
+        drawRoundedRect(ctx, lcdX - 12, lcdY - 12, lcdW + 24, lcdH + 24, 26);
+        ctx.fillStyle = '#2B3442';
+        ctx.fill();
+
+        // Luminous Blue LCD Gradient
+        const lcdGrad = ctx.createLinearGradient(lcdX, lcdY, lcdX, lcdY + lcdH);
+        lcdGrad.addColorStop(0, '#B8D8F8');
+        lcdGrad.addColorStop(0.5, '#9EC9F2');
+        lcdGrad.addColorStop(1, '#88BCEB');
+        ctx.fillStyle = lcdGrad;
+        ctx.fillRect(lcdX, lcdY, lcdW, lcdH);
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#0E3263';
+        ctx.strokeRect(lcdX, lcdY, lcdW, lcdH);
+
+        // LCD Status Bar
+        ctx.fillStyle = '#0B274D';
+        ctx.fillRect(lcdX + 24, lcdY + 68, lcdW - 48, 4);
+
+        // Signal Bars on Left
+        [10, 16, 22, 28].forEach((bh, idx) => {
+          ctx.fillRect(lcdX + 28 + idx * 11, lcdY + 54 - bh, 7, bh);
+        });
+        ctx.textAlign = 'left';
+        ctx.font = '800 25px "Galmuri11", monospace';
+        ctx.fillText(`ISSUE ${today.short}`, lcdX + 86, lcdY + 52);
+
+        // Battery Icon on Right
+        ctx.strokeStyle = '#0B274D';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(lcdX + lcdW - 88, lcdY + 30, 52, 24);
+        ctx.fillRect(lcdX + lcdW - 36, lcdY + 36, 7, 12);
+        ctx.fillRect(lcdX + lcdW - 81, lcdY + 35, 11, 14);
+        ctx.fillRect(lcdX + lcdW - 66, lcdY + 35, 11, 14);
+        ctx.fillRect(lcdX + lcdW - 51, lcdY + 35, 11, 14);
+
+        // Headline Banner inside LCD
+        ctx.fillStyle = '#0B274D';
+        ctx.fillRect(lcdX + 24, lcdY + 92, lcdW - 48, 86);
+        ctx.fillStyle = '#B8D8F8';
+        ctx.textAlign = 'left';
+        ctx.font = '900 34px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        ctx.fillText(forecast.headline, lcdX + 44, lcdY + 147);
+        ctx.textAlign = 'right';
+        ctx.fillText(forecast.temp, lcdX + lcdW - 44, lcdY + 147);
+
+        // Split Hero inside LCD: Left Mascot Box + Right Weekly Forecast Table
+        const midY = lcdY + 202;
+        const leftBoxW = 395;
+        const rightBoxW = lcdW - 48 - leftBoxW - 18;
+        const boxH = 380;
+
+        ctx.strokeStyle = '#0E3263';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(lcdX + 24, midY, leftBoxW, boxH);
+        ctx.strokeRect(lcdX + 24 + leftBoxW + 18, midY, rightBoxW, boxH);
+
+        // Draw 8-bit Pixel Mascot
+        drawCanvasPixelMascot(ctx, lcdX + 24 + leftBoxW / 2, midY + 195, 6, forecast.mascotMood);
+
+        // Element Chip under Mascot
+        ctx.fillStyle = '#0B274D';
+        ctx.fillRect(lcdX + 44, midY + boxH - 64, leftBoxW - 40, 44);
+        ctx.fillStyle = '#B8D8F8';
+        ctx.textAlign = 'center';
+        ctx.font = '800 24px "Galmuri11", monospace';
+        ctx.fillText(`${elMeta.label} · ${saju.dayMaster.name}${saju.dayMaster.el}`, lcdX + 24 + leftBoxW / 2, midY + boxH - 34);
+
+        // Weekly Weather Table on Right
+        const rxStart = lcdX + 24 + leftBoxW + 18;
+        ctx.fillStyle = '#0B274D';
+        ctx.font = '900 24px "Galmuri11", monospace';
+        ctx.fillText('♥ 인생예보 주간날씨 ♥', rxStart + rightBoxW / 2, midY + 42);
+        ctx.fillRect(rxStart + 16, midY + 58, rightBoxW - 32, 3);
+
+        let wy = midY + 102;
+        forecast.weekly.forEach((row) => {
+          ctx.textAlign = 'left';
+          ctx.font = '800 25px "Galmuri11", monospace';
+          ctx.fillText(row.day, rxStart + 26, wy);
+
+          // Mini Pixel Weather Glyph
+          const ix = rxStart + rightBoxW / 2 - 10;
+          if (row.icon === 'sun') {
+            ctx.fillRect(ix, wy - 18, 16, 16);
+          } else if (row.icon === 'rain') {
+            ctx.fillRect(ix - 4, wy - 18, 24, 10);
+            ctx.fillRect(ix, wy - 5, 3, 6);
+            ctx.fillRect(ix + 10, wy - 5, 3, 6);
+          } else {
+            ctx.fillRect(ix - 4, wy - 16, 24, 12);
+          }
+
+          ctx.textAlign = 'right';
+          ctx.fillText(row.pct, rxStart + rightBoxW - 26, wy);
+          wy += 42;
+        });
+
+        // Truth Bomb Panel inside LCD
+        const tbY = midY + boxH + 22;
+        const tbH = 265;
+        ctx.strokeStyle = '#0E3263';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(lcdX + 24, tbY, lcdW - 48, tbH);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#0B274D';
+        ctx.font = '900 25px "Galmuri11", monospace';
+        ctx.fillText('♥ 오늘의 한 줄 팩폭', lcdX + 44, tbY + 44);
+        ctx.fillRect(lcdX + 44, tbY + 58, lcdW - 88, 3);
+
+        ctx.font = '700 28px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        const tbLines = wrapKoreanText(ctx, forecast.truthBomb, lcdW - 92);
+        let lty = tbY + 104;
+        tbLines.slice(0, 4).forEach((line) => {
+          ctx.fillText(line, lcdX + 44, lty);
+          lty += 42;
+        });
+
+        // 2026 Synergy Chemistry Panel inside LCD
+        const chY = tbY + tbH + 22;
+        const chH = 205;
+        ctx.strokeRect(lcdX + 24, chY, lcdW - 48, chH);
+        ctx.font = '900 25px "Galmuri11", monospace';
+        ctx.fillText(`♥ 2026 환상의 케미 (${forecast.chemiScore})`, lcdX + 44, chY + 42);
+        ctx.fillRect(lcdX + 44, chY + 56, lcdW - 88, 3);
+
+        ctx.font = '900 27px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        ctx.fillText(forecast.chemiTitle, lcdX + 44, chY + 98);
+
+        ctx.font = '700 24px "Galmuri11", "Apple SD Gothic Neo", monospace';
+        const chLines = wrapKoreanText(ctx, forecast.chemiDesc, lcdW - 92);
+        let lcy = chY + 138;
+        chLines.slice(0, 2).forEach((line) => {
+          ctx.fillText(line, lcdX + 44, lcy);
+          lcy += 36;
+        });
+
+        // Faceplate Etched Footnote
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#2D3646';
+        ctx.font = '700 22px "Galmuri11", monospace';
+        ctx.fillText('☆★ 오늘의 기상 주파수는? ★☆   ©cybercore', W / 2, fpPad + fpH - 22);
+
+        // 4. Center Hinge + Tactile 1-2-3-4 Metallic Keypad Footer on Poster
+        const hingeY = pad + upperH - 8;
+        drawRoundedRect(ctx, pad + 48, hingeY, shellW - 96, 52, 24);
+        ctx.fillStyle = '#9BA5B5';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#596373';
+        ctx.stroke();
+
+        ctx.fillStyle = '#2E3746';
+        ctx.font = '800 22px "Galmuri11", monospace';
+        ctx.fillText('CYBERCORE', W / 2, hingeY + 34);
+
+        // Lower Keypad Deck Preview (1, 2, 3, 4 Buttons)
+        const deckY = hingeY + 48;
+        const deckH = H - deckY - 36;
+        drawRoundedRect(ctx, pad, deckY, shellW, deckH, 54);
+        ctx.fillStyle = '#C9D0DA';
+        ctx.fill();
+        ctx.lineWidth = 5;
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.stroke();
+
+        const keyLabels = ['맑음', '흐림', '비', '번개'];
+        const keyGap = 24;
+        const keyAreaW = shellW - 88;
+        const keyW = (keyAreaW - keyGap * 3) / 4;
+
+        for (let k = 0; k < 4; k++) {
+          const kx = pad + 44 + k * (keyW + keyGap);
+          const ky = deckY + 34;
+          drawRoundedRect(ctx, kx, ky, keyW, 130, 32);
+          ctx.fillStyle = '#E5EAF2';
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = '#586170';
+          ctx.stroke();
+
+          ctx.fillStyle = '#2563EB';
+          ctx.font = '900 54px "Galmuri11", monospace';
+          ctx.fillText(String(k + 1), kx + keyW / 2, ky + 78);
+
+          ctx.fillStyle = '#2C3544';
+          ctx.font = '800 22px "Galmuri11", monospace';
+          ctx.fillText(keyLabels[k], kx + keyW / 2, ky + 114);
+        }
+
+        // Export to Preview IMG & Download Anchor
+        const dataUrl = canvas.toDataURL('image/png');
+        const previewImg = document.getElementById('story-preview-img');
+        const downloadBtn = document.getElementById('btn-download-png');
+        previewImg.src = dataUrl;
+        downloadBtn.href = dataUrl;
+        downloadBtn.download = `insaeng-forecast-2003-${today.compact}.png`;
+      }
+
+      /* ------------------------------------------------------------------------
+         9. EVENT LISTENERS & BOOTSTRAP
+         ------------------------------------------------------------------------ */
+      function init() {
+        loadSavedState();
+
+        // Render initial pixel mascots & weekly table inside LCD
+        document.getElementById('intro-mascot-svg').innerHTML = getPixelMascotSVG('rain');
+        document.getElementById('loading-mascot-svg').innerHTML = getPixelMascotSVG('sun');
+        renderWeeklyTable('intro-weekly-table', DEFAULT_WEEKLY);
+
+        populateDateSelects();
+
+        elYear.addEventListener('change', updateDaysDropdown);
+        elMonth.addEventListener('change', updateDaysDropdown);
+        elDay.addEventListener('change', () => {
+          state.birthDay = parseInt(elDay.value, 10);
+          saveCurrentState();
+          updateLiveSajuPreview();
+        });
+
+        // Physical Metallic Keypad Buttons (1, 2, 3, 4)
+        document.querySelectorAll('.metallic-key-btn').forEach((keyBtn) => {
+          keyBtn.addEventListener('click', () => {
+            const keyIdx = parseInt(keyBtn.getAttribute('data-key'), 10);
+            if (state.mode === 'QUIZ') {
+              selectQuizOption(keyIdx);
+            } else if (state.mode === 'INTRO') {
+              // Pressing any numeric key on Intro starts the forecast
+              state.currentQ = 0;
+              setLCDMode('QUIZ');
+              renderQuestion(0);
+            } else if (state.mode === 'RESULT') {
+              showToast(`키패드 [${keyIdx + 1}] 입력 확인됨`);
+            }
+          });
+        });
+
+        // Context Primary Action Button
+        elPrimaryBtn.addEventListener('click', () => {
+          if (state.mode === 'INTRO') {
+            state.currentQ = 0;
+            setLCDMode('QUIZ');
+            renderQuestion(0);
+          } else if (state.mode === 'QUIZ') {
+            if (state.currentQ > 0) {
+              state.currentQ -= 1;
+              renderQuestion(state.currentQ);
+            } else {
+              setLCDMode('INTRO');
+            }
+          } else if (state.mode === 'RESULT') {
+            const dl = document.getElementById('btn-download-png');
+            if (dl) dl.click();
+          }
+        });
+
+        document.getElementById('btn-download-png').addEventListener('click', () => {
+          showToast('9:16 폴더폰 기상 카드가 저장되었습니다.');
+        });
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+          state.answers.fill(null);
+          state.currentQ = 0;
+          saveCurrentState();
+          setLCDMode('INTRO');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>
